@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Control anything on your LAN with raw HTTP requests | Remote97</title>
+<meta name="description" content="Send GET, POST, PUT, PATCH, DELETE and HEAD requests to any device on your local network — Home Assistant, DIY ESP32 lights, NAS, routers and web APIs. No cloud, no code, saved request library." />
+<meta name="keywords" content="HTTP remote app, send HTTP request from phone, local API control, Home Assistant REST remote, POST request app, LAN automation" />
+<link rel="canonical" href="https://remote97.com/guides/http-request-control.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/http-request-control.html" />
+<meta property="og:title" content="Control anything on your LAN with raw HTTP requests" />
+<meta property="og:description" content="Six HTTP methods, custom headers, JSON bodies, saved request library — from your phone." />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/"><img src="remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/">Home</a><a href="./">Guides</a><a href="https://remote97.com/#download">Download</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="ink">Ink</button>
+      <button type="button" data-theme-set="glass" class="active">Glass</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/">Home</a> &nbsp;/&nbsp; <a href="./">Guides</a> &nbsp;/&nbsp; HTTP requests</div>
+  <div class="article-head">
+    <span class="kicker">Universal</span>
+    <h1>Control anything on your LAN with raw HTTP requests</h1>
+    <p class="sub">Half the smart gear in a home theater speaks a plain HTTP API and nothing else. Remote97 gives you a real request console — six methods, custom headers, JSON bodies, saved per device — so you stop hunting for a vendor app that was abandoned in 2019.</p>
+    <div class="meta">5 min read · Android, Windows &amp; iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>Most "universal remote" apps only speak whatever protocol their vendor bothered to license. That leaves out the useful long tail: a Home Assistant instance on port 8123, an ESP32 running your LED strip, a NAS web API, a projector with a hidden <code>/cgi-bin</code> endpoint, a router you want to reboot from the couch.</p>
+    <p>They all take HTTP. So Remote97 ships a small, honest HTTP console: you describe a request once, name it, and it becomes a button on that device's page.</p>
+
+    <h2>What you can do</h2>
+    <ul>
+      <li><strong>Six methods</strong> — GET, POST, PUT, PATCH, DELETE, HEAD</li>
+      <li><strong>Base URL per device</strong> — e.g. <code>http://192.168.1.10:8123</code>; requests can use a relative path like <code>/api/services/light/turn_on</code></li>
+      <li><strong>Default headers</strong> — one <code>Key: Value</code> per line, e.g. <code>Authorization: Bearer …</code>. A single request can override any of them.</li>
+      <li><strong>Request body</strong> — JSON or anything else; text area appears right under the method chips as soon as you pick POST / PUT / PATCH / DELETE</li>
+      <li><strong>Timeout</strong> — 8 seconds by default, editable per device</li>
+      <li><strong>Saved library</strong> — name, edit and re-send as many requests as you want; each one keeps its own method, path, headers and body</li>
+      <li><strong>Real answers</strong> — after sending you see the status code, the round-trip time and the response body, so a 401 is obvious instead of a silent failure</li>
+    </ul>
+
+    <h2>Steps</h2>
+    <div class="steps-num">
+      <div class="step-row"><div class="n">1</div><div><h3>Add an "HTTP request" device</h3><p>Devices → Add → HTTP request. Give it the LAN IP and port of the thing you want to poke.</p></div></div>
+      <div class="step-row"><div class="n">2</div><div><h3>Fill in Base URL and headers</h3><p>Tap the gear icon. Put the token or API key in default headers once — every request inherits it.</p></div></div>
+      <div class="step-row"><div class="n">3</div><div><h3>Add a request</h3><p>Name it (e.g. "Lights on"), choose the method, then the path. For POST the body field sits directly under the method chips.</p></div></div>
+      <div class="step-row"><div class="n">4</div><div><h3>Send and watch the status</h3><p>Status code, duration and response body come back on the same screen. Edit and resend until it behaves.</p></div></div>
+    </div>
+
+    <div class="callout"><strong>No connection state to babysit.</strong> HTTP is fire-and-forget: Remote97 does not hold a socket open, does not heartbeat, and does not claim a device is "online" when it is simply not answering. You get the truth — a status code — instead of a fake green dot.</div>
+
+    <h2>A concrete example</h2>
+    <p>Turning on a light through Home Assistant from the couch:</p>
+    <ul>
+      <li>Base URL: <code>http://192.168.1.10:8123</code></li>
+      <li>Method: <code>POST</code>, path <code>/api/services/light/turn_on</code></li>
+      <li>Header: <code>Authorization: Bearer &lt;long-lived token&gt;</code></li>
+      <li>Body: <code>{"entity_id": "light.living_room"}</code></li>
+    </ul>
+    <p>Save it as "Living room lights". It now sits in that device's request list next to "Movie lights" and "Everything off".</p>
+
+    <h2>What it is not</h2>
+    <ul>
+      <li>Not a scripting engine — no variables, loops or conditional chains. It is a remote, not Postman.</li>
+      <li>Not a cloud service — requests go straight from your phone to the LAN address you typed. Nothing is proxied.</li>
+      <li>Not a TLS workaround — for <code>https://</code> endpoints with self-signed certificates some devices will refuse; prefer the LAN IP and the plain HTTP port when the device offers one.</li>
+    </ul>
+
+    <h2>Where it fits in a room</h2>
+    <p>Wire an HTTP request into a <a href="movie-night-scenes.html">"Movie night" scene</a> next to your AVR and projector, and one tap does the vendor gear <em>and</em> the DIY gear. If you have not read it yet, <a href="local-ip-control.html">why local IP control beats cloud hubs</a> explains the philosophy behind all of this.</p>
+  </div>
+
+  <div class="related">
+    <h2>Related guides</h2>
+    <div class="related-grid">
+      <a class="rcard" href="local-ip-control.html"><h3>Why local IP control beats cloud hubs</h3><p>Offline, private, no subscription.</p></a>
+      <a class="rcard" href="movie-night-scenes.html"><h3>One-tap movie night scene</h3><p>AVR, projector, lights and blinds together.</p></a>
+      <a class="rcard" href="serial-over-ip.html"><h3>Serial over IP gateways</h3><p>For gear that predates HTTP entirely.</p></a>
+      <a class="rcard" href="home-theater-smart-home-control.html"><h3>Whole-room AV control</h3><p>The full stack, from receiver to blinds.</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Ready to retire the remote drawer?</h2>
+    <p>Remote97 is free, works on Android, Windows and iOS, and needs no account.</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/#download">Download Remote97</a><a class="btn" href="./">All guides</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/">Home</a><a href="./">Guides</a><a href="https://remote97.com/support.html">Support</a><a href="https://remote97.com/privacy.html">Privacy</a></div>
+    <div class="f-note">Remote97 — pure-software home theater control. No cloud, no hub, no subscription.</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'remote97_wordmark_light.png':'remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

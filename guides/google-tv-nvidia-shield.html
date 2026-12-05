@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Google TV &amp; NVIDIA Shield remote from your phone | Remote97</title>
+<meta name="description" content="Pair with the official Google TV / Android TV Remote protocol: 6-digit on-screen PIN, D-pad, keyboard, app launch and reliable power on/off. Works with NVIDIA Shield, Chromecast with Google TV and Google TV sets from TCL, Hisense and Sony." />
+<meta name="keywords" content="Google TV remote app, Android TV remote, NVIDIA Shield remote, Chromecast Google TV remote, pair PIN, free remote" />
+<link rel="canonical" href="https://remote97.com/guides/google-tv-nvidia-shield.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/google-tv-nvidia-shield.html" />
+<meta property="og:title" content="Google TV &amp; NVIDIA Shield remote from your phone" />
+<meta property="og:description" content="Official pairing with a 6-digit PIN — D-pad, keyboard, apps and power." />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/"><img src="remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/">Home</a><a href="./">Guides</a><a href="https://remote97.com/#download">Download</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="ink">Ink</button>
+      <button type="button" data-theme-set="glass" class="active">Glass</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/">Home</a> &nbsp;/&nbsp; <a href="./">Guides</a> &nbsp;/&nbsp; Google TV</div>
+  <div class="article-head">
+    <span class="kicker">Streamer &amp; console</span>
+    <h1>Google TV &amp; NVIDIA Shield remote from your phone</h1>
+    <p class="sub">Google TV and Android TV support a real, documented remote protocol on ports 6466 and 6467 — the same one the Google TV app uses. Paired once with an on-screen PIN, your phone gets the D-pad, the keyboard, app shortcuts and a power button that actually means something.</p>
+    <div class="meta">5 min read · Android, Windows &amp; iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>Android TV "remote apps" usually fall into two camps: ADB-based hacks that need developer mode and break on every reboot, or vendor apps that only see their own box. The official Remote Protocol v2 is neither. The TV itself shows a PIN, trusts your phone after that, and keeps the trust — no developer options, no network ADB toggle.</p>
+
+    <h2>What you can do</h2>
+    <ul>
+      <li><strong>Full navigation</strong> — D-pad, select, back, home, menu</li>
+      <li><strong>Keyboard that reaches the TV</strong> — type searches and passwords from your phone instead of hunting letters with a D-pad</li>
+      <li><strong>Playback keys</strong> — play/pause, rewind, fast-forward</li>
+      <li><strong>Power on / off</strong> — sent as explicit wake and sleep commands rather than a blind "power" toggle, so the TV does not flip state because it misread one packet</li>
+      <li><strong>App shortcuts</strong> — jump straight into an installed app</li>
+    </ul>
+
+    <h2>Which devices work</h2>
+    <p>Anything running Google TV or Android TV with the Remote Service enabled — which is the default on:</p>
+    <ul>
+      <li>NVIDIA Shield (all recent models), including Shield TV Pro</li>
+      <li>Chromecast with Google TV / Google TV Streamer</li>
+      <li>Google TV sets from TCL, Hisense, Sony BRAVIA and others</li>
+      <li>Android TV boxes and TVs that expose ports 6466 / 6467 on the LAN</li>
+    </ul>
+
+    <h2>Steps</h2>
+    <div class="steps-num">
+      <div class="step-row"><div class="n">1</div><div><h3>Same WiFi / LAN</h3><p>The protocol is local-only. The phone and the TV must see each other — no guest network, no client isolation.</p></div></div>
+      <div class="step-row"><div class="n">2</div><div><h3>Add the device in Remote97</h3><p>It is discovered automatically. If not, add the TV's IP by hand.</p></div></div>
+      <div class="step-row"><div class="n">3</div><div><h3>Enter the 6-digit PIN</h3><p>The TV shows a PIN on screen — type it into the app. This is the same pairing flow the Google TV app uses.</p></div></div>
+      <div class="step-row"><div class="n">4</div><div><h3>Control</h3><p>D-pad and keyboard work immediately. Pairing survives app restarts; the TV only asks again if its own pairing data is reset.</p></div></div>
+    </div>
+
+    <div class="callout"><strong>Why the PIN matters.</strong> Remote97 generates its own key pair on first pairing. The TV trusts that key, not a shared password — so nobody else on the network can drive your screen just because they know your WiFi password.</div>
+
+    <h2>Honest limits</h2>
+    <ul>
+      <li><strong>No absolute volume slider.</strong> Android TV exposes relative volume keys, not "set volume to 30". Remote97 shows volume keys rather than faking a slider that snaps back.</li>
+      <li><strong>The TV must be reachable.</strong> In deep standby some boxes drop off the network entirely; power-on then depends on the device, not on the app.</li>
+      <li><strong>Menus differ by firmware.</strong> Instructions for enabling remote services, if a particular set has them off, live in that set's own settings — naming varies by OEM.</li>
+    </ul>
+
+    <h2>Pair it with the rest of the room</h2>
+    <p>A Shield plus a receiver plus a projector is exactly the case where one remote wins. Build a <a href="movie-night-scenes.html">movie-night scene</a> that wakes the Shield, sets the AVR input and dims the lights, or read the <a href="home-theater-smart-home-control.html">whole-room setup guide</a>.</p>
+  </div>
+
+  <div class="related">
+    <h2>Related guides</h2>
+    <div class="related-grid">
+      <a class="rcard" href="fire-tv.html"><h3>Fire TV &amp; Fire Stick remote</h3><p>The other big streaming OS, same idea.</p></a>
+      <a class="rcard" href="apple-tv.html"><h3>Apple TV remote for iPhone</h3><p>Companion-link pairing instead of PIN.</p></a>
+      <a class="rcard" href="movie-night-scenes.html"><h3>One-tap movie night scene</h3><p>Streamer, AVR, projector and lights.</p></a>
+      <a class="rcard" href="local-ip-control.html"><h3>Why local IP control beats cloud hubs</h3><p>No cloud, no account, no subscription.</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Ready to retire the remote drawer?</h2>
+    <p>Remote97 is free, works on Android, Windows and iOS, and needs no account.</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/#download">Download Remote97</a><a class="btn" href="./">All guides</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/">Home</a><a href="./">Guides</a><a href="https://remote97.com/support.html">Support</a><a href="https://remote97.com/privacy.html">Privacy</a></div>
+    <div class="f-note">Remote97 — pure-software home theater control. No cloud, no hub, no subscription.</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'remote97_wordmark_light.png':'remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>
