@@ -1463,13 +1463,17 @@
   }
 
   function fixGuides(lang){
-    var as = document.querySelectorAll('a[href^="guides/"]');
+    var hubs = ["tv-remote.html","av-receiver-remote.html","projector-remote.html","custom-remote.html"];
+    var as = document.querySelectorAll('a[href^="guides/"], a[href$="-remote.html"]');
     for (var i = 0; i < as.length; i++){
       var a = as[i];
       var base = a.getAttribute("data-guide-href");
       if (!base) { base = a.getAttribute("href"); a.setAttribute("data-guide-href", base); }
+      var isHub = hubs.indexOf(base) >= 0;
+      if (!isHub && base.indexOf("guides/") !== 0) continue;
       if (lang === "zh") {
-        a.setAttribute("href", base.indexOf("guides/zh/") === 0 ? base : base.replace(/^guides\//, "guides/zh/"));
+        a.setAttribute("href", isHub ? "zh/" + base
+          : (base.indexOf("guides/zh/") === 0 ? base : base.replace(/^guides\//, "guides/zh/")));
       } else {
         a.setAttribute("href", base);
       }

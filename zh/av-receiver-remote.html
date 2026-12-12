@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AV 功放遥控 App —— Denon、Marantz、Yamaha、Onkyo、Sony | Remote97</title>
+<meta name="description" content="把手机当成 AV 功放遥控器。Denon、Marantz、雅马哈、Onkyo、Pioneer、Integra 与 Sony 功放的电源、绝对音量、输入源、声场与多分区，全部走局域网 —— 不用红外发射器，不用中控主机。" />
+<meta name="keywords" content="AV 功放遥控 App, 天龙功放遥控, 马兰士遥控, 雅马哈 MusicCast 遥控, Onkyo eISCP 遥控, Sony 功放遥控, STR-DN 遥控, Anthem 遥控, 功放 IP 控制, 音量控制 App, 不用红外" />
+<link rel="canonical" href="https://remote97.com/zh/av-receiver-remote.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/zh/av-receiver-remote.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/av-receiver-remote.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/av-receiver-remote.html" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://remote97.com/zh/av-receiver-remote.html" />
+<meta property="og:title" content="AV 功放遥控 App —— Denon、Marantz、Yamaha、Onkyo、Sony" />
+<meta property="og:description" content="电源、绝对音量、输入源、声场与多分区，覆盖大家真正在用的功放 —— 走局域网，不用红外。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AV 功放遥控 App —— Denon、Marantz、Yamaha、Onkyo、Sony" />
+<meta name="twitter:description" content="通过 WiFi 用手机控制 AV 功放 —— 那个你永远找不到的原配遥控器。" />
+<meta name="twitter:image" content="https://remote97.com/og-image.png" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guides/guide.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "AV 功放遥控 App —— Denon、Marantz、Yamaha、Onkyo、Sony",
+  "description": "通过局域网用手机控制 AV 功放：电源、绝对音量、输入源、声场与多分区。",
+  "url": "https://remote97.com/zh/av-receiver-remote.html",
+  "inLanguage": "zh-CN",
+  "isPartOf": { "@type": "WebSite", "name": "Remote97", "url": "https://remote97.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "功放需要支持网络控制吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "需要。Remote97 走的是功放自己的网络接口 —— 和厂商自家 App 用的是同一个。近十年中端及以上的 Denon、Marantz、雅马哈、Onkyo、Pioneer、Integra 与索尼功放基本都有。完全没有网口的功放，这种方式控制不了。" }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么功放待机时没反应？",
+      "acceptedAnswer": { "@type": "Answer", "text": "多数功放只有在设置菜单里打开 Network Standby / Network Control / IP Control 之后，待机时才会保留网络芯片供电。关着的话，功放会从网络上消失，只能用实体遥控器或者 HDMI-CEC 唤醒。" }
+    },
+    {
+      "@type": "Question",
+      "name": "音量滑块是绝对音量还是相对音量？",
+      "acceptedAnswer": { "@type": "Answer", "text": "Remote97 读取功放自身的音量量程再映射到滑块上，所以天龙 0–98 和雅马哈 0–80 都能铺满整条滑块。App 不会自己编一个量程 —— 功放报的是 0.5 dB 步进，滑块就按 0.5 dB 走。" }
+    },
+    {
+      "@type": "Question",
+      "name": "能控制 zone 2 和 zone 3 吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "功放在网络上公开了分区的就能（Denon / Marantz 的 Z2 / Z3、雅马哈的各区、Onkyo 的 zone 2）。每个分区是独立的一块控制面板，所以主厅和厨房可以放不同的源、不同的音量。" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="../guides/zh/">指南</a><a href="tv-remote.html">电视遥控</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../av-receiver-remote.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; AV 功放遥控</div>
+  <div class="article-head">
+    <span class="kicker">AV 功放</span>
+    <h1>AV 功放遥控 App —— 用手机替掉那块六十个按键的砖头</h1>
+    <p class="sub">电源、音量、输入源与声场，都落在你手上这台功放。Denon、Marantz、雅马哈、Onkyo、Pioneer、Integra、Anthem 与 Sony，走局域网控制，不用红外对准。</p>
+    <div class="meta">免费 · Android、Windows 与 iOS · 无需账号，无需订阅</div>
+  </div>
+
+  <div class="article-body">
+    <p>AV 功放是家庭影院里唯一一个电视遥控器替不掉的盒子：音量、输入源和环绕模式都在它手上。近十年出厂的功放几乎都带网口，网口后面就有一层控制接口 —— 厂商自己的手机 App 用的就是它。Remote97 讲同一套接口，所以它能配上你已有的设备，而不是让你再去买一个中控。</p>
+
+    <h2>能控制什么</h2>
+    <ul>
+      <li><strong>开机 / 待机</strong> —— 功放允许的话，可以从网络待机状态唤醒。</li>
+      <li><strong>主音量与静音</strong> —— 按功放真实量程缩放的绝对音量滑块，另有精调步进。</li>
+      <li><strong>输入源切换</strong> —— HDMI 1–8、唱机、光纤、网络与蓝牙，都按名字列出来。</li>
+      <li><strong>声场模式</strong> —— Dolby、DTS、立体声、Direct，以及厂商自己的 DSP 模式，列表从功放本身读取，不是写死的表格。</li>
+      <li><strong>分区</strong> —— 主区再加 zone 2 / zone 3（功放公开了就有），每个区有自己的音量与输入源。</li>
+      <li><strong>音调与 EQ</strong> —— 在网络上公开低音、高音与声道电平的机型可以调。</li>
+    </ul>
+
+    <h2>支持的功放</h2>
+    <ul>
+      <li><strong>Denon / Marantz</strong> —— 功放网口上那套经典的类 telnet 命令接口，绝对音量、输入源名称、声场与分区都在里面。</li>
+      <li><strong>雅马哈</strong> —— 雅马哈 Extended Control API（MusicCast 用的同一套），覆盖输入源、声音程序、音量与分区。</li>
+      <li><strong>Onkyo / Pioneer / Integra</strong> —— eISCP，走 TCP 60128 端口，聆听模式与输入源名称从功放读取。</li>
+      <li><strong>Sony AV 功放（STR 系列）</strong> —— 索尼 Audio Control API，HTTP 走 10000 端口，可选 Pre-Shared Key 认证。发现与身份都来自设备本身，所以同一网络上的索尼功放和索尼电视会被当成两台不同的设备。</li>
+      <li><strong>Anthem</strong> —— 功放的文本控制接口，用于电源、音量与输入源。</li>
+      <li><strong>Denon / Marantz 内置的 HEOS</strong> —— 在功放控制之上再加流媒体传输、分组与正在播放。</li>
+    </ul>
+
+    <div class="callout"><strong>说清楚边界：</strong>这是网络控制，不是红外。功放没有网口，或者菜单里把网络控制关掉了，Remote97 就够不到它。也没有 HDMI-CEC 那套花招 —— Remote97 不会假装自己是一台电视。</div>
+
+    <h2>为什么这个滑块手感是对的</h2>
+    <p>粗糙的遥控 App 会在你拖动的每个像素上发一次「音量 +1」。真功放的 socket 表小得像张邮票；灌满了网络栈就卡住，App 看起来死掉，功放也不再应答，直到你断电重启。Remote97 把一次拖动压成一条绝对音量写入；协议只支持上/下的时候，就串行排队逐个发 —— 和拧实体旋钮一样的行为，但不会堆一整队过期命令。</p>
+
+    <h2>三步配好</h2>
+    <div class="steps-num">
+      <div class="step-row"><div class="n">1</div><div><h3>把功放接上网</h3><p>有线或 WiFi，并在功放设置菜单里打开 <em>Network Standby</em> / <em>IP Control</em>，这样关机后它仍然可被访问。</p></div></div>
+      <div class="step-row"><div class="n">2</div><div><h3>让 Remote97 找到它</h3><p>在同一网络里打开 App，功放会被自动发现；网络屏蔽了发现协议的话，直接按 IP 添加。</p></div></div>
+      <div class="step-row"><div class="n">3</div><div><h3>加进场景</h3><p>把「功放开机 → 切到 Apple TV → 音量 42」串成一键，再把功放面板和电视、播放器摆在同一个自定义页面上。</p></div></div>
+    </div>
+
+    <h2>常见问题</h2>
+    <h3>需要厂商的云账号吗？</h3>
+    <p>不需要。所有指令都发往你自己局域网里的功放 IP。把外网拔掉，遥控照样能用 —— 本地控制的意义就在这。</p>
+    <h3>老一点的功放能用吗？</h3>
+    <p>如果这台功放自家的手机 App 能通过 WiFi 用，Remote97 通常也能和它对话。如果机型根本不带网络控制，那就不行。</p>
+    <h3>HEOS、Sonos 或者 WiiM 音箱呢？</h3>
+    <p>那些是另外的设备类型，有各自的控制界面 —— 见<a href="../guides/zh/whole-home-audio.html">多房间音响指南</a>。内置 HEOS 的天龙功放会同时暴露两套面板。</p>
+  </div>
+
+  <div class="related">
+    <h2>功放相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="../guides/zh/denon-marantz.html"><h3>Denon 与 Marantz 功放</h3><p>音量、输入源、声场与电源，全部走网络。</p></a>
+      <a class="rcard" href="../guides/zh/yamaha-musiccast.html"><h3>雅马哈 MusicCast / 功放</h3><p>雅马哈 Extended Control：输入源、声音程序、分区。</p></a>
+      <a class="rcard" href="../guides/zh/onkyo-avr.html"><h3>Onkyo / Pioneer / Integra</h3><p>60128 端口上的 eISCP —— 连聆听模式一起。</p></a>
+      <a class="rcard" href="../guides/zh/sony-avr.html"><h3>Sony AV 功放</h3><p>10000 端口上的 Audio Control API，支持 Pre-Shared Key。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>一个遥控器管整个机架</h2>
+    <p>功放、电视、播放器与灯光在一个 App 里 —— 免费、纯本地、无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="../guides/zh/">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="../guides/zh/">指南</a><a href="tv-remote.html">电视遥控</a><a href="projector-remote.html">投影机</a><a href="custom-remote.html">自定义面板</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。无云端、无中控、无订阅。各品牌名称与商标归其所有者所有。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

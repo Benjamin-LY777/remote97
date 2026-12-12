@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>自己搭一块遥控面板 —— 不用写代码 | Remote97</title>
+<meta name="description" content="把真正在用的设备拼成一块控制页：功放音量、电视电源、播放器导航、灯光、摄像头与 RS-232 指令。Android、Windows 与 iOS 上的自定义遥控面板与一键场景 —— 纯本地，不用写代码。" />
+<meta name="keywords" content="自定义遥控 App, 自己搭遥控, 控制面板 App, 万能遥控布局, 串口转 IP App, HTTP 指令遥控, 网络唤醒按钮, 家庭影院控制台, 零代码遥控" />
+<link rel="canonical" href="https://remote97.com/zh/custom-remote.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/zh/custom-remote.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/custom-remote.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/custom-remote.html" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://remote97.com/zh/custom-remote.html" />
+<meta property="og:title" content="自己搭一块遥控面板 —— 不用写代码" />
+<meta property="og:description" content="一页装下你真正会按的那些控制：功放音量、电视电源、播放器导航、灯光、摄像头、串口指令。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="自己搭一块遥控面板 —— 不用写代码" />
+<meta name="twitter:description" content="别在五个遥控器之间翻页了。把真正会按的六个键放在同一屏。" />
+<meta name="twitter:image" content="https://remote97.com/og-image.png" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guides/guide.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "自己搭一块遥控面板 —— 不用写代码",
+  "description": "用已支持的设备、串口转 IP 网关、HTTP 端点与网络唤醒目标拼出自定义遥控面板与场景。",
+  "url": "https://remote97.com/zh/custom-remote.html",
+  "inLanguage": "zh-CN",
+  "isPartOf": { "@type": "WebSite", "name": "Remote97", "url": "https://remote97.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "搭一块面板需要写代码吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "不需要。选一台设备，选它本来就公开的某条指令，然后放到网格上。指令来自设备自己的协议：功放提供输入源、音量与声场，串口网关提供你加进指令库里的那些命令。" }
+    },
+    {
+      "@type": "Question",
+      "name": "面板能控制完全没有 App 的设备吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "能，有两种方式：给任何带 Web API 的设备做一个原始 HTTP 请求按钮；给 RS-232 / RS-485 设备（幕布、升降架、电源时序器、老式 AV 处理器）用串口转 IP 网关。两者都能和其余设备放在同一块面板上。" }
+    },
+    {
+      "@type": "Question",
+      "name": "面板和场景有什么区别？",
+      "acceptedAnswer": { "@type": "Answer", "text": "面板是你按的东西，场景是发生后的事。面板是给一个房间或一件事排布的控件；场景是一串有顺序的动作，步骤之间带延迟 —— 开机、等待、切输入、设音量、调暗灯光 —— 由一个按钮触发。" }
+    },
+    {
+      "@type": "Question",
+      "name": "离线能用吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "能。面板、场景与设备设置都存你自己设备上，每条指令直接发往局域网里的目标。没有账号，中间也没有服务器，所以断网不影响任何功能。" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="../guides/zh/">指南</a><a href="av-receiver-remote.html">AV 功放</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../custom-remote.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; 自定义面板</div>
+  <div class="article-head">
+    <span class="kicker">自定义面板</span>
+    <h1>把你真正需要的那个遥控器搭出来</h1>
+    <p class="sub">每个万能遥控器出厂时都带着别人的按键排布。Remote97 让你用自己真会按的那些控制拼出一页 —— 跨品牌、跨协议 —— 再串成场景。</p>
+    <div class="meta">免费 · Android、Windows 与 iOS · 纯本地，不用写代码</div>
+  </div>
+
+  <div class="article-body">
+    <p>一个家庭影院通常有五六个遥控器，因为没有任何一家厂商能把功放、电视、播放器、投影机和灯全包了。万能遥控器的解法是一整墙按键，照着「平均用户」设计 —— 而这个平均用户并不存在。另一种做法是自己拼一块面板：挑出周五晚上真会按的那六七件事，放在一屏上，完事。</p>
+
+    <h2>面板上能放什么</h2>
+    <ul>
+      <li><strong>任意已支持设备的控制</strong> —— 功放音量与输入源、电视电源、播放器导航、投影机电源、灯光场景、摄像头画面。</li>
+      <li><strong>滑块与开关</strong> —— 会公开数值的灯才有音量、亮度与颜色滑块；不能报值的设备，不会给它画滑块。</li>
+      <li><strong>场景按钮</strong> —— 一整串有顺序的动作藏在一个按钮后面。</li>
+      <li><strong>原始 HTTP 按钮</strong> —— 局域网里任意 Web API，方法、请求头与请求体都由你指定。</li>
+      <li><strong>串口指令</strong> —— 通过串口转 IP 网关发送 ASCII 或 HEX 字符串，给完全没有网络协议栈的设备用。</li>
+      <li><strong>网络唤醒按钮</strong> —— 给没有别的开机手段的 PC、NAS 或媒体服务器发一个 magic packet。</li>
+    </ul>
+
+    <h2>为什么一块面板胜过五个 App</h2>
+    <p>因为切换上下文的代价比多点几下更高。安静片段里想调小音量，不该意味着先找到功放 App、等它连上、再找到正确的分区。在面板上，它离你正在用的方向键只有一次拇指移动。</p>
+    <p>同样的道理适用于多个房间：客厅面板和卧室面板可以共用同一台功放，但音量上限不一样，也不必看到另一个房间的投影机。</p>
+
+    <div class="callout"><strong>说清楚边界：</strong>面板只能放目标设备真正公开的指令。不能报音量的电视，得到的是一个静音键，而不是一个滑块。Remote97 不会为了让格子填满而伪造一个控件。</div>
+
+    <h2>场景：有顺序的那一半</h2>
+    <p>面板是用来按的，场景是藏在面板按钮后面的那串流程。真实 AV 设备需要顺序和时间：功放要先唤醒才接受输入切换，投影机需要预热间隙，幕布要先落下画面才出现。场景按指定顺序执行步骤，步骤之间带延迟，某一步失败就如实报失败，不会假装成功。</p>
+    <div class="steps-num">
+      <div class="step-row"><div class="n">1</div><div><h3>添加你的设备</h3><p>在局域网里自动发现，或者按 IP 添加。每台设备自带它的指令集。</p></div></div>
+      <div class="step-row"><div class="n">2</div><div><h3>排布面板</h3><p>按手期待的顺序把控件拖到网格上 —— 音量放右边，播放控制放中间，场景放底部。</p></div></div>
+      <div class="step-row"><div class="n">3</div><div><h3>串成场景</h3><p>开机、延迟、切输入、设音量、灯光。起一个家里人一看就懂的名字。</p></div></div>
+    </div>
+
+    <h2>笔记本上也能跑</h2>
+    <p>Windows 版是同一个 App、同一批面板，另外多了键盘快捷键 —— 当 HTPC 本身就是被控对象时很有用。面板和场景天然同步，因为它们都建立在同一份设备列表上，而不是某个云端配置里。</p>
+
+    <h2>常见问题</h2>
+    <h3>面板数量有上限吗？</h3>
+    <p>实际上没有。面板只是对已添加设备的排布；把一台设备放进第二块面板不会多建一条连接。</p>
+    <h3>能把面板分享给别人吗？</h3>
+    <p>面板存在你自己的设备上，不上传到任何地方，这正是重点。没有可分享的账号，也没有服务器存着你的户型。</p>
+  </div>
+
+  <div class="related">
+    <h2>搭建相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="../guides/zh/serial-over-ip.html"><h3>串口转 IP</h3><p>把 RS-232 / RS-485 设备变成面板按钮与场景步骤。</p></a>
+      <a class="rcard" href="../guides/zh/http-request-control.html"><h3>原始 HTTP 控制</h3><p>六种方法、自定义请求头、可保存的请求库。</p></a>
+      <a class="rcard" href="../guides/zh/movie-night-scenes.html"><h3>一键场景</h3><p>跨设备的有序步骤，步骤之间带延迟。</p></a>
+      <a class="rcard" href="../guides/zh/home-theater-smart-home-control.html"><h3>完整搭建指南</h3><p>整间影音室与智能家居控制，从零到跑通。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>你的排布，你的按键</h2>
+    <p>Android、Windows 与 iOS 上免费。无需账号、无云端、无订阅。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="../guides/zh/">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="../guides/zh/">指南</a><a href="av-receiver-remote.html">AV 功放</a><a href="tv-remote.html">电视遥控</a><a href="projector-remote.html">投影机</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。无云端、无中控、无订阅。各品牌名称与商标归其所有者所有。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>
