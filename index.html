@@ -299,6 +299,9 @@
   .vcard h3{font-size:16px;font-weight:700;margin-bottom:12px;color:var(--ink)}
   .vcard h3 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:11px;vertical-align:2px}
   .vcard p{color:var(--mid);font-size:14.5px}
+  a.vcard{display:block;transition:.18s}
+  a.vcard:hover{transform:translateY(-3px);border-color:var(--accent-line)}
+  a.vcard h3::after{content:" \2192";color:var(--accent);font-weight:700}
   .glinks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
   .glinks a{font-size:14px;font-weight:600;color:var(--accent-ink);border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:12px;padding:14px 16px;transition:.18s;line-height:1.45}
   .glinks a:hover{transform:translateY(-2px);border-color:var(--accent)}
@@ -642,20 +645,20 @@
       <img src="remote97_wordmark.png" alt="Remote97" />
     </a>
     <nav>
-      <a href="#how" data-i18n="nav.how">工作原理</a>
-      <a href="#features" data-i18n="nav.features">功能</a>
-      <a href="#devices" data-i18n="nav.devices">支持设备</a>
-      <a href="#faq" data-i18n="nav.faq">常见问题</a>
-      <a href="#download" data-i18n="nav.download" class="keep">下载</a>
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#devices" data-i18n="nav.devices">Devices</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#download" data-i18n="nav.download" class="keep">Download</a>
       <a href="guides/index.html" data-i18n="nav.guides">Guides</a>
-      <a href="privacy.html" data-i18n="nav.privacy">隐私政策</a>
+      <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
     </nav>
     <a class="gh-link" href="https://github.com/Benjamin-LY777/remote97" aria-label="GitHub">
       <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
     <div class="theme-toggle" id="themeToggle" role="group" aria-label="Theme">
-      <button type="button" data-theme-set="ink" class="active" data-i18n="theme.ink">水墨</button>
-      <button type="button" data-theme-set="glass" data-i18n="theme.glass">液态玻璃</button>
+      <button type="button" data-theme-set="ink" class="active" data-i18n="theme.ink">Ink</button>
+      <button type="button" data-theme-set="glass" data-i18n="theme.glass">Liquid Glass</button>
     </div>
     <div class="lang" id="langBar" role="group" aria-label="Language">
       <button type="button" data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="3.5"/><rect x="25" width="10" height="40" fill="#fff"/><rect y="15" width="60" height="10" fill="#fff"/><rect x="27" width="6" height="40" fill="#C8102E"/><rect y="17" width="60" height="6" fill="#C8102E"/></svg></button>
@@ -674,9 +677,9 @@
     <div class="wash a"></div><div class="wash b"></div><div class="wash c"></div>
     <div class="wrap hero-grid">
       <div>
-        <span class="kicker fade" data-i18n="hero.kicker">纯软件中控 · 无需硬件</span>
-        <h1 class="fade"><span data-i18n="hero.title_html">一个 App，掌控<em>整个家庭影院</em></span></h1>
-        <p class="hero-sub fade" data-i18n="hero.sub">把功放、电视、流媒体、投影机、多房间音响、摄像头与智能灯收进一个本地网络遥控——不需要红外发射器，不需要中控主机，也没有订阅费。</p>
+        <span class="kicker fade" data-i18n="hero.kicker">Pure software · no hardware hub</span>
+        <h1 class="fade"><span data-i18n="hero.title_html">One app. Every device. <em>Total control.</em></span></h1>
+        <p class="hero-sub fade" data-i18n="hero.sub">Control your TV, AV receiver, streamers, projector, speakers, cameras and lights from one app — over your local Wi-Fi. No IR blaster, no hub, no subscription.</p>
         <div class="ctas fade2">
           <a class="btn btn-primary" href="#download">
             <svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
@@ -686,11 +689,11 @@
           <a class="btn" href="guides/home-theater-smart-home-control.html" data-i18n="hero.btn.deep">Whole-room AV setup →</a>
         </div>
         <div class="hero-meta fade2">
-          <span data-i18n="hero.m1">免费 · 无广告</span>
-          <span data-i18n="hero.m2">数据不出局域网</span>
+          <span data-i18n="hero.m1">Free · no ads</span>
+          <span data-i18n="hero.m2">Data never leaves your LAN</span>
           <span data-i18n="hero.m3">v1.2.9 · Windows / Android / iOS</span>
         </div>
-        <p class="dl-note" data-i18n="hero.note">全部 6 种下载方式见下方 ↓</p>
+        <p class="dl-note" data-i18n="hero.note">All 6 download options below ↓</p>
       </div>
       <div class="phone-stage">
         <div class="phone">
@@ -715,7 +718,7 @@
   <!-- ============ BRAND STRIP ============ -->
   <div class="strip">
     <div class="wrap">
-      <span class="lab" data-i18n="strip.lab">已支持</span>
+      <span class="lab" data-i18n="strip.lab">Works with</span>
       <span class="names">Denon · Marantz · Yamaha · Onkyo / Integra · Sony · Samsung · LG · Xiaomi / Redmi · Google TV · Philips · Vizio · Apple TV · Roku · Fire TV · NVIDIA Shield · Sonos · HEOS · Bluesound · WiiM · Arylic · XGIMI · Philips Hue · ONVIF · Wake-on-LAN …</span>
     </div>
   </div>
@@ -723,24 +726,24 @@
   <!-- ============ HOW IT WORKS ============ -->
   <section id="how" class="wrap">
     <div class="sec-head">
-      <h2 data-i18n="how.title">几分钟即可上手</h2>
-      <p class="sec-sub" data-i18n="how.sub">无需中控主机、无需布线、无需注册账号。</p>
+      <h2 data-i18n="how.title">Up and running in minutes</h2>
+      <p class="sec-sub" data-i18n="how.sub">No hub, no wiring, no account.</p>
     </div>
     <div class="steps">
       <div class="step">
         <div class="num" data-i18n="how.s1.num">STEP 1</div>
-        <h3 data-i18n="how.s1.t">安装并打开</h3>
-        <p data-i18n="how.s1.d">从 Google Play、App Store、Microsoft Store，或直接下载 APK / ZIP。无需注册账号，也没有繁琐的设置向导——打开即用。</p>
+        <h3 data-i18n="how.s1.t">Install & open</h3>
+        <p data-i18n="how.s1.d">Get it from Google Play, the App Store, Microsoft Store, or a direct APK / ZIP. No account and no setup wizard — just open it.</p>
       </div>
       <div class="step">
         <div class="num" data-i18n="how.s2.num">STEP 2</div>
-        <h3 data-i18n="how.s2.t">自动发现</h3>
-        <p data-i18n="how.s2.d">Remote97 通过 SSDP、mDNS 与定向探针扫描你的 WiFi，列出所有兼容的设备。从列表里挑出属于你的那些即可。</p>
+        <h3 data-i18n="how.s2.t">Auto-discover</h3>
+        <p data-i18n="how.s2.d">Remote97 scans your WiFi with SSDP, mDNS and targeted probes, then lists every compatible device it finds. Pick the ones that are yours.</p>
       </div>
       <div class="step">
         <div class="num" data-i18n="how.s3.num">STEP 3</div>
-        <h3 data-i18n="how.s3.t">控制与自动化</h3>
-        <p data-i18n="how.s3.d">点开任意设备即可遥控。把设备归入房间，再把它们串成「观影模式」这样的一键场景，按顺序自动执行。</p>
+        <h3 data-i18n="how.s3.t">Control & automate</h3>
+        <p data-i18n="how.s3.d">Tap any device to control it. Group devices into rooms, then chain them into one-tap scenes like “Movie night”.</p>
       </div>
     </div>
   </section>
@@ -748,58 +751,58 @@
   <!-- ============ CAPABILITIES (detailed) ============ -->
   <section id="capabilities" class="wrap">
     <div class="sec-head">
-      <h2 data-i18n="cap.title">实体遥控器能做的，这里都能做</h2>
-      <p class="sec-sub" data-i18n="cap.sub">更少的遥控、更统一的界面、更强的自动化。</p>
+      <h2 data-i18n="cap.title">Everything a physical remote does</h2>
+      <p class="sec-sub" data-i18n="cap.sub">Fewer remotes, one consistent interface, more automation.</p>
     </div>
     <div class="capgrid">
-      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap1.t">统一音量与静音</h3><p data-i18n="cap1.d">跨设备统一调节音量与静音，多台设备同步不混乱。</p></div></div>
-      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap2.t">输入源 / 信号切换</h3><p data-i18n="cap2.d">一键在 HDMI、电视、机顶盒等信号源之间切换。</p></div></div>
-      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap3.t">电源与待机</h3><p data-i18n="cap3.d">开机、关机、待机一键完成，可批量操作整组设备。</p></div></div>
-      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap4.t">音效模式 / 环绕预设</h3><p data-i18n="cap4.d">切换 Dolby、DTS、 stereo 等音效模式（Denon / Marantz 等支持时）。</p></div></div>
-      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap5.t">设备级 EQ 与音调</h3><p data-i18n="cap5.d">在支持的功放 / 音响上调节均衡器、低音、高音。</p></div></div>
-      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap6.t">屏幕文字输入</h3><p data-i18n="cap6.d">为 Apple TV、Android TV 等调用系统键盘输入账号与搜索词。</p></div></div>
-      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap7.t">多房间分组</h3><p data-i18n="cap7.d">把 Sonos、BluOS、WiiM 归为一组，一处控制全屋声音。</p></div></div>
-      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap8.t">自定义遥控布局</h3><p data-i18n="cap8.d">按使用习惯排列按键，常用功能触手可及。</p></div></div>
-      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap9.t">深浅主题随房间</h3><p data-i18n="cap9.d">内置水墨与液态玻璃等多套主题，匹配不同光线环境。</p></div></div>
-      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap10.t">Windows 键盘快捷键</h3><p data-i18n="cap10.d">在电脑上当遥控器用时，可用键盘快速调音量、切源。</p></div></div>
+      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap1.t">Unified volume & mute</h3><p data-i18n="cap1.d">Adjust volume and mute across devices; keep several in sync without confusion.</p></div></div>
+      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap2.t">Input / source switching</h3><p data-i18n="cap2.d">Jump between HDMI, TV, set-top box and other inputs with one tap.</p></div></div>
+      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap3.t">Power & standby</h3><p data-i18n="cap3.d">Power on, off and standby in one tap — and batch a whole group at once.</p></div></div>
+      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap4.t">Sound modes / surround</h3><p data-i18n="cap4.d">Switch Dolby, DTS, stereo and more (on Denon / Marantz and others that support it).</p></div></div>
+      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap5.t">Per-device EQ & tone</h3><p data-i18n="cap5.d">Tune equalizer, bass and treble on supported receivers and speakers.</p></div></div>
+      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap6.t">On-screen text input</h3><p data-i18n="cap6.d">Bring up the system keyboard for Apple TV, Android TV and others to type accounts and searches.</p></div></div>
+      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap7.t">Multi-room grouping</h3><p data-i18n="cap7.d">Group Sonos, BluOS and WiiM into one zone and control whole-home audio from a single place.</p></div></div>
+      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap8.t">Customizable layouts</h3><p data-i18n="cap8.d">Arrange buttons to your habits so the controls you use most are always within reach.</p></div></div>
+      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap9.t">Themes for any room</h3><p data-i18n="cap9.d">Multiple built-in themes — ink, liquid glass and more — to match different lighting.</p></div></div>
+      <div class="cap"><span class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><div><h3 data-i18n="cap10.t">Windows keyboard shortcuts</h3><p data-i18n="cap10.d">On a PC, use the keyboard to change volume and switch sources quickly.</p></div></div>
     </div>
   </section>
 
   <!-- ============ SCENARIOS ============ -->
   <section id="scenarios" class="wrap">
     <div class="sec-head">
-      <h2 data-i18n="scen.title">为真实的居家夜晚而做</h2>
-      <p class="sec-sub" data-i18n="scen.sub">不是功能清单，而是你每天会用到的时刻。</p>
+      <h2 data-i18n="scen.title">Made for real evenings at home</h2>
+      <p class="sec-sub" data-i18n="scen.sub">Not a feature list — the moments you'll actually use.</p>
     </div>
     <div class="scgrid">
       <div class="scard">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 12.5 5-3.5-5-3.5v7z"/></svg></div>
-        <h3 data-i18n="sc1.t">观影之夜</h3>
-        <p data-i18n="sc1.d">一键进入观影模式，灯光、设备、声音自动就位。</p>
+        <h3 data-i18n="sc1.t">Movie night</h3>
+        <p data-i18n="sc1.d">One tap enters movie mode; lights, devices and sound fall into place.</p>
         <ul>
-          <li data-i18n="sc1.l1">功放开机，自动切到 Apple TV 输入</li>
-          <li data-i18n="sc1.l2">电视亮起，音量设到合适档位</li>
-          <li data-i18n="sc1.l3">无需再找第三把遥控器</li>
+          <li data-i18n="sc1.l1">Receiver powers on and switches to Apple TV</li>
+          <li data-i18n="sc1.l2">TV comes on, volume set to a sensible level</li>
+          <li data-i18n="sc1.l3">No third remote to hunt for</li>
         </ul>
       </div>
       <div class="scard">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 14.5a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z"/></svg></div>
-        <h3 data-i18n="sc2.t">全屋音乐</h3>
-        <p data-i18n="sc2.d">把分散的音响收进一个界面，一处操控全屋声音。</p>
+        <h3 data-i18n="sc2.t">Music everywhere</h3>
+        <p data-i18n="sc2.d">Pull scattered speakers into one screen and run whole-home sound from one place.</p>
         <ul>
-          <li data-i18n="sc2.l1">Sonos + BluOS + WiiM 统一编组</li>
-          <li data-i18n="sc2.l2">同步播放，或分区各听各的</li>
-          <li data-i18n="sc2.l3">音量、曲目一处调</li>
+          <li data-i18n="sc2.l1">Sonos + BluOS + WiiM grouped together</li>
+          <li data-i18n="sc2.l2">Sync playback, or split into zones</li>
+          <li data-i18n="sc2.l3">Volume and tracks controlled in one spot</li>
         </ul>
       </div>
       <div class="scard">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2v6l2.3 4.2A2 2 0 0 1 14.6 17H9.4a2 2 0 0 1-1.7-2.8L10 10V4a2 2 0 0 1 2-2zm0 19a2.5 2.5 0 0 1-2.5-2.5h5A2.5 2.5 0 0 1 12 21z"/></svg></div>
-        <h3 data-i18n="sc3.t">静夜模式</h3>
-        <p data-i18n="sc3.d">深夜不想吵到家人，几步把声音收起来。</p>
+        <h3 data-i18n="sc3.t">Quiet late night</h3>
+        <p data-i18n="sc3.d">Late at night and don't want to wake anyone? Tuck the sound away in a few taps.</p>
         <ul>
-          <li data-i18n="sc3.l1">一键降低整体音量</li>
-          <li data-i18n="sc3.l2">切到立体声、关掉低音炮</li>
-          <li data-i18n="sc3.l3">不必再摸黑找遥控器</li>
+          <li data-i18n="sc3.l1">Drop the overall volume in one tap</li>
+          <li data-i18n="sc3.l2">Switch to stereo and mute the sub</li>
+          <li data-i18n="sc3.l3">No fumbling for remotes in the dark</li>
         </ul>
       </div>
     </div>
@@ -808,14 +811,14 @@
   <!-- ============ FEATURES ============ -->
   <section id="features" class="wrap">
     <div class="sec-head">
-      <h2 data-i18n="feat.title">为整套影音系统而生</h2>
-      <p class="sec-sub" data-i18n="feat.sub">过去需要一把把遥控器做的事，现在集中在一处。</p>
+      <h2 data-i18n="feat.title">Built for the whole system</h2>
+      <p class="sec-sub" data-i18n="feat.sub">What used to take a drawer full of remotes — now in one place.</p>
     </div>
     <div class="fgrid">
       <div class="fcard big">
         <div>
-          <h3 data-i18n="f1.t">纯局域网控制</h3>
-          <p data-i18n="f1.d">所有指令都走本地网络，不经过任何云端服务器——家里外网断了，照样能控。</p>
+          <h3 data-i18n="f1.t">Pure local control</h3>
+          <p data-i18n="f1.d">Every command stays on your home network (Telnet / HTTP / WebSocket / UPnP / mDNS). No cloud in between — it works even when the internet is down.</p>
         </div>
         <div class="chips">
           <span class="chip o">Local</span>
@@ -827,12 +830,12 @@
           <span class="chip">SSDP</span>
         </div>
       </div>
-      <div class="fcard"><h3 data-i18n="f2.t">多品牌统一遥控</h3><p data-i18n="f2.d">功放、电视、流媒体播放器集中在同一界面，告别茶几上的遥控器堆。</p></div>
-      <div class="fcard"><h3 data-i18n="f3.t">一键场景</h3><p data-i18n="f3.d">「观影模式」一键联动：开功放、切信号源、调音量，按你编排的顺序自动完成。</p></div>
-      <div class="fcard"><h3 data-i18n="f4.t">自动发现</h3><p data-i18n="f4.d">打开 App 即自动扫描同一 WiFi 下的设备，选中即连，无需手动配置 IP。</p></div>
-      <div class="fcard"><h3 data-i18n="f5.t">多端覆盖</h3><p data-i18n="f5.d">Android、Windows、iOS 三端同一体验，手机、平板、电脑都能当遥控器。</p></div>
-      <div class="fcard"><h3 data-i18n="f6.t">持续扩展</h3><p data-i18n="f6.d">覆盖功放、电视、流媒体、投影机、多房间音响、摄像头与智能灯；协议走本地网络，新机型与固件持续跟进。</p></div>
-      <div class="fcard"><h3 data-i18n="f7.t">自定义控制板</h3><p data-i18n="f7.d">把不同设备的常用控件聚合到同一页面——功放音量、电视电源、Apple TV 导航自由排布，组成一个专属遥控界面，一屏掌控整个影音系统。</p></div>
+      <div class="fcard"><h3 data-i18n="f2.t">One remote for every brand</h3><p data-i18n="f2.d">Receivers, TVs and streamers in a single interface. Retire the pile of remotes on the coffee table.</p></div>
+      <div class="fcard"><h3 data-i18n="f3.t">One-tap scenes</h3><p data-i18n="f3.d">“Movie night” runs your sequence automatically: power the receiver, switch inputs, set the volume.</p></div>
+      <div class="fcard"><h3 data-i18n="f4.t">Automatic discovery</h3><p data-i18n="f4.d">Open the app and devices on your WiFi appear on their own — no manual IP setup.</p></div>
+      <div class="fcard"><h3 data-i18n="f5.t">Every screen</h3><p data-i18n="f5.d">Android, Windows and iOS share the same experience. Phone, tablet or PC — all become the remote.</p></div>
+      <div class="fcard"><h3 data-i18n="f6.t">Growing fast</h3><p data-i18n="f6.d">Receivers, TVs, streamers, projectors, multi-room audio, cameras, lights and Wake-on-LAN — all over your local network, with new models and firmware added continuously.</p></div>
+      <div class="fcard"><h3 data-i18n="f7.t">Custom control board</h3><p data-i18n="f7.d">Put the controls of different devices on one page — receiver volume, TV power, Apple TV navigation — arranged into a personal remote interface that controls your whole home theater from a single screen.</p></div>
     </div>
   </section>
 
@@ -840,19 +843,19 @@
   <section id="download">
     <div class="wrap">
       <div class="sec-head">
-        <h2 data-i18n="dl.title">下载 Remote97</h2>
-        <p class="sec-sub" data-i18n="dl.sub">点击即下载，无需跳转。商店版与直链版内容一致。</p>
+        <h2 data-i18n="dl.title">Download Remote97</h2>
+        <p class="sec-sub" data-i18n="dl.sub">Tap and it downloads — no redirect. Store builds and direct links are identical.</p>
       </div>
       <div class="dgrid">
         <a class="dtile" href="https://play.google.com/store/apps/details?id=com.cinahub.app" target="_blank" rel="noopener">
           <div class="dicon"><svg viewBox="0 0 24 24"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.4-.6-1-.6-1.7V3.5c0-.7.2-1.3.6-1.7z" fill="#00c4ff"/><path d="M3.6 1.8c.3-.2.7-.3 1.2-.1l11.4 6.5-3.4 3.4L3.6 1.8z" fill="#00e676"/><path d="M17.9 9.1 21.2 11c.8.4.8 1.5 0 1.9l-3.3 1.9-3.3-3.3 3.3-2.4z" fill="#ffca28"/><path d="m12.8 13.4 3.4 3.4L5 23c-.6.3-1.1.2-1.4-.2v-.5l9.2-8.9z" fill="#ff5252"/></svg></div>
           <div>
             <h3>Google Play</h3>
-            <p class="dd" data-i18n="t.gp.d">Android 官方商店</p>
+            <p class="dd" data-i18n="t.gp.d">Official Android store</p>
           </div>
           <span class="sbadge sb-gp">
             <span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.4-.6-1-.6-1.7V3.5c0-.7.2-1.3.6-1.7z" fill="#00c4ff"/><path d="M3.6 1.8c.3-.2.7-.3 1.2-.1l11.4 6.5-3.4 3.4L3.6 1.8z" fill="#00e676"/><path d="M17.9 9.1 21.2 11c.8.4.8 1.5 0 1.9l-3.3 1.9-3.3-3.3 3.3-2.4z" fill="#ffca28"/><path d="m12.8 13.4 3.4 3.4L5 23c-.6.3-1.1.2-1.4-.2v-.5l9.2-8.9z" fill="#ff5252"/></svg></span>
-            <span class="sb-txt"><small data-i18n="badge.gp1">在 Google Play 获取</small><b>Google Play</b></span>
+            <span class="sb-txt"><small data-i18n="badge.gp1">GET IT ON</small><b>Google Play</b></span>
           </span>
         </a>
         <a class="dtile" href="https://apps.apple.com/app/id6790016957" target="_blank" rel="noopener">
@@ -863,7 +866,7 @@
           </div>
           <span class="sbadge sb-as">
             <span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M16.6 12.9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.5-.4 6.3 1 8.3.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7s1.6.7 2.7.7c1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.2-2.4-.1-.1-2.3-.9-2.3-3.2zM14.6 6.6c.6-.7 1-1.6.9-2.6-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.5 1 .1 2-.5 2.5-1.2z" fill="#fff"/></svg></span>
-            <span class="sb-txt"><small data-i18n="badge.as1">在 App Store 下载</small><b>App Store</b></span>
+            <span class="sb-txt"><small data-i18n="badge.as1">Download on the</small><b>App Store</b></span>
           </span>
         </a>
         <!-- TESTFLIGHT_TILE_SLOT: public external-testing join link goes here once generated in App Store Connect. Insert a .dtile with href="https://testflight.apple.com/join/XXXXXXXX" immediately after this comment. -->
@@ -871,43 +874,43 @@
           <div class="dicon"><svg viewBox="0 0 24 24"><path d="M21 4 3 11.5l5.5 2L10 19l3-3.5 5 2.5z"/></svg></div>
           <div>
             <h3>TestFlight</h3>
-            <p class="dd" data-i18n="t.tf.d">iOS 测试版</p>
+            <p class="dd" data-i18n="t.tf.d">iOS beta · test build</p>
           </div>
           <span class="sbadge sb-tf">
             <span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M21 4 3 11.5l5.5 2L10 19l3-3.5 5 2.5z" fill="#fff"/></svg></span>
-            <span class="sb-txt"><small data-i18n="badge.tf1">加入 Beta 测试</small><b>TestFlight</b></span>
+            <span class="sb-txt"><small data-i18n="badge.tf1">Join the beta</small><b>TestFlight</b></span>
           </span>
         </a>
         <a class="dtile" href="https://apps.microsoft.com/detail/9pdxn0618930" target="_blank" rel="noopener">
           <div class="dicon"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm0 13 7.5 1.1v-7H3v5.9zM11.5 4.2 21 3v8.5h-9.5V4.2zm0 15.6 9.5 1.2v-8.5h-9.5v7.3z"/></svg></div>
           <div>
             <h3>Microsoft Store</h3>
-            <p class="dd" data-i18n="t.ms.d">Windows 官方商店</p>
+            <p class="dd" data-i18n="t.ms.d">Official Windows store</p>
           </div>
           <span class="sbadge sb-ms">
             <span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm0 13 7.5 1.1v-7H3v5.9z" fill="#f25022"/><path d="M11.5 4.2 21 3v8.5h-9.5V4.2z" fill="#00a4ef"/><path d="M11.5 12.7H21v8.5l-9.5-1.2v-7.3z" fill="#7fba00"/><path d="M3 12.7h7.5v7H3v-7z" fill="#ffb900"/></svg></span>
-            <span class="sb-txt"><small data-i18n="badge.ms1">从 Microsoft 获取</small><b>Microsoft Store</b></span>
+            <span class="sb-txt"><small data-i18n="badge.ms1">Get it from</small><b>Microsoft Store</b></span>
           </span>
         </a>
         <a class="dtile direct" href="https://remote97.com/Remote97-v1.2.9-android.apk" download="Remote97-v1.2.9-android.apk">
-          <span class="badge" data-i18n="badge.direct">直链</span>
+          <span class="badge" data-i18n="badge.direct">Direct</span>
           <div class="dicon"><svg viewBox="0 0 24 24"><path d="M7.6 9.3a5.6 5.6 0 0 1 8.8 0l1.2-.9a.6.6 0 1 1 .72.96l-1.1.83c.4.75.63 1.6.63 2.51H5.15c0-.9.23-1.76.63-2.5l-1.1-.84a.6.6 0 1 1 .72-.96l1.2.9zM9.5 13a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6zm5 0a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6zM5.2 13.9h13.6v5a1.3 1.3 0 0 1-1.3 1.3H6.5a1.3 1.3 0 0 1-1.3-1.3v-5zM8.3 4.7a.55.55 0 1 1 .95-.56l.86 1.5a7.9 7.9 0 0 1 3.78 0l.86-1.5a.55.55 0 1 1 .95.56l-.83 1.44a6.9 6.9 0 0 1 3.23 3.06H5.9A6.9 6.9 0 0 1 9.13 6.14L8.3 4.7z"/></svg></div>
           <div>
             <h3>Android APK</h3>
-            <p class="dd" data-i18n="t.apk.d">直接安装，无需应用商店</p>
+            <p class="dd" data-i18n="t.apk.d">Install without an app store</p>
           </div>
           <span class="dmeta">v1.2.9 · 40.2 MB · arm64</span>
-          <span class="dbtn"><svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg><span data-i18n="btn.direct">直接下载</span></span>
+          <span class="dbtn"><svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg><span data-i18n="btn.direct">Direct download</span></span>
         </a>
         <a class="dtile direct" href="https://remote97.com/Remote97-v1.2.9-windows-x64.zip" download="Remote97-v1.2.9-windows-x64.zip">
-          <span class="badge" data-i18n="badge.direct">直链</span>
+          <span class="badge" data-i18n="badge.direct">Direct</span>
           <div class="dicon"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm0 13 7.5 1.1v-7H3v5.9zM11.5 4.2 21 3v8.5h-9.5V4.2zm0 15.6 9.5 1.2v-8.5h-9.5v7.3z"/></svg></div>
           <div>
-            <h3>Windows 便携版</h3>
-            <p class="dd" data-i18n="t.zip.d">解压即用，无需安装</p>
+            <h3 data-i18n="t.zip.t">Windows portable (ZIP)</h3>
+            <p class="dd" data-i18n="t.zip.d">Unzip and run — no installer</p>
           </div>
           <span class="dmeta">v1.2.9 · 36.9 MB · x64</span>
-          <span class="dbtn"><svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg><span data-i18n="btn.direct">直接下载</span></span>
+          <span class="dbtn"><svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg><span data-i18n="btn.direct">Direct download</span></span>
         </a>
       </div>
     </div>
@@ -916,19 +919,19 @@
   <!-- ============ DEVICES ============ -->
   <section id="devices" class="wrap">
     <div class="sec-head">
-      <h2 data-i18n="dev.title">支持的设备</h2>
-      <p class="sec-sub" data-i18n="dev.sub">一台 App 覆盖七类设备；兼容性随机型与固件而异。</p>
+      <h2 data-i18n="dev.title">Supported devices</h2>
+      <p class="sec-sub" data-i18n="dev.sub">Seven device categories in one app. Compatibility varies by model and firmware.</p>
     </div>
     <div class="vgrid">
-      <div class="vcard"><h3><span class="dot"></span><span data-i18n="dev.g1.t">功放 AVR</span></h3><p>Denon · Marantz · Yamaha · Onkyo / Integra · Sony</p></div>
-      <div class="vcard"><h3><span class="dot"></span><span data-i18n="dev.g2.t">电视</span></h3><p>Sony BRAVIA · Samsung · LG webOS · Xiaomi / Redmi · Google TV · Philips · Vizio</p></div>
-      <div class="vcard"><h3><span class="dot"></span><span data-i18n="dev.g3.t">流媒体播放器</span></h3><p>Apple TV · Roku · Amazon Fire TV · Google TV · NVIDIA Shield</p></div>
-      <div class="vcard"><h3><span class="dot"></span><span data-i18n="dev.g4.t">音响与多房间</span></h3><p>Sonos · HEOS · Bluesound (BluOS) · WiiM · Arylic (LinkPlay)</p></div>
-      <div class="vcard"><h3><span class="dot"></span><span data-i18n="dev.g5.t">投影机</span></h3><p>PJLink · XGIMI</p></div>
-      <div class="vcard"><h3><span class="dot"></span><span data-i18n="dev.g6.t">摄像头 · 灯光 · 集成</span></h3><p>ONVIF · Philips Hue · Wake-on-LAN · HTTP / Serial</p></div>
+      <a class="vcard" href="av-receiver-remote.html"><h3><span class="dot"></span><span data-i18n="dev.g1.t">AV receivers</span></h3><p>Denon · Marantz · Yamaha · Onkyo / Integra · Sony</p></a>
+      <a class="vcard" href="tv-remote.html"><h3><span class="dot"></span><span data-i18n="dev.g2.t">TVs</span></h3><p>Sony BRAVIA · Samsung · LG webOS · Xiaomi / Redmi · Google TV · Philips · Vizio</p></a>
+      <div class="vcard"><h3><span class="dot"></span><span data-i18n="dev.g3.t">Streaming players</span></h3><p>Apple TV · Roku · Amazon Fire TV · Google TV · NVIDIA Shield</p></div>
+      <div class="vcard"><h3><span class="dot"></span><span data-i18n="dev.g4.t">Speakers & multi-room</span></h3><p>Sonos · HEOS · Bluesound (BluOS) · WiiM · Arylic (LinkPlay)</p></div>
+      <a class="vcard" href="projector-remote.html"><h3><span class="dot"></span><span data-i18n="dev.g5.t">Projectors</span></h3><p>PJLink · XGIMI</p></a>
+      <a class="vcard" href="custom-remote.html"><h3><span class="dot"></span><span data-i18n="dev.g6.t">Cameras, lights & more</span></h3><p>ONVIF · Philips Hue · Wake-on-LAN · HTTP / Serial</p></a>
     </div>
       <div class="devlinks">
-        <a href="guides/onvif-camera.html" data-i18n="dev.onvif.link">ONVIF cameras: live view, PTZ &amp; local-only control →</a>
+        <a href="guides/onvif-camera.html" data-i18n="dev.onvif.link">ONVIF cameras: live view, PTZ & local-only control →</a>
         <a href="guides/serial-over-ip.html" data-i18n="dev.serial.link">Serial over IP: control RS-232 / RS-485 devices →</a>
       </div>
   </section>
@@ -936,52 +939,53 @@
   <!-- ============ GUIDES / ARTICLE INDEX ============ -->
   <section id="guides" class="wrap">
     <div class="sec-head">
-      <h2 data-i18n="guides.sec.title">按设备查找使用指南</h2>
-      <p class="sec-sub" data-i18n="guides.sec.sub">27 篇英文分步指南，覆盖功放、电视、投影机、多房间音响、MAGNETAR / 小蚁 8K 播放机、网络唤醒电脑、ONVIF 摄像头与串口中控。按品牌直接点进去。</p>
+      <h2 data-i18n="guides.sec.title">Find a guide for your device</h2>
+      <p class="sec-sub" data-i18n="guides.sec.sub">28 step-by-step guides covering AV receivers, TVs, projectors, multi-room audio, MAGNETAR & Xiaoyi 8K players, Wake-on-LAN PCs, ONVIF cameras and serial control. Pick your brand.</p>
     </div>
     <div class="glinks">
-      <a href="guides/denon-marantz.html">Denon / Marantz · <span data-i18n="guides.t.avr">功放遥控</span></a>
-      <a href="guides/yamaha-musiccast.html">Yamaha MusicCast · <span data-i18n="guides.t.avr">功放遥控</span></a>
-      <a href="guides/onkyo-avr.html">Onkyo / Integra · <span data-i18n="guides.t.avr">功放遥控</span></a>
-      <a href="guides/sony-bravia.html">Sony BRAVIA · <span data-i18n="guides.t.tv">电视遥控</span></a>
-      <a href="guides/samsung-tv.html">Samsung Tizen · <span data-i18n="guides.t.tv">电视遥控</span></a>
-      <a href="guides/lg-webos-tv.html">LG webOS · <span data-i18n="guides.t.tv">电视遥控</span></a>
-      <a href="guides/xiaomi-redmi-tv.html">Xiaomi / Redmi · <span data-i18n="guides.t.tv">电视遥控</span></a>
-      <a href="guides/apple-tv.html">Apple TV · <span data-i18n="guides.t.streamer">播放器遥控</span></a>
-      <a href="guides/roku.html">Roku · <span data-i18n="guides.t.streamer">播放器遥控</span></a>
-      <a href="guides/fire-tv.html">Amazon Fire TV · <span data-i18n="guides.t.streamer">播放器遥控</span></a>
-      <a href="guides/whole-home-audio.html">Sonos / WiiM · <span data-i18n="guides.t.audio">多房间音响</span></a>
-      <a href="guides/bluesound-bluos.html">Bluesound / NAD (BluOS) · <span data-i18n="guides.t.audio">多房间音响</span></a>
-      <a href="guides/zidoo-vidon-player.html">Zidoo / VidOn / Egreat · <span data-i18n="guides.t.player">媒体播放器遥控</span></a>
-      <a href="guides/projector-pjlink.html">Epson / PJLink · <span data-i18n="guides.t.projector">投影机控制</span></a>
-      <a href="guides/onvif-camera.html">ONVIF cameras · <span data-i18n="guides.t.camera">摄像头实时画面与云台</span></a>
-      <a href="guides/serial-over-ip.html">RS-232 / RS-485 over IP · <span data-i18n="guides.t.integration">集成指南</span></a>
-      <a href="guides/movie-night-scenes.html">One-tap movie night · <span data-i18n="guides.t.scenes">一键场景</span></a>
-      <a href="guides/local-ip-control.html">Local IP control · <span data-i18n="guides.t.local">本地控制原理</span></a>
-      <a href="guides/home-theater-smart-home-control.html">Whole-room AV setup · <span data-i18n="guides.t.guide">整体方案</span></a>
-      <a href="guides/universal-remote-app.html">Universal remote app (no IR) · <span data-i18n="guides.t.compare">选购与对比</span></a>
+      <a href="guides/denon-marantz.html">Denon / Marantz · <span data-i18n="guides.t.avr">AVR remote</span></a>
+      <a href="guides/yamaha-musiccast.html">Yamaha MusicCast · <span data-i18n="guides.t.avr">AVR remote</span></a>
+      <a href="guides/onkyo-avr.html">Onkyo / Integra · <span data-i18n="guides.t.avr">AVR remote</span></a>
+      <a href="guides/sony-avr.html">Sony AV receivers · <span data-i18n="guides.t.avr">AVR remote</span></a>
+      <a href="guides/sony-bravia.html">Sony BRAVIA · <span data-i18n="guides.t.tv">TV remote</span></a>
+      <a href="guides/samsung-tv.html">Samsung Tizen · <span data-i18n="guides.t.tv">TV remote</span></a>
+      <a href="guides/lg-webos-tv.html">LG webOS · <span data-i18n="guides.t.tv">TV remote</span></a>
+      <a href="guides/xiaomi-redmi-tv.html">Xiaomi / Redmi · <span data-i18n="guides.t.tv">TV remote</span></a>
+      <a href="guides/apple-tv.html">Apple TV · <span data-i18n="guides.t.streamer">streamer remote</span></a>
+      <a href="guides/roku.html">Roku · <span data-i18n="guides.t.streamer">streamer remote</span></a>
+      <a href="guides/fire-tv.html">Amazon Fire TV · <span data-i18n="guides.t.streamer">streamer remote</span></a>
+      <a href="guides/whole-home-audio.html">Sonos / WiiM · <span data-i18n="guides.t.audio">multi-room audio</span></a>
+      <a href="guides/bluesound-bluos.html">Bluesound / NAD (BluOS) · <span data-i18n="guides.t.audio">multi-room audio</span></a>
+      <a href="guides/zidoo-vidon-player.html">Zidoo / VidOn / Egreat · <span data-i18n="guides.t.player">media player remote</span></a>
+      <a href="guides/projector-pjlink.html">Epson / PJLink · <span data-i18n="guides.t.projector">projector control</span></a>
+      <a href="guides/onvif-camera.html">ONVIF cameras · <span data-i18n="guides.t.camera">camera live view & PTZ</span></a>
+      <a href="guides/serial-over-ip.html">RS-232 / RS-485 over IP · <span data-i18n="guides.t.integration">integration guide</span></a>
+      <a href="guides/movie-night-scenes.html">One-tap movie night · <span data-i18n="guides.t.scenes">one-tap scenes</span></a>
+      <a href="guides/local-ip-control.html">Local IP control · <span data-i18n="guides.t.local">how local control works</span></a>
+      <a href="guides/home-theater-smart-home-control.html">Whole-room AV setup · <span data-i18n="guides.t.guide">whole-room setup</span></a>
+      <a href="guides/universal-remote-app.html">Universal remote app (no IR) · <span data-i18n="guides.t.compare">comparison guide</span></a>
     </div>
     <div class="devlinks" style="margin-top:22px">
-      <a href="guides/index.html" data-i18n="guides.sec.all">查看全部 27 篇指南 →</a>
+      <a href="guides/index.html" data-i18n="guides.sec.all">Browse all 28 guides →</a>
     </div>
   </section>
 
   <!-- ============ PRIVACY ============ -->
   <section id="privacy" class="wrap">
     <div class="sec-head">
-      <h2 data-i18n="priv.title">隐私优先的设计</h2>
-      <p class="sec-sub" data-i18n="priv.sub">控制指令只留在你的家里。</p>
+      <h2 data-i18n="priv.title">Private by design</h2>
+      <p class="sec-sub" data-i18n="priv.sub">Control commands stay inside your home.</p>
     </div>
     <div class="priv">
       <div class="plist">
-        <div class="prow"><span class="pic"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3zm0 2.2 6 2.25V11c0 3.9-2.5 6.9-6 8.9-3.5-2-6-5-6-8.9V6.45L12 4.2z"/></svg></span><div><h3 data-i18n="pr1.t">无云端</h3><p data-i18n="pr1.d">每一条指令都走本地网络，不经过任何外部服务器；路由器外网断了也能控。</p></div></div>
-        <div class="prow"><span class="pic"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z"/></svg></span><div><h3 data-i18n="pr2.t">无需账号</h3><p data-i18n="pr2.d">没有注册、没有登录、没有邮箱。打开就能用，不绑定任何身份。</p></div></div>
-        <div class="prow"><span class="pic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span><div><h3 data-i18n="pr3.t">控制留在本地</h3><p data-i18n="pr3.d">所有遥控指令只在局域网内传输；设备、场景与设置保存在本机，不上传服务器。匿名使用统计见隐私政策。</p></div></div>
+        <div class="prow"><span class="pic"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3zm0 2.2 6 2.25V11c0 3.9-2.5 6.9-6 8.9-3.5-2-6-5-6-8.9V6.45L12 4.2z"/></svg></span><div><h3 data-i18n="pr1.t">No cloud</h3><p data-i18n="pr1.d">Every command travels on your local network and never reaches any external server — it works even with the internet unplugged.</p></div></div>
+        <div class="prow"><span class="pic"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z"/></svg></span><div><h3 data-i18n="pr2.t">No account</h3><p data-i18n="pr2.d">No sign-up, no login, no email. Open it and use it; nothing is tied to an identity.</p></div></div>
+        <div class="prow"><span class="pic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span><div><h3 data-i18n="pr3.t">Control stays local</h3><p data-i18n="pr3.d">Every control command stays on your LAN; devices, scenes and settings are stored on your device, never uploaded. Anonymous usage statistics are described in the privacy policy.</p></div></div>
       </div>
       <div class="pbox">
-        <h3 data-i18n="priv.box.t">想看完整说明？</h3>
-        <p data-i18n="priv.box.d">我们准备了详细的隐私政策，逐条说明数据如何（不）被处理。</p>
-        <a href="privacy.html" data-i18n="priv.box.link">阅读隐私政策 →</a>
+        <h3 data-i18n="priv.box.t">Want the full details?</h3>
+        <p data-i18n="priv.box.d">We've written a detailed privacy policy that spells out how data is (not) handled.</p>
+        <a href="privacy.html" data-i18n="priv.box.link">Read the privacy policy →</a>
       </div>
     </div>
   </section>
@@ -989,16 +993,16 @@
   <!-- ============ FAQ ============ -->
   <section id="faq" class="wrap">
     <div class="sec-head">
-      <h2 data-i18n="faq.title">常见问题</h2>
-      <p class="sec-sub" data-i18n="faq.sub">还有疑问？这里也许有答案。</p>
+      <h2 data-i18n="faq.title">Frequently asked questions</h2>
+      <p class="sec-sub" data-i18n="faq.sub">Still wondering? The answer may be here.</p>
     </div>
     <div class="faq">
-      <details><summary data-i18n="q1.q">Remote97 是免费的吗？</summary><div class="ans" data-i18n="q1.a">完全免费——无广告、无内购、无订阅。所有功能开箱即用。</div></details>
-      <details><summary data-i18n="q2.q">它需要联网吗？</summary><div class="ans" data-i18n="q2.a">不需要。所有控制都在本地完成；即使拔掉路由器的外网线，也能正常遥控家里的设备。</div></details>
-      <details><summary data-i18n="q3.q">支持哪些平台？</summary><div class="ans" data-i18n="q3.a">Android、Windows 与 iOS（iPhone / iPad）。三端界面与功能一致。</div></details>
-      <details><summary data-i18n="q4.q">需要注册账号吗？</summary><div class="ans" data-i18n="q4.a">不需要。应用不要求任何登录或注册即可使用。</div></details>
-      <details><summary data-i18n="q5.q">设备是怎么被找到的？</summary><div class="ans" data-i18n="q5.a">通过 WiFi 自动发现（SSDP / mDNS 与定向探测）列出兼容设备；也支持手动输入 IP 添加。</div></details>
-      <details><summary data-i18n="q6.q">我的数据安全吗？</summary><div class="ans" data-i18n="q6.a">控制指令只在局域网内传输，配对、场景与设置不会上传；应用会发送不含个人内容的匿名使用事件用于改进稳定性，详见隐私政策。</div></details>
+      <details><summary data-i18n="q1.q">Is Remote97 free?</summary><div class="ans" data-i18n="q1.a">Completely free — no ads, no in-app purchases, no subscription. Every feature is included out of the box.</div></details>
+      <details><summary data-i18n="q2.q">Does it need the internet?</summary><div class="ans" data-i18n="q2.a">No. All control is local; it works even with your router's internet connection unplugged.</div></details>
+      <details><summary data-i18n="q3.q">Which platforms are supported?</summary><div class="ans" data-i18n="q3.a">Android, Windows and iOS (iPhone / iPad). The interface and features are consistent across all three.</div></details>
+      <details><summary data-i18n="q4.q">Do I need an account?</summary><div class="ans" data-i18n="q4.a">No. The app requires no login or registration to use.</div></details>
+      <details><summary data-i18n="q5.q">How are devices found?</summary><div class="ans" data-i18n="q5.a">Automatic discovery over WiFi (SSDP / mDNS and targeted probes) lists compatible devices; manual IP entry is also supported.</div></details>
+      <details><summary data-i18n="q6.q">Is my data safe?</summary><div class="ans" data-i18n="q6.a">Control commands stay on your LAN and pairings, scenes and settings are never uploaded. The app sends anonymous, non-personal usage events to help improve reliability — see the privacy policy for details.</div></details>
     </div>
   </section>
 </main>
@@ -1006,15 +1010,15 @@
   <!-- ============ CTA BAND ============ -->
   <section class="cta-band">
     <div class="wrap">
-      <h2 data-i18n="cta.title">今天就把遥控器收起来</h2>
-      <p data-i18n="cta.sub">免费下载，本地控制——几分钟内让全家影音听你指挥。</p>
+      <h2 data-i18n="cta.title">Put the remotes away today</h2>
+      <p data-i18n="cta.sub">Free to download, local control — have your whole home theater obeying you in minutes.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#download">
           <svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
           <span data-i18n="cta.btn">Download Remote97</span>
         </a>
         <a class="btn" href="guides/index.html" data-i18n="hero.btn.guides">Browse by device →</a>
-        <a class="btn" href="guides/home-theater-smart-home-control.html" data-i18n="cta.btn.deep">Whole-room AV setup: home theater &amp; smart home control →</a>
+        <a class="btn" href="guides/home-theater-smart-home-control.html" data-i18n="cta.btn.deep">Whole-room AV setup: home theater & smart home control →</a>
       </div>
     </div>
   </section>
@@ -1022,13 +1026,13 @@
 <footer>
   <div class="wrap">
     <div class="f-links">
-      <a href="privacy.html" data-i18n="nav.privacy">隐私政策</a>
+      <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
       <a href="https://github.com/Benjamin-LY777/remote97">GitHub</a>
-      <a href="https://remote97.com/support.html" data-i18n="foot.support">技术支持</a>
+      <a href="https://remote97.com/support.html" data-i18n="foot.support">Support</a>
       <a href="guides/index.html" data-i18n="nav.guides">Guides</a>
     </div>
-    <p class="f-note" data-i18n="foot.rights">© 2026 Remote97 · 保留所有权利</p>
-    <p class="f-note" data-i18n="foot.disc">Remote97 与所列品牌无隶属关系，仅通过标准网络协议进行本地控制。</p>
+    <p class="f-note" data-i18n="foot.rights">© 2026 Remote97. All rights reserved.</p>
+    <p class="f-note" data-i18n="foot.disc">Remote97 is not affiliated with the brands listed; it controls devices locally over standard network protocols.</p>
   </div>
 </footer>
 
@@ -1038,7 +1042,7 @@
   var I18N = {
     zh:{
       "title":"遥控97 — 电视 / 功放 / 智能家居万能遥控 App",
-      "nav.features":"功能","nav.download":"下载","nav.devices":"支持设备","nav.privacy":"隐私政策","nav.guides":"指南","hero.btn.guides":"按设备查找 →","hero.btn.deep":"整套影音室方案 →","dev.onvif.link":"ONVIF 摄像头：实时画面、云台与纯本地控制 →","dev.serial.link":"网转串口：控制 RS-232 / RS-485 设备 →","cta.btn.deep":"整套影音室方案：家庭影院与智能家居控制 →","guides.sec.title":"按设备查找使用指南","guides.sec.sub":"27 篇英文分步指南，覆盖功放、电视、投影机、多房间音响、MAGNETAR / 小蚁 8K 播放机、网络唤醒电脑、ONVIF 摄像头与串口中控。按品牌直接点进去。","guides.sec.all":"查看全部 27 篇指南 →","guides.t.avr":"功放遥控","guides.t.tv":"电视遥控","guides.t.streamer":"播放器遥控","guides.t.audio":"多房间音响","guides.t.player":"媒体播放器遥控","guides.t.projector":"投影机控制","guides.t.camera":"摄像头实时画面与云台","guides.t.integration":"集成指南","guides.t.scenes":"一键场景","guides.t.local":"本地控制原理","guides.t.guide":"整体方案","guides.t.compare":"选购与对比",
+      "nav.features":"功能","nav.download":"下载","nav.devices":"支持设备","nav.privacy":"隐私政策","nav.guides":"指南","hero.btn.guides":"按设备查找 →","hero.btn.deep":"整套影音室方案 →","dev.onvif.link":"ONVIF 摄像头：实时画面、云台与纯本地控制 →","dev.serial.link":"网转串口：控制 RS-232 / RS-485 设备 →","cta.btn.deep":"整套影音室方案：家庭影院与智能家居控制 →","guides.sec.title":"按设备查找使用指南","guides.sec.sub":"28 篇英文分步指南，覆盖功放、电视、投影机、多房间音响、MAGNETAR / 小蚁 8K 播放机、网络唤醒电脑、ONVIF 摄像头与串口中控。按品牌直接点进去。","guides.sec.all":"查看全部 28 篇指南 →","guides.t.avr":"功放遥控","guides.t.tv":"电视遥控","guides.t.streamer":"播放器遥控","guides.t.audio":"多房间音响","guides.t.player":"媒体播放器遥控","guides.t.projector":"投影机控制","guides.t.camera":"摄像头实时画面与云台","guides.t.integration":"集成指南","guides.t.scenes":"一键场景","guides.t.local":"本地控制原理","guides.t.guide":"整体方案","guides.t.compare":"选购与对比",
       "theme.ink":"水墨","theme.glass":"液态玻璃",
       "hero.kicker":"纯软件中控 · 无需硬件",
       "hero.title_html":"一个 App，掌控<em>整个家庭影院</em>",
@@ -1058,7 +1062,7 @@
       "f7.t":"自定义控制板","f7.d":"把不同设备的常用控件聚合到同一页面——功放音量、电视电源、Apple TV 导航自由排布，组成一个专属遥控界面，一屏掌控整个影音系统。",
       "dl.title":"下载 Remote97","dl.sub":"点击即下载，无需跳转。商店版与直链版内容一致。",
       "badge.direct":"直链",
-      "t.apk.d":"直接安装，无需应用商店","t.zip.d":"解压即用，无需安装",
+      "t.apk.d":"直接安装，无需应用商店","t.zip.t":"Windows 便携版","t.zip.d":"解压即用，无需安装",
       "t.gp.d":"Android 官方商店","t.as.d":"iPhone / iPad","t.ms.d":"Windows 官方商店","t.tf.d":"iOS 测试版",
       "btn.direct":"直接下载","btn.store":"前往商店","btn.tf":"加入 Beta",
       "badge.gp1":"在 Google Play 获取","badge.as1":"在 App Store 下载","badge.tf1":"加入 Beta 测试","badge.ms1":"从 Microsoft 获取",
@@ -1105,7 +1109,7 @@
     },
     en:{
       "title":"Universal Remote App for TV, AV Receiver & Smart Home | Remote97",
-      "nav.features":"Features","nav.download":"Download","nav.devices":"Devices","nav.privacy":"Privacy","nav.guides":"Guides","hero.btn.guides":"Browse by device →","hero.btn.deep":"Whole-room AV setup →","dev.onvif.link":"ONVIF cameras: live view, PTZ & local-only control →","dev.serial.link":"Serial over IP: control RS-232 / RS-485 devices →","cta.btn.deep":"Whole-room AV setup: home theater & smart home control →","guides.sec.title":"Find a guide for your device","guides.sec.sub":"27 step-by-step guides covering AV receivers, TVs, projectors, multi-room audio, MAGNETAR & Xiaoyi 8K players, Wake-on-LAN PCs, ONVIF cameras and serial control. Pick your brand.","guides.sec.all":"Browse all 27 guides →","guides.t.avr":"AVR remote","guides.t.tv":"TV remote","guides.t.streamer":"streamer remote","guides.t.audio":"multi-room audio","guides.t.player":"media player remote","guides.t.projector":"projector control","guides.t.camera":"camera live view & PTZ","guides.t.integration":"integration guide","guides.t.scenes":"one-tap scenes","guides.t.local":"how local control works","guides.t.guide":"whole-room setup","guides.t.compare":"comparison guide",
+      "nav.features":"Features","nav.download":"Download","nav.devices":"Devices","nav.privacy":"Privacy","nav.guides":"Guides","hero.btn.guides":"Browse by device →","hero.btn.deep":"Whole-room AV setup →","dev.onvif.link":"ONVIF cameras: live view, PTZ & local-only control →","dev.serial.link":"Serial over IP: control RS-232 / RS-485 devices →","cta.btn.deep":"Whole-room AV setup: home theater & smart home control →","guides.sec.title":"Find a guide for your device","guides.sec.sub":"28 step-by-step guides covering AV receivers, TVs, projectors, multi-room audio, MAGNETAR & Xiaoyi 8K players, Wake-on-LAN PCs, ONVIF cameras and serial control. Pick your brand.","guides.sec.all":"Browse all 28 guides →","guides.t.avr":"AVR remote","guides.t.tv":"TV remote","guides.t.streamer":"streamer remote","guides.t.audio":"multi-room audio","guides.t.player":"media player remote","guides.t.projector":"projector control","guides.t.camera":"camera live view & PTZ","guides.t.integration":"integration guide","guides.t.scenes":"one-tap scenes","guides.t.local":"how local control works","guides.t.guide":"whole-room setup","guides.t.compare":"comparison guide",
       "theme.ink":"Ink","theme.glass":"Liquid Glass",
       "hero.kicker":"Pure software · no hardware hub",
       "hero.title_html":"One app. Every device. <em>Total control.</em>",
@@ -1125,7 +1129,7 @@
       "f7.t":"Custom control board","f7.d":"Put the controls of different devices on one page — receiver volume, TV power, Apple TV navigation — arranged into a personal remote interface that controls your whole home theater from a single screen.",
       "dl.title":"Download Remote97","dl.sub":"Tap and it downloads — no redirect. Store builds and direct links are identical.",
       "badge.direct":"Direct",
-      "t.apk.d":"Install without an app store","t.zip.d":"Unzip and run — no installer",
+      "t.apk.d":"Install without an app store","t.zip.t":"Windows portable (ZIP)","t.zip.d":"Unzip and run — no installer",
       "t.gp.d":"Official Android store","t.as.d":"iPhone / iPad","t.ms.d":"Official Windows store","t.tf.d":"iOS beta · test build",
       "btn.direct":"Direct download","btn.store":"Open store","btn.tf":"Join beta",
       "badge.gp1":"GET IT ON","badge.as1":"Download on the","badge.tf1":"Join the beta","badge.ms1":"Get it from",
@@ -1172,7 +1176,7 @@
     },
     ja:{
       "title":"テレビ・AVアンプ・スマートホームの万能リモコン | Remote97",
-      "nav.features":"機能","nav.download":"ダウンロード","nav.devices":"対応デバイス","nav.privacy":"プライバシー","nav.guides":"ガイド","hero.btn.guides":"機器から探す →","hero.btn.deep":"AV ルーム全体の構成 →","dev.onvif.link":"ONVIF カメラ：ライブ映像・PTZ・ローカル制御 →","dev.serial.link":"シリアル over IP：RS-232 / RS-485 機器の制御 →","cta.btn.deep":"AV ルーム全体の構成：ホームシアターとスマートホーム制御 →","guides.sec.title":"お使いの機器のガイドを探す","guides.sec.sub":"AV アンプ、テレビ、プロジェクター、マルチルームオーディオ、ONVIF カメラ、シリアル制御まで 27 本のステップガイド。ブランドから選べます。","guides.sec.all":"ガイド一覧（27 本）を見る →","guides.t.avr":"AV アンプ用リモコン","guides.t.tv":"テレビ用リモコン","guides.t.streamer":"ストリーマー用リモコン","guides.t.audio":"マルチルームオーディオ","guides.t.player":"メディアプレーヤー用リモコン","guides.t.projector":"プロジェクター制御","guides.t.camera":"カメラのライブ映像と PTZ","guides.t.integration":"連携ガイド","guides.t.scenes":"ワンタップシーン","guides.t.local":"ローカル制御の仕組み","guides.t.guide":"全体構成","guides.t.compare":"比較ガイド",
+      "nav.features":"機能","nav.download":"ダウンロード","nav.devices":"対応デバイス","nav.privacy":"プライバシー","nav.guides":"ガイド","hero.btn.guides":"機器から探す →","hero.btn.deep":"AV ルーム全体の構成 →","dev.onvif.link":"ONVIF カメラ：ライブ映像・PTZ・ローカル制御 →","dev.serial.link":"シリアル over IP：RS-232 / RS-485 機器の制御 →","cta.btn.deep":"AV ルーム全体の構成：ホームシアターとスマートホーム制御 →","guides.sec.title":"お使いの機器のガイドを探す","guides.sec.sub":"AV アンプ、テレビ、プロジェクター、マルチルームオーディオ、ONVIF カメラ、シリアル制御まで 28 本のステップガイド。ブランドから選べます。","guides.sec.all":"ガイド一覧（28 本）を見る →","guides.t.avr":"AV アンプ用リモコン","guides.t.tv":"テレビ用リモコン","guides.t.streamer":"ストリーマー用リモコン","guides.t.audio":"マルチルームオーディオ","guides.t.player":"メディアプレーヤー用リモコン","guides.t.projector":"プロジェクター制御","guides.t.camera":"カメラのライブ映像と PTZ","guides.t.integration":"連携ガイド","guides.t.scenes":"ワンタップシーン","guides.t.local":"ローカル制御の仕組み","guides.t.guide":"全体構成","guides.t.compare":"比較ガイド",
       "theme.ink":"墨","theme.glass":"液ガラス",
       "hero.kicker":"純ソフトウェア · ハブ不要",
       "hero.title_html":"ひとつのアプリで、<em>ホームシアター全体</em>を",
@@ -1192,7 +1196,7 @@
       "f7.t":"カスタムコントロールパネル","f7.d":"異なる機器のコントロールを1つの画面に集約——アンプの音量、テレビの電源、Apple TV のナビゲーションを自由に配置し、専用の遥控インターフェースからホームシアター全体を一括操作。",
       "dl.title":"Remote97 をダウンロード","dl.sub":"タップですぐダウンロード。ストア版と直リンク版は同じ内容です。",
       "badge.direct":"直リンク",
-      "t.apk.d":"ストアなしで直接インストール","t.zip.d":"解凍してすぐ実行",
+      "t.apk.d":"ストアなしで直接インストール","t.zip.t":"Windows ポータブル版","t.zip.d":"解凍してすぐ実行",
       "t.gp.d":"Android 公式ストア","t.as.d":"iPhone / iPad","t.ms.d":"Windows 公式ストア","t.tf.d":"iOS ベータ版・テストビルド",
       "btn.direct":"直接ダウンロード","btn.store":"ストアへ","btn.tf":"ベータに参加",
       "badge.gp1":"Google Play で入手","badge.as1":"App Store でダウンロード","badge.tf1":"ベータに参加","badge.ms1":"Microsoft で入手",
@@ -1239,7 +1243,7 @@
     },
     de:{
       "title":"Universal-Fernbedienung für TV, AV-Receiver & Smart Home | Remote97",
-      "nav.features":"Funktionen","nav.download":"Download","nav.devices":"Geräte","nav.privacy":"Datenschutz","nav.guides":"Anleitungen","hero.btn.guides":"Nach Gerät finden →","hero.btn.deep":"AV-Raum-Gesamtlösung →","dev.onvif.link":"ONVIF-Kameras: Live-Bild, PTZ & rein lokale Steuerung →","dev.serial.link":"Serial over IP: RS-232-/RS-485-Geräte steuern →","cta.btn.deep":"AV-Raum-Gesamtlösung: Heimkino & Smart-Home-Steuerung →","guides.sec.title":"Anleitung für dein Gerät finden","guides.sec.sub":"27 Schritt-für-Schritt-Anleitungen zu AV-Receivern, TVs, Projektoren, Multiroom-Audio, ONVIF-Kameras und serieller Steuerung. Wähle deine Marke.","guides.sec.all":"Alle 27 Anleitungen ansehen →","guides.t.avr":"AV-Receiver Fernbedienung","guides.t.tv":"TV-Fernbedienung","guides.t.streamer":"Streamer-Fernbedienung","guides.t.audio":"Multiroom-Audio","guides.t.player":"Mediaplayer-Fernbedienung","guides.t.projector":"Projektorsteuerung","guides.t.camera":"Kamera-Livebild & PTZ","guides.t.integration":"Integrationsanleitung","guides.t.scenes":"Szenen per Fingertipp","guides.t.local":"So funktioniert lokale Steuerung","guides.t.guide":"Gesamtlösung","guides.t.compare":"Vergleich & Ratgeber",
+      "nav.features":"Funktionen","nav.download":"Download","nav.devices":"Geräte","nav.privacy":"Datenschutz","nav.guides":"Anleitungen","hero.btn.guides":"Nach Gerät finden →","hero.btn.deep":"AV-Raum-Gesamtlösung →","dev.onvif.link":"ONVIF-Kameras: Live-Bild, PTZ & rein lokale Steuerung →","dev.serial.link":"Serial over IP: RS-232-/RS-485-Geräte steuern →","cta.btn.deep":"AV-Raum-Gesamtlösung: Heimkino & Smart-Home-Steuerung →","guides.sec.title":"Anleitung für dein Gerät finden","guides.sec.sub":"28 Schritt-für-Schritt-Anleitungen zu AV-Receivern, TVs, Projektoren, Multiroom-Audio, ONVIF-Kameras und serieller Steuerung. Wähle deine Marke.","guides.sec.all":"Alle 28 Anleitungen ansehen →","guides.t.avr":"AV-Receiver Fernbedienung","guides.t.tv":"TV-Fernbedienung","guides.t.streamer":"Streamer-Fernbedienung","guides.t.audio":"Multiroom-Audio","guides.t.player":"Mediaplayer-Fernbedienung","guides.t.projector":"Projektorsteuerung","guides.t.camera":"Kamera-Livebild & PTZ","guides.t.integration":"Integrationsanleitung","guides.t.scenes":"Szenen per Fingertipp","guides.t.local":"So funktioniert lokale Steuerung","guides.t.guide":"Gesamtlösung","guides.t.compare":"Vergleich & Ratgeber",
       "theme.ink":"Tinte","theme.glass":"Flüssigglas",
       "hero.kicker":"Reine Software · keine Hardware nötig",
       "hero.title_html":"Eine App für dein <em>komplettes Heimkino</em>",
@@ -1259,7 +1263,7 @@
       "f7.t":"Individuelles Bedienfeld","f7.d":"Bringe die Steuerungen verschiedener Geräte auf eine Seite — Receiver-Lautstärke, TV-Strom, Apple-TV-Navigation — frei angeordnet zu einem persönlichen Bedieninterface für dein ganzes Heimkino.",
       "dl.title":"Remote97 herunterladen","dl.sub":"Antippen und los — keine Weiterleitung. Store- und Direktversion sind identisch.",
       "badge.direct":"Direkt",
-      "t.apk.d":"Installieren ohne App-Store","t.zip.d":"Entpacken und starten — kein Installer",
+      "t.apk.d":"Installieren ohne App-Store","t.zip.t":"Windows Portable (ZIP)","t.zip.d":"Entpacken und starten — kein Installer",
       "t.gp.d":"Offizieller Android-Store","t.as.d":"iPhone / iPad","t.ms.d":"Offizieller Windows-Store","t.tf.d":"iOS-Beta · Test-Build",
       "btn.direct":"Direktdownload","btn.store":"Zum Store","btn.tf":"Beta beitreten",
       "badge.gp1":"Auf Google Play","badge.as1":"Im App Store laden","badge.tf1":"Beta beitreten","badge.ms1":"Bei Microsoft",
@@ -1306,7 +1310,7 @@
     },
     es:{
       "title":"Mando universal para TV, receptor AV y hogar inteligente | Remote97",
-      "nav.features":"Funciones","nav.download":"Descargar","nav.devices":"Dispositivos","nav.privacy":"Privacidad","nav.guides":"Guías","hero.btn.guides":"Buscar por dispositivo →","hero.btn.deep":"Sala AV completa →","dev.onvif.link":"Cámaras ONVIF: vista en vivo, PTZ y control solo local →","dev.serial.link":"Puerto serie sobre IP: controla dispositivos RS-232 / RS-485 →","cta.btn.deep":"Sala AV completa: cine en casa y control del hogar inteligente →","guides.sec.title":"Encuentra una guía para tu equipo","guides.sec.sub":"27 guías paso a paso sobre receptores AV, televisores, proyectores, audio multisala, cámaras ONVIF y control serie. Elige tu marca.","guides.sec.all":"Ver las 27 guías →","guides.t.avr":"Mando para receptor AV","guides.t.tv":"Mando para TV","guides.t.streamer":"Mando para reproductor","guides.t.audio":"Audio multisala","guides.t.player":"Mando para reproductor multimedia","guides.t.projector":"Control de proyector","guides.t.camera":"Vista en vivo y PTZ","guides.t.integration":"Guía de integración","guides.t.scenes":"Escenas de un toque","guides.t.local":"Cómo funciona el control local","guides.t.guide":"solución integral","guides.t.compare":"Guía comparativa",
+      "nav.features":"Funciones","nav.download":"Descargar","nav.devices":"Dispositivos","nav.privacy":"Privacidad","nav.guides":"Guías","hero.btn.guides":"Buscar por dispositivo →","hero.btn.deep":"Sala AV completa →","dev.onvif.link":"Cámaras ONVIF: vista en vivo, PTZ y control solo local →","dev.serial.link":"Puerto serie sobre IP: controla dispositivos RS-232 / RS-485 →","cta.btn.deep":"Sala AV completa: cine en casa y control del hogar inteligente →","guides.sec.title":"Encuentra una guía para tu equipo","guides.sec.sub":"28 guías paso a paso sobre receptores AV, televisores, proyectores, audio multisala, cámaras ONVIF y control serie. Elige tu marca.","guides.sec.all":"Ver las 28 guías →","guides.t.avr":"Mando para receptor AV","guides.t.tv":"Mando para TV","guides.t.streamer":"Mando para reproductor","guides.t.audio":"Audio multisala","guides.t.player":"Mando para reproductor multimedia","guides.t.projector":"Control de proyector","guides.t.camera":"Vista en vivo y PTZ","guides.t.integration":"Guía de integración","guides.t.scenes":"Escenas de un toque","guides.t.local":"Cómo funciona el control local","guides.t.guide":"solución integral","guides.t.compare":"Guía comparativa",
       "theme.ink":"Tinta","theme.glass":"Cristal líquido",
       "hero.kicker":"Software puro · sin hardware extra",
       "hero.title_html":"Una app para todo tu <em>home cinema</em>",
@@ -1326,7 +1330,7 @@
       "f7.t":"Panel de control personalizado","f7.d":"Reúne los controles de distintos dispositivos en una página — volumen del receptor, encendido del TV, navegación de Apple TV — dispuestos en una interfaz de mando personal que controla todo tu cine en casa desde una sola pantalla.",
       "dl.title":"Descargar Remote97","dl.sub":"Toca y se descarga, sin redirecciones. Las versiones de tienda y los enlaces directos son idénticos.",
       "badge.direct":"Directo",
-      "t.apk.d":"Instala sin tienda de apps","t.zip.d":"Descomprime y ejecuta, sin instalador",
+      "t.apk.d":"Instala sin tienda de apps","t.zip.t":"Windows portátil (ZIP)","t.zip.d":"Descomprime y ejecuta, sin instalador",
       "t.gp.d":"Tienda oficial de Android","t.as.d":"iPhone / iPad","t.ms.d":"Tienda oficial de Windows","t.tf.d":"Beta de iOS · versión de prueba",
       "btn.direct":"Descarga directa","btn.store":"Abrir tienda","btn.tf":"Unirse a la beta",
       "badge.gp1":"Consíguelo en Google Play","badge.as1":"Descárgalo en App Store","badge.tf1":"Únete a la beta","badge.ms1":"Obténlo en Microsoft",
@@ -1373,7 +1377,7 @@
     },
     pt:{
       "title":"Controle universal para TV, receiver AV e casa inteligente | Remote97",
-      "nav.features":"Recursos","nav.download":"Download","nav.devices":"Dispositivos","nav.privacy":"Privacidade","nav.guides":"Guias","hero.btn.guides":"Buscar por dispositivo →","hero.btn.deep":"Sala AV completa →","dev.onvif.link":"Câmeras ONVIF: visualização ao vivo, PTZ e controle somente local →","dev.serial.link":"Serial sobre IP: controle dispositivos RS-232 / RS-485 →","cta.btn.deep":"Sala AV completa: home theater e controle de casa inteligente →","guides.sec.title":"Encontre um guia para seu equipamento","guides.sec.sub":"27 guias passo a passo sobre receivers AV, TVs, projetores, áudio multissala, câmeras ONVIF e controle serial. Escolha sua marca.","guides.sec.all":"Ver os 27 guias →","guides.t.avr":"Controle de receiver AV","guides.t.tv":"Controle de TV","guides.t.streamer":"Controle de streamer","guides.t.audio":"Áudio multissala","guides.t.player":"Controle de media player","guides.t.projector":"Controle de projetor","guides.t.camera":"Imagem ao vivo e PTZ","guides.t.integration":"Guia de integração","guides.t.scenes":"Cenas em um toque","guides.t.local":"Como funciona o controle local","guides.t.guide":"solução completa","guides.t.compare":"Guia comparativo",
+      "nav.features":"Recursos","nav.download":"Download","nav.devices":"Dispositivos","nav.privacy":"Privacidade","nav.guides":"Guias","hero.btn.guides":"Buscar por dispositivo →","hero.btn.deep":"Sala AV completa →","dev.onvif.link":"Câmeras ONVIF: visualização ao vivo, PTZ e controle somente local →","dev.serial.link":"Serial sobre IP: controle dispositivos RS-232 / RS-485 →","cta.btn.deep":"Sala AV completa: home theater e controle de casa inteligente →","guides.sec.title":"Encontre um guia para seu equipamento","guides.sec.sub":"28 guias passo a passo sobre receivers AV, TVs, projetores, áudio multissala, câmeras ONVIF e controle serial. Escolha sua marca.","guides.sec.all":"Ver os 28 guias →","guides.t.avr":"Controle de receiver AV","guides.t.tv":"Controle de TV","guides.t.streamer":"Controle de streamer","guides.t.audio":"Áudio multissala","guides.t.player":"Controle de media player","guides.t.projector":"Controle de projetor","guides.t.camera":"Imagem ao vivo e PTZ","guides.t.integration":"Guia de integração","guides.t.scenes":"Cenas em um toque","guides.t.local":"Como funciona o controle local","guides.t.guide":"solução completa","guides.t.compare":"Guia comparativo",
       "theme.ink":"Tinta","theme.glass":"Vidro líquido",
       "hero.kicker":"Software puro · sem hardware extra",
       "hero.title_html":"Um app para todo o seu <em>home theater</em>",
@@ -1393,7 +1397,7 @@
       "f7.t":"Painel de controle personalizado","f7.d":"Reúna os controles de diferentes dispositivos em uma página — volume do receiver, energia da TV, navegação da Apple TV — organizados em uma interface de controle pessoal que comanda todo o seu home cinema a partir de uma única tela.",
       "dl.title":"Baixar o Remote97","dl.sub":"Toque e baixe, sem redirecionamento. As versões da loja e os links diretos são idênticos.",
       "badge.direct":"Direto",
-      "t.apk.d":"Instale sem loja de aplicativos","t.zip.d":"Extraia e execute, sem instalador",
+      "t.apk.d":"Instale sem loja de aplicativos","t.zip.t":"Windows portátil (ZIP)","t.zip.d":"Extraia e execute, sem instalador",
       "t.gp.d":"Loja oficial do Android","t.as.d":"iPhone / iPad","t.ms.d":"Loja oficial do Windows","t.tf.d":"Beta do iOS · versão de teste",
       "btn.direct":"Download direto","btn.store":"Abrir loja","btn.tf":"Participar do beta",
       "badge.gp1":"Obtenha no Google Play","badge.as1":"Baixe na App Store","badge.tf1":"Participe do beta","badge.ms1":"Obtenha na Microsoft",

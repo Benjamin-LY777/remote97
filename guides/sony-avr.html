@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Control a Sony AV receiver (STR series) from your phone | Remote97</title>
+<meta name="description" content="Sony STR receivers expose an Audio Control API on port 10000. Control power, volume, inputs and sound fields from your phone over WiFi, with optional Pre-Shared Key authentication. Step-by-step setup and troubleshooting." />
+<meta name="keywords" content="Sony AV receiver remote app, STR-DN1080 remote, Sony Audio Control API, ScalarWebAPI, Sony receiver IP control, Pre-Shared Key, sound field remote, Sony STR-DN remote" />
+<link rel="canonical" href="https://remote97.com/guides/sony-avr.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/sony-avr.html" />
+<meta property="og:title" content="Control a Sony AV receiver (STR series) from your phone" />
+<meta property="og:description" content="Sony's Audio Control API on port 10000: power, volume, inputs and sound fields over local WiFi." />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="guide.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Control a Sony AV receiver from your phone over WiFi",
+  "description": "Use Sony's Audio Control API on port 10000 to control an STR-series AV receiver from a phone, with optional Pre-Shared Key authentication.",
+  "totalTime": "PT10M",
+  "tool": [{ "@type": "HowToTool", "name": "Remote97 app" }, { "@type": "HowToTool", "name": "Sony AV receiver on the same network" }],
+  "step": [
+    { "@type": "HowToStep", "name": "Connect the receiver to your network", "text": "Use Ethernet or WiFi, then enable the receiver's network control and remote start options in the setup menu." },
+    { "@type": "HowToStep", "name": "Find the receiver's IP address", "text": "Read it from the receiver's network settings or your router's client list." },
+    { "@type": "HowToStep", "name": "Add the receiver in Remote97", "text": "Add by IP address and select the Sony AV receiver family; if the receiver uses a Pre-Shared Key, enter it." },
+    { "@type": "HowToStep", "name": "Control volume, inputs and sound fields", "text": "Volume is scaled to the receiver's own range, inputs come from the receiver's list and sound fields from its candidate list." }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/"><img src="remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/">Home</a><a href="./">Guides</a><a href="https://remote97.com/#download">Download</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="ink">Ink</button>
+      <button type="button" data-theme-set="glass" class="active">Glass</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/">Home</a> &nbsp;/&nbsp; <a href="./">Guides</a> &nbsp;/&nbsp; Sony AV receiver</div>
+  <div class="article-head">
+    <span class="kicker">AV receiver</span>
+    <h1>Control a Sony AV receiver from your phone</h1>
+    <p class="sub">Sony's STR receivers speak a JSON control API over HTTP. That is enough to put power, volume, inputs and sound fields on your phone — no IR blaster, no hub, and no cloud account.</p>
+    <div class="meta">8 min read · Android, Windows &amp; iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>Sony AV receivers (the STR-DN and STR-AN lines, plus the ES models) expose an <strong>Audio Control API</strong> — sometimes called ScalarWebAPI — on TCP port <code>10000</code>. It is a plain HTTP endpoint that takes JSON commands, which is why the vendor's own Music Center app can control the receiver from anywhere on the LAN. Remote97 uses the same endpoint, so nothing has to be pointed at the front panel.</p>
+
+    <h2>What you can do</h2>
+    <ul>
+      <li><strong>Power on / off</strong> — and standby, which is the state the receiver is in 90% of the time.</li>
+      <li><strong>Volume and mute</strong> — an absolute slider over the receiver's own range, not a fake 0–100 scale.</li>
+      <li><strong>Input switching</strong> — the input list is read from the receiver, so the names on screen are the names on the front display.</li>
+      <li><strong>Sound fields</strong> — the receiver publishes which fields it supports, and the panel is built from that list.</li>
+      <li><strong>Now playing / transport</strong> — for sources the receiver plays itself, such as network audio and USB.</li>
+    </ul>
+
+    <h2>What it cannot do</h2>
+    <p>Be honest about the boundary: this is a control API, not a video pipeline. You cannot change speaker distances, run auto-calibration or rename inputs from a third-party app — Sony does not expose configuration writes over the API. HDMI-CEC ("Bravia Sync") behaviour is also the TV's business, not the remote's.</p>
+
+    <h2>Steps</h2>
+    <div class="steps-num">
+      <div class="step-row"><div class="n">1</div><div><h3>Put the receiver on the network</h3><p>Ethernet is the stable choice; WiFi works too. Then open the receiver's network settings and switch on network control <em>and</em> remote start — the exact wording differs by model ("Remote Start", "Network Standby", "Quick Start").</p></div></div>
+      <div class="step-row"><div class="n">2</div><div><h3>Note the IP address</h3><p>Receiver menu → Network → IP address, or your router's client list. A DHCP reservation means the address does not change later.</p></div></div>
+      <div class="step-row"><div class="n">3</div><div><h3>Add it in Remote97</h3><p>Add device → by IP address → Sony AV receiver. If you have enabled a Pre-Shared Key on the receiver, type it here; if not, leave it empty.</p></div></div>
+      <div class="step-row"><div class="n">4</div><div><h3>Confirm the ranges</h3><p>Drag the volume slider: the app should show the same number as the receiver's display. Switch an input and watch the front panel follow.</p></div></div>
+    </div>
+
+    <div class="callout"><strong>Why add it by IP?</strong> Sony uses the same discovery signature for its TVs and its receivers, and Bravia televisions answer on port 10000 as well. Adding the receiver by address avoids confusing it with the TV — the two are separate devices with separate control surfaces.</div>
+
+    <h2>Troubleshooting</h2>
+    <h3>The receiver answers while on, but not in standby</h3>
+    <p>Remote start is off, or the receiver has "Quick Start" disabled. With either off, the network chip powers down with the amplifier and nothing on the network can wake it — the physical remote is the only option.</p>
+
+    <h3>Commands are rejected with an authentication error</h3>
+    <p>The receiver has a Pre-Shared Key set. Enter the same key in Remote97; the app sends it with every request. A key that is set on the receiver but missing in the app produces a refusal, not silence — which is why the app reports it instead of retrying forever.</p>
+
+    <h3>The volume slider does not match the display</h3>
+    <p>Each Sony model publishes its own range (one common example is 0–74 in single steps). Remote97 reads that range before drawing the slider; if you see a mismatch, the receiver's "volume" service is reporting a different scale than the panel expects and the app will re-read it on reconnect.</p>
+
+    <h3>The sound field list is empty</h3>
+    <p>Sound fields are read from the receiver's candidate list, and some sources do not allow a field change (for example certain network sources). Switch to an HDMI input and the list returns.</p>
+
+    <h2>Put it in a scene</h2>
+    <p>A receiver is rarely the only thing that has to switch. A "movie night" scene can power the receiver, wait for it to leave standby, set the input to the Apple TV, set the volume and dim the lights — in order, with delays, from one button. See <a href="movie-night-scenes.html">one-tap scenes</a>.</p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="denon-marantz.html">Denon &amp; Marantz receivers</a> — a different command style, the same idea.</li>
+      <li><a href="onkyo-avr.html">Onkyo / Pioneer / Integra</a> — eISCP on port 60128.</li>
+      <li><a href="yamaha-musiccast.html">Yamaha MusicCast</a> — Yamaha's Extended Control API.</li>
+      <li><a href="../av-receiver-remote.html">All AV receiver remotes in Remote97</a>.</li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h2>Related guides</h2>
+    <div class="related-grid">
+      <a class="rcard" href="denon-marantz.html"><h3>Control Denon &amp; Marantz AVR from your phone</h3><p>Volume, input, sound modes and power over the network.</p></a>
+      <a class="rcard" href="onkyo-avr.html"><h3>Onkyo AVR remote over eISCP</h3><p>Power, volume, mute, inputs and listening modes.</p></a>
+      <a class="rcard" href="movie-night-scenes.html"><h3>One-tap "Movie night" scenes</h3><p>Power and configure everything at once.</p></a>
+      <a class="rcard" href="sony-bravia.html"><h3>Sony BRAVIA TV remote</h3><p>Same brand, different device — keep them apart on purpose.</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>One app, the whole rack</h2>
+    <p>Remote97 is free, works on Android, Windows and iOS, and needs no account.</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/#download">Download Remote97</a><a class="btn" href="./">All guides</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/">Home</a><a href="./">Guides</a><a href="https://remote97.com/support.html">Support</a><a href="https://remote97.com/privacy.html">Privacy</a></div>
+    <div class="f-note">Remote97 — pure-software home theater control. No cloud, no hub, no subscription. Sony and STR are trademarks of Sony Group Corporation; Remote97 is not affiliated with Sony.</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'remote97_wordmark_light.png':'remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

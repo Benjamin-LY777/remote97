@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Projector Remote App — PJLink, Epson &amp; XGIMI over WiFi | Remote97</title>
+<meta name="description" content="Control your projector from your phone over the network: power, HDMI input, AV mute, lamp status and errors on PJLink projectors such as Epson, plus XGIMI models. No IR blaster aimed at the ceiling, and no cloud." />
+<meta name="keywords" content="projector remote app, PJLink control, Epson projector remote, XGIMI remote, projector control over network, AV mute app, lamp hours, home theater projector app, no IR blaster" />
+<link rel="canonical" href="https://remote97.com/projector-remote.html" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://remote97.com/projector-remote.html" />
+<meta property="og:title" content="Projector Remote App — PJLink, Epson &amp; XGIMI over WiFi" />
+<meta property="og:description" content="Power, input, AV mute and lamp status over the local network — the projector remote that does not need line of sight." />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Projector Remote App — PJLink, Epson &amp; XGIMI over WiFi" />
+<meta name="twitter:description" content="Projector on, input switched, AV mute, lamp hours — from the phone in your hand." />
+<meta name="twitter:image" content="https://remote97.com/og-image.png" />
+<link rel="icon" type="image/png" href="favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="guides/guide.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Projector Remote App — PJLink, Epson & XGIMI over WiFi",
+  "description": "Control PJLink projectors (Epson and other brands) and XGIMI projectors from a phone over the local network.",
+  "url": "https://remote97.com/projector-remote.html",
+  "inLanguage": "en",
+  "isPartOf": { "@type": "WebSite", "name": "Remote97", "url": "https://remote97.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which projectors work with Remote97?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Two families. Any projector that speaks PJLink Class 1 on TCP port 4352 — Epson business and home models are the most common — and XGIMI projectors, which use a private control protocol over UDP. A projector with only an IR remote and no network port cannot be controlled this way." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I get lamp hours and error status?",
+      "acceptedAnswer": { "@type": "Answer", "text": "On PJLink projectors, yes: power state, input, AV mute, lamp on/off, lamp hours and the projector's error status are readable, so the app can show a real state instead of a guessed one. XGIMI does not publish state, so Remote97 does not render fake sliders for it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the projector show as offline right after power off?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Projectors drop their network interface when they shut down, and they also need a cool-down period. That is expected: the app reports offline because the projector really is unreachable, and the state comes back once the projector finishes cooling and wakes again." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a scene turn on the projector, screen and receiver together?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. A scene can power the projector, drop the motorised screen, switch the receiver input and set the volume in a defined order with delays between steps — which matters, because projectors need a moment before they accept an input change." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/"><img src="remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/">Home</a><a href="guides/">Guides</a><a href="av-receiver-remote.html">AV receivers</a><a href="https://remote97.com/#download">Download</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="ink">Ink</button>
+      <button type="button" data-theme-set="glass" class="active">Glass</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/">Home</a> &nbsp;/&nbsp; Projector remotes</div>
+  <div class="article-head">
+    <span class="kicker">Projector</span>
+    <h1>Projector remote app — no line of sight, no ceiling aim</h1>
+    <p class="sub">The projector remote is the one that always points the wrong way, or is somewhere under a cushion in another room. Put power, input, AV mute and lamp status on the phone instead.</p>
+    <div class="meta">Free · Android, Windows &amp; iOS · no account, no subscription</div>
+  </div>
+
+  <div class="article-body">
+    <p>Ceiling-mounted projectors are the worst case for infrared: you have to stand up, aim backwards and hope. Most projectors sold for home theater and installation have a network port with a control protocol behind it, and Remote97 uses that instead — the command travels over WiFi, not through the air in a straight line.</p>
+
+    <h2>Two protocols, two different promises</h2>
+    <h3>PJLink (Epson and most installation projectors)</h3>
+    <p>PJLink is the industry-standard control protocol on TCP port 4352, supported by Epson and most other installation brands. It is a real two-way protocol: Remote97 reads the actual power state, the selected input, AV mute, lamp on/off, lamp hours and the projector's error status. That means the app can show what the projector is really doing, and a "power on" that failed is reported as failed.</p>
+    <ul>
+      <li><strong>Power on / off</strong>, with the projector's own warm-up and cool-down respected.</li>
+      <li><strong>Input switching</strong> — HDMI, computer, video and network inputs by name where the projector exposes them.</li>
+      <li><strong>AV mute</strong> — blank the picture without touching the lamp.</li>
+      <li><strong>Status</strong> — lamp hours, lamp state and error codes for diagnostics.</li>
+    </ul>
+
+    <h3>XGIMI (private protocol)</h3>
+    <p>XGIMI projectors do not use PJLink; they take key codes over a private UDP channel, in the same style as a physical remote. In practice this means:</p>
+    <ul>
+      <li><strong>Every press is a real press</strong> — navigation, volume, power and input are sent as key events, one at a time, never retried blindly.</li>
+      <li><strong>No state readback</strong> — the projector does not publish what it is doing, so Remote97 does not draw a fake volume slider or a state light for it.</li>
+      <li><strong>Power off disconnects</strong> — after shutdown the projector leaves the network, so the app shows offline until it is switched back on with the physical remote.</li>
+    </ul>
+
+    <div class="callout"><strong>Honest boundary:</strong> brightness, keystone and lens memory are only available where the projector's protocol exposes them. On PJLink models that is mostly lamp and input control; on XGIMI there is no readback at all. Remote97 shows what the device actually supports rather than a panel of dead buttons.</div>
+
+    <h2>Why scenes matter more here than anywhere else</h2>
+    <p>A projector takes time: it has to warm up before it accepts an input change, the screen has to come down, and the receiver has to be on the right source. A scene runs those steps in order with a delay between them — one tap, and by the time you sit down the picture is already up. The same scene can dim the lights and set the volume, because lights and receivers are devices in the same app.</p>
+
+    <h2>Set it up in three steps</h2>
+    <div class="steps-num">
+      <div class="step-row"><div class="n">1</div><div><h3>Put the projector on the network</h3><p>Ethernet or WiFi, with the projector's network control enabled (PJLink is usually on by default; some models need it switched on in the menu).</p></div></div>
+      <div class="step-row"><div class="n">2</div><div><h3>Add it by discovery or IP</h3><p>Remote97 probes for PJLink on the subnet; on networks that block broadcast, adding the IP address directly is enough.</p></div></div>
+      <div class="step-row"><div class="n">3</div><div><h3>Build the movie-night scene</h3><p>Projector on → wait → screen down → receiver to HDMI → lights to 20%. One tap from the home screen.</p></div></div>
+    </div>
+
+    <h2>Questions people ask</h2>
+    <h3>Does it work with a projector on a different subnet?</h3>
+    <p>Only if routing allows it. Local control means local: a projector behind a VLAN that isolates clients will not answer, and no app can fix that.</p>
+    <h3>What about motorised screens and lifts?</h3>
+    <p>Those are usually driven by RS-232 or a relay box. Point a <a href="guides/serial-over-ip.html">serial-over-IP</a> gateway at them and they become devices in the same scene as the projector.</p>
+  </div>
+
+  <div class="related">
+    <h2>Projector guides</h2>
+    <div class="related-grid">
+      <a class="rcard" href="guides/projector-pjlink.html"><h3>Epson &amp; PJLink control</h3><p>Power, inputs, AV mute and lamp status over TCP 4352.</p></a>
+      <a class="rcard" href="guides/xgimi-projector.html"><h3>XGIMI over WiFi</h3><p>D-pad, volume, power and inputs without aiming at the ceiling.</p></a>
+      <a class="rcard" href="guides/movie-night-scenes.html"><h3>One-tap movie night</h3><p>Chain power, input and volume with delays between steps.</p></a>
+      <a class="rcard" href="guides/serial-over-ip.html"><h3>Serial over IP</h3><p>Screens, lifts and power sequencers as scene steps.</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>The projector, without standing up</h2>
+    <p>Free, local control on Android, Windows and iOS — no hub, no account.</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/#download">Download Remote97</a><a class="btn" href="guides/">All guides</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/">Home</a><a href="guides/">Guides</a><a href="av-receiver-remote.html">AV receivers</a><a href="tv-remote.html">TV remotes</a><a href="custom-remote.html">Custom panels</a><a href="https://remote97.com/support.html">Support</a><a href="https://remote97.com/privacy.html">Privacy</a></div>
+    <div class="f-note">Remote97 — pure-software home theater control. No cloud, no hub, no subscription. Brand names and trademarks belong to their respective owners.</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'remote97_wordmark_light.png':'remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>
