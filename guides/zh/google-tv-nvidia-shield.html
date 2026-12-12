@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Google TV 与 NVIDIA Shield 手机遥控（官方 PIN 配对）| Remote97</title>
+<meta name="description" content="用官方 Google TV / Android TV 遥控协议配对：屏幕上 6 位 PIN、方向键、键盘、启动应用与可靠的开关机。支持 NVIDIA Shield、Chromecast with Google TV，以及 TCL、海信、索尼的 Google TV 机型。" />
+<meta name="keywords" content="Google TV 遥控 App, Android TV 遥控, NVIDIA Shield 遥控, Chromecast Google TV 遥控, PIN 配对" />
+<link rel="canonical" href="https://remote97.com/guides/zh/google-tv-nvidia-shield.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/google-tv-nvidia-shield.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/google-tv-nvidia-shield.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/google-tv-nvidia-shield.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/google-tv-nvidia-shield.html" />
+<meta property="og:title" content="用手机控制 Google TV 与 NVIDIA Shield" />
+<meta property="og:description" content="官方遥控协议 + 屏幕 6 位 PIN，方向键、键盘、应用与开关机。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../google-tv-nvidia-shield.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; Google TV &amp; Shield</div>
+  <div class="article-head">
+    <span class="kicker">流媒体盒子</span>
+    <h1>用手机控制 Google TV 与 NVIDIA Shield</h1>
+    <p class="sub">Google TV 与 Android TV 有一套正式公开的遥控协议，跑在 6466 与 6467 端口 —— Google TV 官方 App 用的就是它。屏幕上 PIN 配对一次，手机就拿到了方向键、键盘、应用快捷方式，以及一个真正有意义的电源键。</p>
+    <div class="meta">约 5 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>Android TV 的「遥控 App」通常分两派：要么是靠 ADB 的野路子，得开开发者模式、每次重启都可能失效；要么是厂商自家 App，只认自己那台盒子。官方 Remote Protocol v2 两者都不是：电视自己显示 PIN，确认之后信任你的手机，并且一直记住 —— 不用开发者选项，不用开 ADB。</p>
+
+        <h2>你能做什么</h2>
+        <ul>
+          <li><strong>完整导航</strong> —— 方向键、确认、返回、主页、菜单</li>
+          <li><strong>真正打到电视上的键盘</strong> —— 用手机输入搜索词和密码，不用拿方向键一个个找字母</li>
+          <li><strong>播放键</strong> —— 播放 / 暂停、快退、快进</li>
+          <li><strong>开机 / 关机</strong> —— 发的是明确的唤醒与睡眠命令，而不是盲目的「电源切换」，电视不会因为误读一个包就自己翻状态</li>
+          <li><strong>应用快捷方式</strong> —— 直接跳进已安装的 App</li>
+        </ul>
+
+        <h2>哪些设备能用</h2>
+        <p>任何运行 Google TV 或 Android TV、并且开着遥控服务（Remote Service）的设备 —— 这基本是默认开启的：</p>
+        <ul>
+          <li>NVIDIA Shield（近年各型号），含 Shield TV Pro</li>
+          <li>Chromecast with Google TV / Google TV Streamer</li>
+          <li>TCL、海信、索尼 BRAVIA 等品牌的 Google TV 机型</li>
+          <li>在局域网上开放 6466 / 6467 端口的 Android TV 盒子与电视</li>
+        </ul>
+
+        <h2>操作步骤</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>同一个 WiFi / 局域网</h3><p>这套协议只在局域网内有效。手机和电视必须互相看得见 —— 不能有访客网络，也不能有客户端隔离。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>在 Remote97 里添加设备</h3><p>通常会自动发现。没发现就手动填电视 IP。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>输入 6 位 PIN</h3><p>电视屏幕上会显示一个 PIN，在 App 里输入即可。这与 Google TV 官方 App 的配对流程完全一样。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>开始控制</h3><p>方向键和键盘立刻可用。配对结果能跨 App 重启保持；只有电视自己清掉配对数据才会重新要 PIN。</p></div></div>
+        </div>
+
+        <div class="callout"><strong>PIN 的意义。</strong>Remote97 首次配对时自己生成一对密钥，电视信任的是这把密钥，而不是一个大家共用的密码 —— 所以同网络里其他人即便知道你 WiFi 密码，也不能驱动你的屏幕。</div>
+
+        <h2>需要如实说明的限制</h2>
+        <ul>
+          <li><strong>没有绝对音量滑块。</strong>Android TV 只开放相对音量键，没有「把音量设为 30」。Remote97 就只给音量键，不做一个会自己弹回去的假滑块。</li>
+          <li><strong>电视必须在线可达。</strong>深度待机时有些盒子会彻底掉出网络；此时能否开机取决于设备本身，而不是 App。</li>
+          <li><strong>菜单选项因固件而异。</strong>如果某台设备把遥控服务关了，开启路径在它自己的设置里 —— 各厂商命名不一样。</li>
+        </ul>
+
+        <h2>和整个房间连起来</h2>
+        <p>Shield + 功放 + 投影机，正是「一只遥控说了算」的典型场景。做一个<a href="./movie-night-scenes.html">电影之夜场景</a>：唤醒 Shield、切到功放正确的输入、把灯调暗；或者直接看<a href="./home-theater-smart-home-control.html">整间影音室控制指南</a>。</p>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./fire-tv.html"><h3>用手机通过 ADB 控制 Amazon Fire TV</h3><p>打开 ADB 调试，手机即完整遥控；只有一路 ADB 客户端。</p></a>
+      <a class="rcard" href="./apple-tv.html"><h3>iPhone 上最好用的 Apple TV 遥控替代</h3><p>带屏幕键盘，输密码和搜索不用一格一格点。</p></a>
+      <a class="rcard" href="./movie-night-scenes.html"><h3>搭建一键「电影之夜」场景</h3><p>一次点击跑完开机、切输入、设音量，还能加延时。</p></a>
+      <a class="rcard" href="./local-ip-control.html"><h3>为什么本地 IP 控制优于云端中控</h3><p>命令不出家门：可离线、无订阅、完全私密。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

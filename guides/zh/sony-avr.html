@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sony STR 系列 AV 功放手机遥控（Audio Control API / 10000）| Remote97</title>
+<meta name="description" content="Sony STR 功放在 10000 端口开放 Audio Control API：用手机通过 WiFi 控制开关机、音量、输入源与声场，支持可选的 Pre-Shared Key 认证。附分步配置与排障。" />
+<meta name="keywords" content="Sony 功放遥控 App, STR-DN1080 遥控, Sony Audio Control API, ScalarWebAPI, 索尼功放 IP 控制, Pre-Shared Key" />
+<link rel="canonical" href="https://remote97.com/guides/zh/sony-avr.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/sony-avr.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/sony-avr.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/sony-avr.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/sony-avr.html" />
+<meta property="og:title" content="用手机控制 Sony AV 功放" />
+<meta property="og:description" content="Audio Control API（10000 端口）：电源、音量、输入源与声场。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../sony-avr.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; Sony AV 功放</div>
+  <div class="article-head">
+    <span class="kicker">AV 功放</span>
+    <h1>用手机控制 Sony AV 功放</h1>
+    <p class="sub">索尼 STR 系列功放讲的是一套走 HTTP 的 JSON 控制 API。有它，电源、音量、输入源与声场就都能搬到手机上 —— 不需要红外发射器，不需要中控，也不用云账号。</p>
+    <div class="meta">约 8 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>索尼 AV 功放（STR-DN、STR-AN 系列以及 ES 机型）在 TCP <code>10000</code> 端口开放 <strong>Audio Control API</strong>，有时也叫 ScalarWebAPI。它就是一个接受 JSON 命令的普通 HTTP 端点 —— 正因如此，索尼自家的 Music Center 才能从局域网任意位置控制功放。Remote97 用的是同一个端点，所以不必再对着前面板按。</p>
+
+        <h2>你能控制什么</h2>
+        <ul>
+          <li><strong>开机 / 关机</strong> —— 以及待机，而功放 90% 的时间都在待机</li>
+          <li><strong>音量与静音</strong> —— 按功放自己的量程做绝对音量滑块，不是假的 0–100 刻度</li>
+          <li><strong>输入源切换</strong> —— 输入列表从功放读回来，屏幕上显示的名字就是前面板上的名字</li>
+          <li><strong>声场</strong> —— 功放会告知它支持哪些声场，面板就按这份列表生成</li>
+          <li><strong>正在播放 / 播放控制</strong> —— 针对功放自己播放的音源，比如网络音频与 USB</li>
+        </ul>
+
+        <h2>它做不到什么</h2>
+        <p>边界要说清楚：这是控制 API，不是视频通道。你没法用第三方 App 改音箱距离、跑自动校准或重命名输入源 —— 索尼没有在 API 上开放配置写入。HDMI-CEC（「BRAVIA Sync」）的行为也是电视的事，不归遥控器管。</p>
+
+        <h2>操作步骤</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>把功放接进网络</h3><p>网线最稳，WiFi 也行。然后进功放的网络设置，把网络控制<em>和</em>远程启动都打开 —— 各机型叫法不同（「Remote Start」「Network Standby」「Quick Start」）。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>记下 IP 地址</h3><p>功放菜单 → 网络 → IP 地址，或者路由器客户端列表。做个 DHCP 保留，以后地址就不会变。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>在 Remote97 里添加</h3><p>添加设备 → 按 IP 地址 → Sony AV 功放。如果你在功放上启用了 Pre-Shared Key，在这里填同一个密钥；没有就留空。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>核对量程</h3><p>拖动音量滑块：App 上的数字应该和功放显示屏一致。切一个输入源，看前面板是否跟着变。</p></div></div>
+        </div>
+
+        <div class="callout"><strong>为什么按 IP 添加？</strong>索尼给电视和功放用的是同一个发现特征，而且 BRAVIA 电视在 10000 端口同样应答。按地址添加功放可以避免把它和电视搞混 —— 这俩是不同设备，控制界面也不同。</div>
+
+        <h2>排障</h2>
+        <h3>开着机能应答，待机就不行</h3>
+        <p>远程启动被关了，或者功放关掉了「Quick Start」。两者任一关闭，网络芯片就跟着功放一起断电，网络上任何东西都唤不醒它 —— 只能用实体遥控器。</p>
+
+        <h3>命令被拒，提示认证错误</h3>
+        <p>功放上设了 Pre-Shared Key。在 Remote97 里填同一个密钥，App 每次请求都会带上。功放设了而 App 没填，得到的是明确拒绝而不是沉默 —— 所以 App 会如实报错，而不是一直重试。</p>
+
+        <h3>音量滑块和显示屏不一致</h3>
+        <p>每台索尼机型的量程自己要公布（常见例子是 0–74、步进 1）。Remote97 画滑块之前会先读这个量程；如果你看到不一致，说明功放的 volume 服务和面板预期的刻度不同，App 会在重连时重新读一次。</p>
+
+        <h3>声场列表是空的</h3>
+        <p>声场是从功放给出的候选列表里读的，而某些音源不允许改声场（比如部分网络音源）。切到 HDMI 输入，列表就回来了。</p>
+
+        <h2>编进场景</h2>
+        <p>功放很少是唯一需要切换的设备。「电影之夜」场景可以开机、等它退出待机、把输入切到 Apple TV、设好音量、再把灯调暗 —— 按顺序、带延时、一个按钮完成。见<a href="./movie-night-scenes.html">一键场景</a>。</p>
+
+        <h2>相关</h2>
+        <ul>
+          <li><a href="./denon-marantz.html">Denon 与 Marantz 功放</a> —— 命令风格不同，思路一样。</li>
+          <li><a href="./onkyo-avr.html">Onkyo / Pioneer / Integra</a> —— 60128 端口上的 eISCP。</li>
+          <li><a href="./yamaha-musiccast.html">Yamaha MusicCast</a> —— 雅马哈的 Extended Control API。</li>
+        </ul>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./denon-marantz.html"><h3>用手机控制 Denon / Marantz AV 功放</h3><p>局域网 Telnet/IP 直连，音量、输入源、音效模式与开关机。</p></a>
+      <a class="rcard" href="./onkyo-avr.html"><h3>用手机控制 Onkyo / Pioneer AV 功放</h3><p>eISCP（60128 端口），音量、输入源、聆听模式与开关机。</p></a>
+      <a class="rcard" href="./movie-night-scenes.html"><h3>搭建一键「电影之夜」场景</h3><p>一次点击跑完开机、切输入、设音量，还能加延时。</p></a>
+      <a class="rcard" href="./sony-bravia.html"><h3>把 Android 手机变成 Sony BRAVIA 遥控</h3><p>开关机、切输入、音量，还能用手机键盘打字。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

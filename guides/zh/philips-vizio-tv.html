@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Philips 飞利浦 / Vizio 电视遥控 —— 屏幕 PIN 配对，不上云 | Remote97</title>
+<meta name="description" content="Philips JointSpace 与 Vizio SmartCast 都支持屏幕 PIN 之后本地控制。哪些能控、厂商砍掉了什么、音量换算怎么做，这里如实写清楚。" />
+<meta name="keywords" content="飞利浦电视遥控 App, Vizio 遥控, JointSpace, Ambilight 遥控, Vizio SmartCast, 本地电视控制" />
+<link rel="canonical" href="https://remote97.com/guides/zh/philips-vizio-tv.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/philips-vizio-tv.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/philips-vizio-tv.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/philips-vizio-tv.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/philips-vizio-tv.html" />
+<meta property="og:title" content="Philips / Vizio 电视遥控 —— PIN 配对，不上云" />
+<meta property="og:description" content="屏幕 PIN 一次配对，之后局域网直接控制。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../philips-vizio-tv.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; Philips &amp; Vizio</div>
+  <div class="article-head">
+    <span class="kicker">电视</span>
+    <h1>Philips 飞利浦 / Vizio 电视遥控 —— PIN 配对，不上云</h1>
+    <p class="sub">两个牌子，同一套路：电视开放本地控制接口，屏幕上显示一个 PIN 让你确认手机。之后就能在局域网里遥控，不需要账号 —— 哪怕厂商自家应用商店那天正好抽风。</p>
+    <div class="meta">约 6 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>飞利浦和 Vizio 在市场两端，用的 API 也完全不同，但落到用户体验上是同一个样子：用 PIN 配对一次，然后本地遥控。下面据实写清各自支持什么 —— 包括厂商悄悄砍掉的部分。</p>
+
+        <h2>Philips 飞利浦（JointSpace）</h2>
+        <p>飞利浦电视开放的是 <em>JointSpace</em>。较老与中期的机型用明文 HTTP 的 1925 端口，完全不需要配对。较新的机型要求走 1926 端口的加密接口，屏幕上会显示一个 PIN 让你确认手机（HTTP Digest 认证）。</p>
+        <ul>
+          <li><strong>按键</strong> —— 方向键、确认、返回、主页、选项、播放控制</li>
+          <li><strong>音量与静音</strong> —— 包括取消静音时恢复到正确音量</li>
+          <li><strong>输入源</strong> —— HDMI 1–4、电视调谐器</li>
+          <li><strong>Ambilight 环景光</strong> —— 机型开放的前提下可开关与切换风格</li>
+        </ul>
+        <p><strong>音量不是 0–100。</strong>飞利浦内部用 0–60 的量程，App 上显示的是百分比。Remote97 双向换算，保证你看到的滑块和电视里的数字始终一致 —— 而不是每按一下漂几个点。</p>
+
+        <h2>Vizio（SmartCast）</h2>
+        <p>Vizio 的 SmartCast 走 HTTPS 的 7345 与 9000 端口。因为用的是自签证书，第一次连接要先确认证书、再输入电视上显示的 PIN。</p>
+        <ul>
+          <li><strong>按键</strong> —— 导航、确认、返回、主页、播放控制</li>
+          <li><strong>音量</strong> —— 加减与静音。SmartCast 没有「设置绝对音量」的接口，所以 App 发的是相对按键，而不是假装设了一个精确值</li>
+          <li><strong>输入源</strong> —— HDMI 与投屏源；Vizio 切输入时要求额外带一个哈希值，Remote97 会替你算好</li>
+          <li><strong>开关机</strong> —— 待机时仍保持网络连接的机型才支持</li>
+        </ul>
+
+        <h2>操作步骤（两个牌子通用）</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>接入同一网络</h3><p>手机和电视在同一 LAN，关掉访客网络与「客户端隔离」。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>添加设备</h3><p>通常自动发现就能找到。如果电视是固定 IP，直接手动填这个 IP。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>在屏幕上确认</h3><p>电视会显示 PIN（Vizio 还会先来一个证书提示）。确认一次，信任关系会保持。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>开始控制</h3><p>按键、音量、输入源。某个键没反应，就说明这台机型没有实现它。</p></div></div>
+        </div>
+
+        <div class="callout"><strong>唯一要如实提醒的坑：Titan OS。</strong>近年改用 Titan OS 的飞利浦机型出厂就把 JointSpace 关了 —— 接口还应答，但直接返回 HTTP 403。这是厂商决定，不是 App 坏了，也没有本地绕过的办法。如果你的电视设置里有「JointSpace」或「Philips TV API」开关，打开它；没有的话，这台机型就是无法本地控制。</div>
+
+        <h2>为什么不用厂商自家 App</h2>
+        <ul>
+          <li>不要账号、不用登录、不用同意任何一版隐私条款</li>
+          <li>厂商云服务挂了、或者那个 App 上次更新还停在 2021 年，这里照样能用</li>
+          <li>一只遥控同时管电视、功放和灯 —— 见<a href="./movie-night-scenes.html">场景</a></li>
+        </ul>
+
+        <p>如果你的电视是三星、LG 或索尼，有单独的指南：<a href="./samsung-tv.html">Samsung</a>、<a href="./lg-webos-tv.html">LG webOS</a>、<a href="./sony-bravia.html">Sony BRAVIA</a>。Google TV 机型请看<a href="./google-tv-nvidia-shield.html">Google TV 与 Shield</a>。</p>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./samsung-tv.html"><h3>Samsung 三星电视没有遥控器也能控</h3><p>开关机、切输入、调音量，还能用手机键盘打字。</p></a>
+      <a class="rcard" href="./lg-webos-tv.html"><h3>用手机控制 LG webOS 电视</h3><p>SSAP（3000 端口）一次性配对，音量、输入、App 与光标。</p></a>
+      <a class="rcard" href="./google-tv-nvidia-shield.html"><h3>用手机控制 Google TV 与 NVIDIA Shield</h3><p>官方协议 + 屏幕 6 位 PIN，方向键、键盘、应用与开关机。</p></a>
+      <a class="rcard" href="./home-theater-smart-home-control.html"><h3>一个 App 管整间影音室：家庭影院、KTV 与串口</h3><p>原生 IP、串口转 IP 与场景，把整间影音室收进一只遥控。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

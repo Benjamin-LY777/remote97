@@ -1462,6 +1462,20 @@
     return "en";
   }
 
+  function fixGuides(lang){
+    var as = document.querySelectorAll('a[href^="guides/"]');
+    for (var i = 0; i < as.length; i++){
+      var a = as[i];
+      var base = a.getAttribute("data-guide-href");
+      if (!base) { base = a.getAttribute("href"); a.setAttribute("data-guide-href", base); }
+      if (lang === "zh") {
+        a.setAttribute("href", base.indexOf("guides/zh/") === 0 ? base : base.replace(/^guides\//, "guides/zh/"));
+      } else {
+        a.setAttribute("href", base);
+      }
+    }
+  }
+
   function apply(lang){
     var dict = I18N[lang] || I18N.en;
     var nodes = document.querySelectorAll("[data-i18n]");
@@ -1472,6 +1486,7 @@
     document.documentElement.lang = HTMLLANG[lang] || lang;
     document.title = dict["title"];
     try { localStorage.setItem("r97lang", lang); } catch(e){}
+    fixGuides(lang);
     var btns = document.querySelectorAll("#langBar button");
     for (var i = 0; i < btns.length; i++){
       btns[i].classList.toggle("active", btns[i].getAttribute("data-lang") === lang);

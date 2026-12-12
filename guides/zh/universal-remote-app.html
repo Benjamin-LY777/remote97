@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>不需要红外发射器的万能遥控 App | Remote97</title>
+<meta name="description" content="一款不需要红外发射器、也不需要中控主机的万能遥控 App：在局域网内控制 Denon、Marantz、Yamaha、Onkyo、Sony BRAVIA、三星、LG webOS、Apple TV、Roku、Sonos 与 ONVIF 摄像机。" />
+<meta name="keywords" content="万能遥控 App, Android 万能遥控, Windows 万能遥控, 不用红外控制功放, WiFi 遥控 App, 家庭影院遥控 App, 手机当电视遥控" />
+<link rel="canonical" href="https://remote97.com/guides/zh/universal-remote-app.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/universal-remote-app.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/universal-remote-app.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/universal-remote-app.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/universal-remote-app.html" />
+<meta property="og:title" content="不需要红外发射器的万能遥控 App" />
+<meta property="og:description" content="走局域网原生协议，不用红外、不用中控、无订阅。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../universal-remote-app.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; 万能遥控</div>
+  <div class="article-head">
+    <span class="kicker">总览</span>
+    <h1>不需要红外发射器的万能遥控 App</h1>
+    <p class="sub">大部分「万能遥控」App 其实只是红外 —— 而现在大部分手机早就不带红外了。Remote97 走另一条路：直接讲设备本身已经开放的网络协议。</p>
+    <div class="meta">约 8 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>被叫作「万能遥控 App」的东西有两种，差别很大。一种模拟红外发射器，要么手机自带红外，要么外接一个发射棒。另一种 —— Remote97 就是这种 —— 用厂商自己的 IP 控制协议，通过你的<strong>局域网</strong>和设备对话。不需要对准，中间没有中控主机，也没有月费。</p>
+        <p>这个区别很要紧：现代影音设备本来就已经联网了。你的功放、电视、播放器、多房间音箱各自开放了一个控制端点；App 只需要把它讲对。</p>
+
+        <h2>一个 App 到底能替掉哪些设备？</h2>
+        <p>Remote97 在局域网内可以自动发现并控制这些设备：</p>
+        <ul>
+          <li><strong>AV 功放：</strong>Denon、Marantz（Telnet / IP），Yamaha MusicCast（YXC），Onkyo / Integra（eISCP），Sony STR 系列（Audio Control API）。</li>
+          <li><strong>电视：</strong>Sony BRAVIA、Samsung Tizen、LG webOS、小米 / Redmi、Philips 与 Vizio。</li>
+          <li><strong>流媒体盒子：</strong>Apple TV、Roku、NVIDIA SHIELD、Google TV、Fire TV。</li>
+          <li><strong>多房间音响：</strong>Sonos、Bluesound / NAD（BluOS）、WiiM、Arylic。</li>
+          <li><strong>影音播放器：</strong>Zidoo、VidOn / Egreat、MAGNETAR UDP800 / UDP900 MKII、小蚁 / 高清先生 8K。</li>
+          <li><strong>投影机：</strong>爱普生以及其它 PJLink Class 1/2 机型（索尼、松下、明基、JVC、奥图码、NEC、优派），还有极米。</li>
+          <li><strong>摄像机与集成：</strong>ONVIF 网络摄像机（实时画面与云台），以及通过<a href="./serial-over-ip.html">串口转 IP 网关</a>接进来的 RS-232 / RS-485 设备。</li>
+        </ul>
+        <p>完整支持清单见<a href="https://remote97.com/?lang=zh#devices">支持设备列表</a>，这些设备怎么协同见<a href="./home-theater-smart-home-control.html">家庭影院控制完整指南</a>。</p>
+
+        <h2>为什么本地 IP 控制优于云端中控</h2>
+        <ul>
+          <li><strong>快</strong> —— 一次音量命令就是一次本地 TCP / HTTP 往返，通常几毫秒</li>
+          <li><strong>可靠</strong> —— 宽带断了它照样能用</li>
+          <li><strong>私密</strong> —— 控制命令留在你的局域网内，不绕别人的服务器</li>
+          <li><strong>省钱</strong> —— 不用买中控主机，基础功能也没有订阅</li>
+          <li><strong>有状态</strong> —— eISCP、YXC 这类协议会回报真实音量与输入状态，不像单向红外只能盲发</li>
+        </ul>
+        <p>取舍的细节见<a href="./local-ip-control.html">为什么本地 IP 控制优于云端中控</a>。</p>
+
+        <h2>三步走成一只遥控</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>安装 Remote97</h3><p>Android、Windows 与 iOS —— 从<a href="https://remote97.com/?lang=zh#download">下载页</a>获取。不要账号，不用注册。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>接入同一网络并让它发现</h3><p>App 把 SSDP / mDNS 发现和定向探测结合起来，专门照顾那些不广播的设备（小米、PJLink、BluOS、Zidoo、VidOn）。还藏着的，按 IP 添加即可。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>做成一屏，再做自动化</h3><p>把按钮、摄像机组件与云台控制排进<a href="https://remote97.com/?lang=zh#features">自定义控制板</a>，然后把开机、切输入与延时串成<a href="./movie-night-scenes.html">一键电影之夜场景</a>。</p></div></div>
+        </div>
+
+        <h2>什么时候手机遥控不够用</h2>
+        <div class="callout"><strong>对开机这件事要现实。</strong>网络接口在深度待机时会休眠的设备（大多数电视、部分播放器），无法被局域网命令唤醒。第一次开机还是用原配遥控器，或者看看设备有没有「网络待机 / 快速启动」选项。</div>
+        <ul>
+          <li>纯红外或纯射频、没有网络接口的设备，不在范围内。</li>
+          <li>从家外控制设备需要云中转 —— 这是有意不做进设计里的。</li>
+          <li>厂商专属功能（镜头记忆、校准）可能得靠 RS-232 网关，而不是标准 IP 协议。</li>
+        </ul>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./local-ip-control.html"><h3>为什么本地 IP 控制优于云端中控</h3><p>命令不出家门：可离线、无订阅、完全私密。</p></a>
+      <a class="rcard" href="./denon-marantz.html"><h3>用手机控制 Denon / Marantz AV 功放</h3><p>局域网 Telnet/IP 直连，音量、输入源、音效模式与开关机。</p></a>
+      <a class="rcard" href="./onvif-camera.html"><h3>ONVIF 摄像机：实时画面与云台</h3><p>按 IP 或 WS-Discovery 添加，主 / 子码流切换与云台控制。</p></a>
+      <a class="rcard" href="./home-theater-smart-home-control.html"><h3>一个 App 管整间影音室：家庭影院、KTV 与串口</h3><p>原生 IP、串口转 IP 与场景，把整间影音室收进一只遥控。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

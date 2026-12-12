@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>用手机控制 PJLink 投影机（4352 端口，跨品牌）| Remote97</title>
+<meta name="description" content="对爱普生、索尼、明基、JVC、奥图码等 PJLink 投影机做开关机、切换 HDMI 输入、静音与灯泡状态查询 —— 走 TCP 4352，局域网内一个 App 搞定。" />
+<meta name="keywords" content="PJLink 遥控 App, 爱普生投影机网络控制, 手机控制投影机, PJLink 4352, PJLink Class 2, 明基 JVC 奥图码 投影控制" />
+<link rel="canonical" href="https://remote97.com/guides/zh/projector-pjlink.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/projector-pjlink.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/projector-pjlink.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/projector-pjlink.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/projector-pjlink.html" />
+<meta property="og:title" content="用手机控制 PJLink 投影机" />
+<meta property="og:description" content="TCP 4352 标准协议，跨品牌的电源、输入源、静音与状态查询。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../projector-pjlink.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; PJLink 投影机</div>
+  <div class="article-head">
+    <span class="kicker">投影机</span>
+    <h1>用手机控制 PJLink 投影机</h1>
+    <p class="sub">吊装在天花板上的投影机，是最不该用遥控器对着按的设备。PJLink 给它留了一个有线网口 —— Remote97 把它变成手机上的电源、输入与静音键。</p>
+    <div class="meta">约 7 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p><strong>PJLink</strong> 是 JBMIA 制定的投影机 TCP 控制标准，通常走 <code>4352 端口</code>。投影机先用 <code>PJLINK 0 &lt;随机串&gt;\r</code> 打招呼，然后接受以 CR 结尾的命令，例如 <code>%1POWR 1\r</code>（开机）、<code>%1INPT 32\r</code>（切输入）、<code>%1POWR ?\r</code>（查询）。Class 2 额外提供认证与灯泡时长之类的状态查询。</p>
+        <p>Remote97 实现的是标准里那套与类别无关的命令集，所以爱普生、索尼、松下、明基、JVC、奥图码、NEC、优派等讲 PJLink 的投影机都能用 —— 不只一个牌子。</p>
+
+        <h2>你能控制什么</h2>
+        <ul>
+          <li><strong>电源</strong> —— 开 / 关，以及真实的电源状态查询（预热、散热、待机）</li>
+          <li><strong>输入源切换</strong> —— RGB / PC、视频、HDMI 1 / HDMI 2 以及投影机的其他信号源。以爱普生 EH-TW9400 为例，真实码是 PC=11、HDMI1=32、HDMI2=33</li>
+          <li><strong>AV 静音</strong> —— 黑屏并静音，但不必关灯泡</li>
+          <li><strong>状态</strong> —— 类别开放时读灯泡、滤网、温度与错误状态</li>
+          <li><strong>手动填 IP</strong> —— 投影机很少广播 SSDP / mDNS，所以既有 4352 定向探测，也有手动 IP 输入框</li>
+        </ul>
+
+        <h2>配置步骤</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>在投影机上打开 PJLink / 网络控制</h3><p>一般都在投影机的 网络 / 控制 菜单里。如果机型要求 Class 2 认证，顺便把 PJLink 密码设好。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>给投影机一个固定 IP</h3><p>强烈建议在路由器做 DHCP 保留 —— 吊装设备改地址是件很痛苦的事。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>在同一网络下安装 Remote97</h3><p>到<a href="https://remote97.com/?lang=zh#download">下载页</a>获取。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>按 IP 添加，或让扫描找</h3><p>Remote97 会探测所选网段的 4352 端口。之后选上与你机型对应的输入码。</p></div></div>
+        </div>
+
+        <h2>PJLink 做不到什么</h2>
+        <div class="callout"><strong>灯泡的物理规律还是物理规律。</strong>开机后有预热延时，关机后有散热锁定；在这两个窗口里发的命令被拒绝是合理的。这是投影机，不是 App。</div>
+        <p>镜头记忆、电动遮幅与校准控制都是厂商私有功能，不属于 PJLink。需要这些就走<a href="./serial-over-ip.html">串口转 IP 网关</a>，配投影机的 RS-232 指令集。另外 PJLink 前提是投影机在有线网络里可达 —— 带客户端隔离的 WiFi 桥接会把它弄坏。</p>
+
+        <h2>排障</h2>
+        <ul>
+          <li><strong>收不到打招呼字符串：</strong>PJLink 被关了，或者防火墙拦了 TCP 4352。</li>
+          <li><strong>认证错误：</strong>投影机处于 Class 2 模式，需要配置好的密码（基于 MD5 的挑战应答）。</li>
+          <li><strong>输入命令被忽略：</strong>输入编号是机型专属的 —— 查投影机的 PJLink 输入对照表。</li>
+          <li><strong>命令用了 LF 而不是 CR：</strong>PJLink 只认 CR，多一个换行会让投影机直接丢掉整帧。</li>
+        </ul>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./serial-over-ip.html"><h3>串口转 IP：控制 RS-232 / RS-485 设备</h3><p>TCP 双模式、ASCII 与 HEX 指令库、可加延时的场景。</p></a>
+      <a class="rcard" href="./home-theater-smart-home-control.html"><h3>一个 App 管整间影音室：家庭影院、KTV 与串口</h3><p>原生 IP、串口转 IP 与场景，把整间影音室收进一只遥控。</p></a>
+      <a class="rcard" href="./universal-remote-app.html"><h3>不需要红外发射器的万能遥控 App</h3><p>走局域网原生协议，不用红外、不用中控、无订阅。</p></a>
+      <a class="rcard" href="./onvif-camera.html"><h3>ONVIF 摄像机：实时画面与云台</h3><p>按 IP 或 WS-Discovery 添加，主 / 子码流切换与云台控制。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

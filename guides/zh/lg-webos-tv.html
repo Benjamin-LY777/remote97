@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>用手机控制 LG webOS 电视（不需要红外发射器）| Remote97</title>
+<meta name="description" content="把手机变成 LG webOS 电视遥控。局域网 3000 端口上的 SSAP，一次性屏幕配对，音量、HDMI 输入、App 与光标都能控。不需要中控，不要账号，没有订阅。" />
+<meta name="keywords" content="LG webOS 遥控 App, 手机控制 LG 电视, LG OLED 遥控, webOS SSAP, LG 电视遥控器丢了" />
+<link rel="canonical" href="https://remote97.com/guides/zh/lg-webos-tv.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/lg-webos-tv.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/lg-webos-tv.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/lg-webos-tv.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/lg-webos-tv.html" />
+<meta property="og:title" content="用手机控制 LG webOS 电视" />
+<meta property="og:description" content="局域网 SSAP（3000 端口），一次性配对，音量、输入、App 与光标。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../lg-webos-tv.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; LG webOS</div>
+  <div class="article-head">
+    <span class="kicker">电视</span>
+    <h1>用手机控制 LG webOS 电视（不需要红外发射器）</h1>
+    <p class="sub">动感遥控器（Magic Remote）丢了，或者只是懒得再找？Remote97 通过家庭网络直接和 LG webOS 电视对话，用的就是 LG 自家工具在用的 SSAP 接口。</p>
+    <div class="meta">约 6 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>webOS 电视在 <code>TCP 3000</code> 的 WebSocket 上开放了一套本地控制接口，叫 <strong>SSAP</strong>（Simple Service Access Protocol）。Remote97 打开这个 socket、发握手、完成一次性配对，然后发送诸如 <code>ssap://audio/setVolume</code> 与 <code>ssap://tv/switchInput</code> 的 JSON 请求。全程不经过任何云服务 —— 手机和电视就在你的局域网里对话。</p>
+
+        <h2>你能控制什么</h2>
+        <p>配对成功后，电视会把这个 App 当成已注册客户端：</p>
+        <ul>
+          <li><strong>音量与静音</strong> —— 绝对音量、加减、静音状态，并且回读电视上的真实值</li>
+          <li><strong>输入源</strong> —— 读取外部输入列表，在 HDMI 口、天线、分量之间切换</li>
+          <li><strong>App</strong> —— 列出已安装应用并直接启动（Netflix、YouTube、Plex、媒体服务器 App）</li>
+          <li><strong>导航</strong> —— 方向键、确认、返回、主页、频道与播放控制键</li>
+          <li><strong>光标与文字</strong> —— webOS 另有一套指针输入通道，屏幕光标与键盘才真正好用</li>
+          <li><strong>关机与电源状态</strong> —— 发送待机命令，也能查询当前电源状态</li>
+        </ul>
+
+        <h2>四步配置</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>安装 Remote97</h3><p>到 <a href="https://remote97.com/?lang=zh#download">下载页</a>获取 —— 支持 Android、Windows 与 iOS。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>接入同一网络</h3><p>手机和电视必须在同一个 LAN / VLAN。访客 WiFi 与 AP 隔离会挡住发现过程。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>自动发现，或手动填 IP</h3><p>Remote97 会探测本地地址的 3000 端口。如果电视不主动广播，改用手动添加并填入电视 IP。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>在电视上确认配对</h3><p>webOS 会弹一次授权对话框。确认后配对密钥留在你的设备上 —— 不会创建任何账号。</p></div></div>
+        </div>
+
+        <h2>需要如实说明的限制</h2>
+        <div class="callout"><strong>开机是薄弱环节。</strong>webOS 电视彻底关机后，网络协议栈通常一起睡了，所以类似 Wake-on-LAN 的唤醒并不可靠。第一次开机还是得用实体遥控器，或者看看你的机型有没有「快速启动 / 保持连接」选项。</div>
+        <p>Remote97 是 WiFi 遥控，不是红外发射器：不需要对准设备，但发命令的那一刻电视必须在网络上可达。它也无法从家外访问电视 —— 这是「不上云」设计的必然结果，不是缺功能。</p>
+
+        <h2>排障</h2>
+        <ul>
+          <li><strong>iOS 上什么都发现不到：</strong>去 iOS 设置里确认「本地网络」权限已开。Remote97 首次使用时会申请。</li>
+          <li><strong>配对弹窗一直不出现：</strong>重启电视，然后在 Remote97 里删掉该设备重新添加，重走一次注册握手。</li>
+          <li><strong>能用一次就失效：</strong>电视的 DHCP 租约可能变了。重新扫描，或改成新的 IP。</li>
+          <li><strong>输入源列表有但切不过去：</strong>某些机型在 HDMI 握手之后需要刷新输入列表订阅。重新打开设备详情页即可。</li>
+        </ul>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./samsung-tv.html"><h3>Samsung 三星电视没有遥控器也能控</h3><p>开关机、切输入、调音量，还能用手机键盘打字。</p></a>
+      <a class="rcard" href="./sony-bravia.html"><h3>把 Android 手机变成 Sony BRAVIA 遥控</h3><p>开关机、切输入、音量，还能用手机键盘打字。</p></a>
+      <a class="rcard" href="./apple-tv.html"><h3>iPhone 上最好用的 Apple TV 遥控替代</h3><p>带屏幕键盘，输密码和搜索不用一格一格点。</p></a>
+      <a class="rcard" href="./universal-remote-app.html"><h3>不需要红外发射器的万能遥控 App</h3><p>走局域网原生协议，不用红外、不用中控、无订阅。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bluesound / NAD BluOS 播放器局域网遥控（11000 端口）| Remote97</title>
+<meta name="description" content="在局域网内控制 Bluesound、NAD、DALI 等 BluOS 播放器（11000 端口）：播放、暂停、音量、分组与预设，一个 App 全包。不要账号，没有订阅。" />
+<meta name="keywords" content="BluOS 遥控 App, Bluesound 控制, NAD BluOS 控制, BluOS 11000 端口, 多房间音响遥控, DALI BluOS" />
+<link rel="canonical" href="https://remote97.com/guides/zh/bluesound-bluos.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/bluesound-bluos.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/bluesound-bluos.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/bluesound-bluos.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/bluesound-bluos.html" />
+<meta property="og:title" content="用手机控制 Bluesound / NAD BluOS 播放器" />
+<meta property="og:description" content="11000 端口本地 HTTP API，播放、音量、分组与预设。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../bluesound-bluos.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; Bluesound / NAD BluOS</div>
+  <div class="article-head">
+    <span class="kicker">多房间音响</span>
+    <h1>用手机控制 Bluesound / NAD BluOS 播放器</h1>
+    <p class="sub">BluOS 有一套很简单的本地 HTTP API。Remote97 直接读播放器的状态 XML，所以播放、音量与分组状态不用绕一圈云端也能保持同步。</p>
+    <div class="meta">约 6 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>BluOS 是 Bluesound、NAD、DALI 与 Monitor Audio 网络播放器共用的平台。它的控制 API 就是 <strong><code>11000 端口</code>上的 HTTP GET</strong> 加查询参数，返回 UTF-8 的 XML 状态文档。Remote97 解析这份状态，显示真正在播什么，然后发送播放、暂停、音量、分组等命令。</p>
+        <p>BluOS 播放器并不总是稳定广播标准 SSDP / mDNS 服务，所以发现方式是 11000 端口的定向探测加手动填 IP。App 归类前还会先看应答内容，避免把同端口上无关的 Web 服务器当成播放器。</p>
+
+        <h2>你能控制什么</h2>
+        <ul>
+          <li><strong>播放</strong> —— 播放 / 暂停 / 停止 / 切曲，以及当前曲目状态</li>
+          <li><strong>音量与静音</strong> —— 单台播放器，支持时也能按组调</li>
+          <li><strong>分组</strong> —— 把播放器并进多房间组，或拆开</li>
+          <li><strong>预设与音源</strong> —— 调出预设、切换输入 / 流媒体音源</li>
+          <li><strong>一屏控全部</strong> —— 把 BluOS 和 Sonos、WiiM、功放、电视放进同一个<a href="https://remote97.com/?lang=zh#features">自定义控制板</a></li>
+        </ul>
+
+        <h2>配置步骤</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>把播放器接进网络</h3><p>固定安装的播放器，有线最稳。在路由器里给它预留 IP。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>在同一局域网下安装 Remote97</h3><p>到<a href="https://remote97.com/?lang=zh#download">下载页</a>获取。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>自动发现，或手动填 IP</h3><p>11000 定向探测能找到 BluOS 播放器；组播或扫描被限制时改用手动添加。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>控制单台，或整个组</h3><p>组命令发给组协调器，这与 BluOS 自身的行为一致。</p></div></div>
+        </div>
+
+        <h2>为什么这里「本地」很重要</h2>
+        <p>流媒体服务本身当然在云上，但你的遥控不该依赖云。音量或分组走一趟局域网几乎是瞬时的，而且断网时照样能用 —— 本地文件、线路输入、电台预设都还能控。Remote97 里也不用注册账号，基础播放控制更没有付费档。更完整的解释见<a href="./local-ip-control.html">为什么本地 IP 控制优于云端中控</a>。</p>
+        <div class="callout"><strong>注意：</strong>多房间分组的行为取决于 BluOS 固件版本。较老的播放器可能需要先升级固件，才会接受组命令。</div>
+
+        <h2>排障</h2>
+        <ul>
+          <li><strong>找不到播放器：</strong>手动填 IP，并确认网络上没有别的东西占着 11000。</li>
+          <li><strong>状态一直不刷新：</strong>播放器的 XML 状态端点可能被防火墙或访客网络隔离挡住了。</li>
+          <li><strong>组命令被忽略：</strong>发给组协调器，而不是随便一个成员；行为不一致就先升级 BluOS 固件。</li>
+        </ul>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./whole-home-audio.html"><h3>全屋音响：把 Sonos、BluOS 与 WiiM 并成一组</h3><p>一屏管三个品牌的多房间音响，分组与音量同步。</p></a>
+      <a class="rcard" href="./yamaha-musiccast.html"><h3>用手机控制 Yamaha 雅马哈 AVR / MusicCast 功放</h3><p>YXC 本地 HTTP API，音量、输入源、音效程序与多区控制。</p></a>
+      <a class="rcard" href="./local-ip-control.html"><h3>为什么本地 IP 控制优于云端中控</h3><p>命令不出家门：可离线、无订阅、完全私密。</p></a>
+      <a class="rcard" href="./movie-night-scenes.html"><h3>搭建一键「电影之夜」场景</h3><p>一次点击跑完开机、切输入、设音量，还能加延时。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

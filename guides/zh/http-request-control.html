@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>用原始 HTTP 请求控制局域网里的任何东西 | Remote97</title>
+<meta name="description" content="向局域网内任意设备发送 GET、POST、PUT、PATCH、DELETE、HEAD 请求 —— Home Assistant、自制 ESP32 灯、NAS、路由器与 Web API。不上云、不用写代码，请求可保存复用。" />
+<meta name="keywords" content="HTTP 遥控 App, 手机发 HTTP 请求, 本地 API 控制, Home Assistant REST 遥控, POST 请求 App, 局域网自动化" />
+<link rel="canonical" href="https://remote97.com/guides/zh/http-request-control.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/http-request-control.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/http-request-control.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/http-request-control.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/http-request-control.html" />
+<meta property="og:title" content="用原始 HTTP 请求控制局域网里的任何东西" />
+<meta property="og:description" content="六种方法、自定义请求头、JSON 请求体，按设备保存。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../http-request-control.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; HTTP 请求</div>
+  <div class="article-head">
+    <span class="kicker">通用</span>
+    <h1>用原始 HTTP 请求控制局域网里的任何东西</h1>
+    <p class="sub">影音室里有一半智能设备只会讲一套朴素的 HTTP API，别的什么都不会。Remote97 给你一个正经的请求台 —— 六种方法、自定义请求头、JSON 请求体、按设备保存 —— 这样你就不用再去找那个 2019 年就停更的厂商 App 了。</p>
+    <div class="meta">约 5 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>大多数「万能遥控」只讲厂商愿意去适配的那几种协议。这就漏掉了很有用的长尾：8123 端口上的 Home Assistant、跑灯带的 ESP32、NAS 的 Web API、带隐藏 <code>/cgi-bin</code> 接口的投影机、你想躺在沙发上重启的路由器。</p>
+        <p>它们全都吃 HTTP。所以 Remote97 自带一个小小的、不吹牛的 HTTP 请求台：你把一个请求描述一次、起个名，它就变成那台设备页面上的一个按钮。</p>
+
+        <h2>你能做什么</h2>
+        <ul>
+          <li><strong>六种方法</strong> —— GET、POST、PUT、PATCH、DELETE、HEAD</li>
+          <li><strong>按设备设基础地址</strong> —— 例如 <code>http://192.168.1.10:8123</code>；请求里可以只写相对路径，如 <code>/api/services/light/turn_on</code></li>
+          <li><strong>默认请求头</strong> —— 一行一个 <code>Key: Value</code>，例如 <code>Authorization: Bearer …</code>。单个请求可以覆盖其中任意一项</li>
+          <li><strong>请求体</strong> —— JSON 或任何别的内容；只要选了 POST / PUT / PATCH / DELETE，文本框就出现在方法按钮正下方</li>
+          <li><strong>超时</strong> —— 默认 8 秒，可按设备改</li>
+          <li><strong>保存的请求库</strong> —— 想存多少条都行，每条各自保留方法、路径、请求头与请求体</li>
+          <li><strong>真实的回应</strong> —— 发送后能看到状态码、往返耗时与响应体，401 一眼就看出来，而不是静默失败</li>
+        </ul>
+
+        <h2>操作步骤</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>添加一台「HTTP 请求」设备</h3><p>设备 → 添加 → HTTP 请求。填上你想戳的那个东西的局域网 IP 与端口。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>填基础地址与请求头</h3><p>点齿轮图标。把 token 或 API key 写进默认请求头一次 —— 之后每条请求都继承它。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>添加一条请求</h3><p>起名（例如「开灯」），选方法，再填路径。选 POST 时，请求体输入框就在方法按钮下面。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>发送并看状态</h3><p>状态码、耗时与响应体都回到同一屏。改到行为正确为止。</p></div></div>
+        </div>
+
+        <div class="callout"><strong>没有连接状态需要伺候。</strong>HTTP 是发出去就不管的：Remote97 不保持 socket、不发心跳，也不会在设备明明不回话的时候声称它「在线」。你拿到的是真相 —— 一个状态码 —— 而不是一个假的绿点。</div>
+
+        <h2>一个具体例子</h2>
+        <p>躺在沙发上通过 Home Assistant 开灯：</p>
+        <ul>
+          <li>基础地址：<code>http://192.168.1.10:8123</code></li>
+          <li>方法：<code>POST</code>，路径 <code>/api/services/light/turn_on</code></li>
+          <li>请求头：<code>Authorization: Bearer &lt;长期令牌&gt;</code></li>
+          <li>请求体：<code>{"entity_id": "light.living_room"}</code></li>
+        </ul>
+        <p>存成「客厅灯」。它就出现在这台设备的请求列表里，和「观影灯」「全部关闭」排在一起。</p>
+
+        <h2>它不是什么</h2>
+        <ul>
+          <li>不是脚本引擎 —— 没有变量、循环或条件链。它是遥控器，不是 Postman。</li>
+          <li>不是云服务 —— 请求从手机直接发到你填的局域网地址，没有任何代理。</li>
+          <li>不是 TLS 变通方案 —— 对自签证书的 <code>https://</code> 端点，有些设备会拒绝；设备支持的话，优先用局域网 IP 加明文 HTTP 端口。</li>
+        </ul>
+
+        <h2>它在一间屋子里怎么用</h2>
+        <p>把一条 HTTP 请求和功放、投影机一起编进<a href="./movie-night-scenes.html">「电影之夜」场景</a>，一次点击就能同时管到厂商设备和 DIY 设备。如果还没看，<a href="./local-ip-control.html">为什么本地 IP 控制优于云端中控</a>讲了这一切背后的思路。</p>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./local-ip-control.html"><h3>为什么本地 IP 控制优于云端中控</h3><p>命令不出家门：可离线、无订阅、完全私密。</p></a>
+      <a class="rcard" href="./movie-night-scenes.html"><h3>搭建一键「电影之夜」场景</h3><p>一次点击跑完开机、切输入、设音量，还能加延时。</p></a>
+      <a class="rcard" href="./serial-over-ip.html"><h3>串口转 IP：控制 RS-232 / RS-485 设备</h3><p>TCP 双模式、ASCII 与 HEX 指令库、可加延时的场景。</p></a>
+      <a class="rcard" href="./home-theater-smart-home-control.html"><h3>一个 App 管整间影音室：家庭影院、KTV 与串口</h3><p>原生 IP、串口转 IP 与场景，把整间影音室收进一只遥控。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

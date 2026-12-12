@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>为什么本地 IP 控制优于云端中控 | Remote97</title>
+<meta name="description" content="Remote97 如何在局域网里用 Telnet、HTTP、UPnP 与 mDNS 控制你的影音设备 —— 可离线、无订阅、完全私密。一篇讲人话的原理说明。" />
+<meta name="keywords" content="本地 IP 控制, Telnet 功放, UPnP 控制, 不上云的遥控, 离线影音控制, 私密遥控 App" />
+<link rel="canonical" href="https://remote97.com/guides/zh/local-ip-control.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/local-ip-control.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/local-ip-control.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/local-ip-control.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/local-ip-control.html" />
+<meta property="og:title" content="为什么本地 IP 控制优于云端中控" />
+<meta property="og:description" content="命令不出家门：可离线、无订阅、完全私密。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../local-ip-control.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; 本地 IP 控制</div>
+  <div class="article-head">
+    <span class="kicker">工作原理</span>
+    <h1>为什么本地 IP 控制优于云端中控</h1>
+    <p class="sub">大多数「智能」遥控会把你的命令绕一圈厂商服务器。Remote97 直接在你家的网络上和设备对话 —— 这一点改变了很多事。</p>
+    <div class="meta">约 6 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>现代家庭影院里的每一台设备，本来就在 IP 上讲着某种控制语言：功放听 Telnet 或 HTTP，电视与流媒体盒子答 UPnP / mDNS，Roku 答 ECP。它们并不需要中间人。Remote97 做的事，就是把中间人拿掉。</p>
+
+        <h2>这些协议，讲人话</h2>
+        <ul>
+          <li><strong>SSDP / mDNS</strong> —— 发现。「我网络上都有什么？」Remote97 发问，设备回答。</li>
+          <li><strong>Telnet / HTTP</strong> —— 下命令。「音量设为 40」「切到 HDMI 2」。Denon、Marantz 和许多功放都用这个。</li>
+          <li><strong>UPnP / SOAP</strong> —— Sonos 等设备用于播放与分组。</li>
+          <li><strong>ECP</strong> —— Roku 的控制协议。</li>
+          <li><strong>MRP</strong> —— Apple TV 的遥控协议。</li>
+          <li><strong>ONVIF（WS-Discovery + SOAP）</strong> —— 摄像机发现、WS-Security 认证与云台；真正的画面走 RTSP（<a href="./onvif-camera.html">摄像机指南</a>）。</li>
+          <li><strong>裸 TCP</strong> —— 接在串口转 IP 网关后面的 RS-232 设备，用 ASCII / HEX 指令库驱动（<a href="./serial-over-ip.html">串口指南</a>）。</li>
+        </ul>
+
+        <h2>本地胜出的三个理由</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>离线可用</h3><p>没网？没问题。命令从不离开这栋房子，宽带断了也不会让遥控失灵。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>设计上就私密</h3><p>你看什么、按了什么，都留在你自己的网络上。没有账号，也没有你的习惯云端日志；App 只发送匿名、非个人的使用统计（见隐私政策）。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>没有订阅</h3><p>云端中控收月费，是因为它们要养服务器。没有服务器，就没有理由向你收费。</p></div></div>
+        </div>
+
+        <div class="callout"><strong>功能会更少吗？</strong>不会。直连 IP 控制其实比绕数据中心更快、更可靠 —— 而且厂商哪天关停云服务，它照样能用。</div>
+
+        <h2>你需要准备</h2>
+        <ul>
+          <li>手机和设备在<strong>同一个 WiFi</strong> 下</li>
+          <li>设备支持网络控制（近十年内的基本都算）</li>
+          <li>就这些 —— 不需要桥接器、不需要中控主机、不要账号</li>
+        </ul>
+
+        <h2>看看实际效果</h2>
+        <ul>
+          <li><a href="./denon-marantz.html">控制 Denon / Marantz 功放</a></li>
+          <li><a href="./sony-bravia.html">驱动 Sony BRAVIA 电视</a></li>
+          <li><a href="./movie-night-scenes.html">用一键场景做自动化</a></li>
+        </ul>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./denon-marantz.html"><h3>用手机控制 Denon / Marantz AV 功放</h3><p>局域网 Telnet/IP 直连，音量、输入源、音效模式与开关机。</p></a>
+      <a class="rcard" href="./movie-night-scenes.html"><h3>搭建一键「电影之夜」场景</h3><p>一次点击跑完开机、切输入、设音量，还能加延时。</p></a>
+      <a class="rcard" href="./onvif-camera.html"><h3>ONVIF 摄像机：实时画面与云台</h3><p>按 IP 或 WS-Discovery 添加，主 / 子码流切换与云台控制。</p></a>
+      <a class="rcard" href="./serial-over-ip.html"><h3>串口转 IP：控制 RS-232 / RS-485 设备</h3><p>TCP 双模式、ASCII 与 HEX 指令库、可加延时的场景。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

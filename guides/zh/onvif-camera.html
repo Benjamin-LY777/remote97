@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ONVIF 摄像机怎么加：实时画面、PTZ 与纯本地控制 | Remote97</title>
+<meta name="description" content="按 IP 或 WS-Discovery 添加 ONVIF 网络摄像机，观看 RTSP 实时画面，切换主 / 子码流，控制云台 —— 全部走局域网，不上云、不要账号。附技术细节与排障。" />
+<meta name="keywords" content="ONVIF 摄像机 App, 手机看 ONVIF 摄像头, ONVIF 云台控制, 按 IP 添加 ONVIF, WS-Discovery 3702, RTSP 摄像头, 本地监控 App, 主码流 子码流" />
+<link rel="canonical" href="https://remote97.com/guides/zh/onvif-camera.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/onvif-camera.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/onvif-camera.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/onvif-camera.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/onvif-camera.html" />
+<meta property="og:title" content="ONVIF 摄像机：实时画面与云台，纯本地" />
+<meta property="og:description" content="WS-Discovery 或按 IP 添加，RTSP 实时画面，主 / 子码流与云台控制。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../onvif-camera.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; ONVIF 摄像机</div>
+  <div class="article-head">
+    <span class="kicker">摄像机 &amp; ONVIF</span>
+    <h1>添加 ONVIF 摄像机、看实时画面、控制云台 —— 不需要云账号</h1>
+    <p class="sub">大多数网络摄像机都讲同一个开放标准：ONVIF。这意味着你不需要厂商 App、不需要注册账号、也不需要订阅，就能看到画面并转动镜头。下面写清 Remote97 具体怎么做的、什么能用、什么不能用。</p>
+    <div class="meta">约 11 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>现代网络摄像机本质上是一台带网口的小电脑。它能告诉你自己叫什么、列出视频流、给你一个可播放的视频地址，还能接受「向左转」这样的命令。这些能力都被标准化在 ONVIF 里 —— 一个横跨各个价位、被众多厂商支持的开放行业规范。</p>
+        <p>实际后果是：一个基于标准做出来的 App，能用完全相同的方式控制几乎任何品牌的摄像机。Remote97 就是按这个思路做的：发现摄像机、用你已经在摄像机上设好的用户名密码认证、然后<em>直接从设备上</em>拉视频，全在你自己的网络里。中间没有中转服务器，也不需要注册账号。</p>
+
+        <div class="callout"><strong>你需要准备：</strong>一台开了 ONVIF 的摄像机、它的 IP 地址、以及一个 ONVIF 用户名和密码。就这些。很多摄像机默认是关掉 ONVIF 的 —— 到摄像机自己的 Web 管理页里打开一次即可。</div>
+
+        <h2>添加摄像机的两种方式</h2>
+
+        <h3>1. 自动发现（WS-Discovery）</h3>
+        <p>打开设备扫描时，Remote97 会向 <code>239.255.255.250:3702</code> 发一个 UDP 组播的 ONVIF <strong>WS-Discovery Probe</strong>，声明自己在找 <code>NetworkVideoTransmitter</code>。讲 ONVIF 的摄像机会回一个 <code>ProbeMatches</code>，里面带 <code>XAddrs</code> 字段 —— 也就是它设备服务的 URL，通常是 <code>http://192.168.1.64/onvif/device_service</code> 这样的形式。</p>
+        <p>然后 App 会逐个核实候选设备，确认之后才认定为「支持」。这一点比听起来重要：大量消费级摄像机会应答发现探测，却根本没有 ONVIF 服务。Remote97 是按<em>响应内容</em>归类，而不是只看 HTTP 状态码。SOAP 认证错误意味着「真的 ONVIF 摄像机，只是缺凭据」；返回 HTML 登录页意味着「ONVIF 大概没开 —— 去摄像机管理页看看」。不属于 ONVIF 的设备不会被悄悄加进来当一台坏摄像机。</p>
+
+        <h3>2. 按 IP 手动添加</h3>
+        <p>如果组播过不了你的网络 —— VPN、托管交换机、或者开了组播过滤的路由器 —— 就手动添加。填入主机 / IP、端口、用户名、密码，以及是否用 TLS。App 会依次探测常见的设备服务路径（<code>/onvif/device_service</code>、<code>/onvif/device</code>、<code>/</code>、<code>/onvif/Device</code>），保留那个返回有效能力文档的。</p>
+
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>在摄像机上打开 ONVIF</h3><p>进摄像机的 Web 管理页，打开 ONVIF，并建一个专用的 ONVIF 用户。要用云台控制的话给它管理员或操作员权限。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>把手机放到同一网络</h3><p>和摄像机同一个 WiFi 或以太网网段。这个 App 按设计就是本地控制。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>扫描，或按 IP 添加</h3><p>用自动发现，或者选择摄像机类别后手动填地址。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>填凭据并测试</h3><p>App 在保存设备之前会真的发一次带认证的请求。密码错了会报认证错误，而不是默默接受。</p></div></div>
+          <div class="step-row"><div class="n">5</div><div><h3>起名并归到房间</h3><p>保存后，摄像机会带着实时缩略图出现在首页，也出现在所属房间的设备列表里。</p></div></div>
+        </div>
+
+        <h2>为什么凭据是被真正校验过的</h2>
+        <p>ONVIF 用 <strong>WS-Security UsernameToken</strong> 给每个 SOAP 请求签名：用户名、随机串（nonce）、UTC 创建时间，以及一个按 <code>Base64(SHA1(nonce + created + password))</code> 算出来的密码摘要。这里没有「登录会话」—— 每个请求自带证明。</p>
+        <p>有个细节坑过很多客户端。ONVIF 规定两条命令属于<em>预认证</em>命令 —— <code>GetCapabilities</code> 与 <code>GetSystemDateAndTime</code> —— 即使凭据是错的，摄像机也必须应答。只调这两条命令的客户端会愉快地宣布「已连接」，然后后面每条命令全失败。所以 Remote97 用一个不在白名单里的命令（<code>GetDeviceInformation</code>）来核实凭据，通过了才算这台摄像机在线。</p>
+        <p>两种失败情形被严格区分，因为处理方式不同：</p>
+        <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>响应</th><th>含义</th><th>怎么办</th></tr></thead>
+          <tbody>
+            <tr><td><code>401</code> / <code>NotAuthorized</code></td><td>用户名或密码错了</td><td>在设备上改凭据 —— 详情页有对应按钮</td></tr>
+            <tr><td><code>403</code> / <code>AccessDenied</code></td><td>账号存在但权限不够</td><td>改用摄像机上的管理员或操作员账号</td></tr>
+            <tr><td>超时 / 连接被拒</td><td>摄像机离线或不可达</td><td>检查供电、IP 与网段</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>ONVIF 账号分三级 —— <strong>Administrator</strong>（全部权限，含用户管理）、<strong>Operator</strong>（云台与控制）与 <strong>User</strong>（只读）。Remote97 连上之后会识别等级并在详情页显示标记。只读或匿名账号下，云台、图像与继电器控制会被直接禁用，而不是等你一个个按下去再逐个失败。如果之后有人改了摄像机密码，首页那一行会显示「需要重新认证」，而不是含糊的「离线」。</p>
+
+        <h2>实时画面：到底发生了什么</h2>
+        <p>认证通过后，App 先问摄像机有什么能力，再问它有哪些媒体配置档。<code>GetProfiles</code> 返回可用的码流；Remote97 取分辨率最高的作为<strong>主码流</strong>，最低的作为<strong>子码流</strong>。Media 与 Media2 两套服务都会查，因为有些摄像机只在 Media2 里公布它的 H.265 档。</p>
+        <p>对每个档，<code>GetStreamUri</code> 返回一个 RTSP 地址（常见在 <code>554</code> 端口）。那个地址 —— 而不是截图地址 —— 才是真正的视频。Remote97 用一个支持 H.264 与 H.265 的内嵌播放器播放它，并把摄像机凭据注入流地址，以满足 RTSP 自己的 Basic / Digest 挑战。App <strong>不会</strong>写死任何厂商的 URL 规则：摄像机给什么符合标准的地址，就用什么。</p>
+        <p>如果流打不开，或者大约十秒内没有第一帧，App 会退回到 <code>GetSnapshotUri</code> 的 JPEG 截图，并明确标注这是静态图。你不会对着一个黑框猜它到底坏没坏。</p>
+
+        <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>位置</th><th>用哪路流</th><th>原因</th></tr></thead>
+          <tbody>
+            <tr><td>首页缩略图</td><td>子码流（或截图）</td><td>低带宽；很多摄像机只允许少量并发 RTSP 会话</td></tr>
+            <tr><td>摄像机墙 / 多画面</td><td>子码流</td><td>避免一整面摄像机把网络打满</td></tr>
+            <tr><td>设备详情页</td><td>主码流，可切换</td><td>只看一台时给满画质</td></tr>
+            <tr><td>全屏</td><td>主码流，可切换</td><td>满画质，带主 / 子码流切换与云台浮层</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="tbl-note">首页打开时码流会预热，所以第一帧出得快；App 切到后台时停止实时解码。同时预热的摄像机数量有上限。</p>
+
+        <h2>控制摄像机</h2>
+        <p>下面每一项控制，只有在摄像机真的公布了对应服务时才会出现。固定枪机会得到假的云台面板吗？不会。</p>
+        <ul>
+          <li><strong>左右 / 上下 / 变焦</strong> —— 在方向键上按住会发 <code>PTZ:ContinuousMove</code>（归一化速度），松手发 <code>PTZ:Stop</code>。遥控按键的短按则映射成短暂的定时脉冲并自动停止。</li>
+          <li><strong>预置位</strong> —— 保存当前位置、跳到已存预置位、或删除（<code>SetPreset</code> / <code>GotoPreset</code> / <code>RemovePreset</code>）。</li>
+          <li><strong>图像</strong> —— 亮度、对比度、饱和度与锐度滑块，前提是摄像机开放了 Imaging 服务。按规范要求，取值归一化到 0–1。</li>
+          <li><strong>继电器输出</strong> —— 摄像机开放 DeviceIO 时，可开关继电器输出。</li>
+          <li><strong>全屏与控制</strong> —— 全屏观看、主 / 子码流切换、云台浮层，以及显示或隐藏摄像机名称。</li>
+          <li><strong>控制板</strong> —— 实时摄像机组件可以放到自定义控制板上，选定摄像机与码流，在画布上调整大小。</li>
+        </ul>
+
+        <h2>技术摘要</h2>
+        <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>功能</th><th>协议 / 调用</th><th>常见端口</th></tr></thead>
+          <tbody>
+            <tr><td>发现</td><td>WS-Discovery Probe（UDP 组播 <code>239.255.255.250</code>）</td><td><code>3702</code></td></tr>
+            <tr><td>设备服务</td><td>SOAP over HTTP(S)、<code>GetCapabilities</code>、<code>GetDeviceInformation</code></td><td><code>80</code> / <code>443</code> / <code>8443</code></td></tr>
+            <tr><td>认证</td><td>WS-Security UsernameToken（PasswordDigest，SHA-1 + Base64）</td><td>同上</td></tr>
+            <tr><td>配置档与能力</td><td><code>GetProfiles</code>、<code>GetServices</code>（Media 与 Media2）</td><td>同上</td></tr>
+            <tr><td>实时视频</td><td><code>GetStreamUri</code> → RTSP / RTP，H.264 或 H.265</td><td><code>554</code></td></tr>
+            <tr><td>静态兜底</td><td><code>GetSnapshotUri</code> → HTTP JPEG</td><td><code>80</code></td></tr>
+            <tr><td>云台</td><td><code>ContinuousMove</code>、<code>Stop</code>、<code>GotoPreset</code>、<code>SetPreset</code>、<code>RemovePreset</code></td><td>同上设备服务</td></tr>
+            <tr><td>图像 / 继电器</td><td><code>Get/SetImagingSettings</code>、<code>GetRelayOutputs</code>、<code>SetRelayOutputState</code></td><td>同上设备服务</td></tr>
+            <tr><td>保活</td><td>轻量的 <code>GetDeviceInformation</code> 轮询</td><td>同上设备服务</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="tbl-note">端口是厂商默认值。ONVIF 的设备服务路径与 XML 命名空间前缀各家不同；App 按本地元素名匹配 XML，并且同时容忍单数与复数的集合命名。</p>
+
+        <div class="callout"><strong>边界要说清：</strong>Remote97 专注实时观看、云台、预置位、图像、继电器与本地缩略图。它不是 NVR：没有多路录像回看、没有 Profile G 录像回放、没有事件 / 告警订阅、没有双向语音，也没有视频分析或云录制。如果一台摄像机只提供这些，那这个 App 不是干这件事的工具。</div>
+
+        <h2>排障</h2>
+        <h3>找不到摄像机</h3>
+        <p>确认摄像机自己的管理页里 ONVIF 已开启，并且存在 ONVIF 用户。确认手机和摄像机在同一网段。如果手机上开着 VPN 或虚拟网卡，组播可能被路由进隧道而不是局域网 —— 关掉它，或者按 IP 添加即可解决。也要记住：有些消费级摄像机会应答发现探测却根本没有 ONVIF 服务，这些会显示成「疑似」，并提示你去打开 ONVIF。</p>
+        <h3>认证失败</h3>
+        <p>用你在摄像机管理页里创建的 ONVIF 用户名密码 —— Web 界面的管理员登录不一定是同一个账号。如果摄像机允许匿名访问，Remote97 会如实告诉你，而不是假装你的密码验证通过了。如果是添加之后改了密码，用详情页的「编辑凭据」，App 会用新值重连。</p>
+        <h3>云台或图像控制被禁用</h3>
+        <p>要么摄像机没公布这些服务，要么账号是只读（User 级）或匿名的。到摄像机上换成管理员或操作员账号。</p>
+        <h3>没有画面，或者只有黑帧</h3>
+        <p>RTSP 通常要求与 SOAP 相同的凭据 —— App 会自动注入，所以那里认证失败几乎都是凭据不一致。另外确认 554 端口可达，试试子码流（有些摄像机只允许少量并发 RTSP 会话），并知道这一点：拿不到帧时 App 会退回到有标注的截图。</p>
+
+        <h2>本地优先，代价是什么</h2>
+        <p>视频直接从摄像机拉到你的手机。不上传任何东西，没有厂商服务器，也没有账号。匿名、非个人的使用统计写在隐私政策里。断网期间照样能用，延迟就是局域网延迟。代价是：从家外远程观看不在内置范围内 —— 你需要自己搭一条进局域网的 VPN。这是有意的取舍，不是遗漏。</p>
+
+        <h2>常见问题</h2>
+
+        <h3>需要摄像机厂商的 App 或云账号吗？</h3>
+        <p>不需要。你需要的是摄像机开启 ONVIF，以及它的用户名密码。Remote97 通过局域网直接和摄像机对话。</p>
+
+        <h3>哪些摄像机能用？</h3>
+        <p>实现了 ONVIF 设备服务、媒体服务以及（可选）云台服务的摄像机。品牌无关，因为 App 用的是摄像机自己上报的标准服务地址，而不是品牌专属的 URL 规则。只应答发现探测却没有 ONVIF 服务的设备会被标为「疑似」，不会当成支持设备加进来。</p>
+
+        <h3>为什么它要问用户名密码？</h3>
+        <p>ONVIF 给每个 SOAP 请求都做 WS-Security UsernameToken 签名，而 RTSP 流通常要求同一套凭据。没有它们，摄像机不会返回流地址。App 在保存设备前会用一条带认证的命令核实凭据，所以打错字会立刻报出来。</p>
+
+        <h3>能看 H.265 摄像机吗？</h3>
+        <p>能。内嵌播放器解码 H.264 与 H.265，并且 App 会同时查 Media 与 Media2 服务，不会漏掉只在 H.265 里公布的档。</p>
+
+        <h3>主码流和子码流有什么区别？</h3>
+        <p>主码流是分辨率最高的档，用于全屏与单台详情页。子码流是最低的档，用于首页缩略图与多画面，以节省带宽并留在摄像机的 RTSP 会话上限之内。在详情页与全屏页都可以切换。</p>
+
+        <h3>能录像或回放录像吗？</h3>
+        <p>不能。Remote97 提供实时观看与控制，不做录像，也不做 NVR 回放。App 里没有云存储，也没有本地录像机。</p>
+
+        <h3>没有互联网能用吗？</h3>
+        <p>能，只要手机和摄像机在同一个局域网。互联网只在下载 App 和更新时需要。</p>
+
+        <h2>接下来看什么</h2>
+        <ul>
+          <li><a href="./serial-over-ip.html">通过 IP 控制 RS-232 / RS-485 设备</a> —— 「没有原生驱动」场景的另一半。</li>
+          <li><a href="./home-theater-smart-home-control.html">家庭影院与智能家居控制：完整指南</a> —— 摄像机怎么融进整个房间。</li>
+          <li><a href="./local-ip-control.html">为什么本地 IP 控制优于云端中控</a> —— 架构层面的理由。</li>
+          <li><a href="./movie-night-scenes.html">一键电影之夜场景</a> —— 有序步骤与延时。</li>
+        </ul>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./serial-over-ip.html"><h3>串口转 IP：控制 RS-232 / RS-485 设备</h3><p>TCP 双模式、ASCII 与 HEX 指令库、可加延时的场景。</p></a>
+      <a class="rcard" href="./home-theater-smart-home-control.html"><h3>一个 App 管整间影音室：家庭影院、KTV 与串口</h3><p>原生 IP、串口转 IP 与场景，把整间影音室收进一只遥控。</p></a>
+      <a class="rcard" href="./local-ip-control.html"><h3>为什么本地 IP 控制优于云端中控</h3><p>命令不出家门：可离线、无订阅、完全私密。</p></a>
+      <a class="rcard" href="./movie-night-scenes.html"><h3>搭建一键「电影之夜」场景</h3><p>一次点击跑完开机、切输入、设音量，还能加延时。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

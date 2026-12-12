@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>串口转 IP：用同一个 App 控制 RS-232 / RS-485 设备 | Remote97</title>
+<meta name="description" content="用串口转 IP 网关把任意 RS-232 / RS-485 设备变成网络可控设备。TCP 客户端与服务端模式、ASCII 与 HEX 指令、行结尾、可复用指令库、自定义控制板与带延时的场景 —— 全本地，不上云。" />
+<meta name="keywords" content="串口转 IP, RS-232 控制, RS-485 TCP 控制, 串口服务器 App, ASCII HEX 指令, 电源时序器控制, 串口设备控制" />
+<link rel="canonical" href="https://remote97.com/guides/zh/serial-over-ip.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/serial-over-ip.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/serial-over-ip.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/serial-over-ip.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/serial-over-ip.html" />
+<meta property="og:title" content="串口转 IP：控制 RS-232 / RS-485 设备" />
+<meta property="og:description" content="TCP 客户端 / 服务端、ASCII 与 HEX 指令库、延时场景。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../serial-over-ip.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; 串口转 IP</div>
+  <div class="article-head">
+    <span class="kicker">串口 &amp; 集成</span>
+    <h1>串口转 IP：用控制电视的那个 App 控制 RS-232 与 RS-485 设备</h1>
+    <p class="sub">电源时序器、矩阵切换器、电动幕、灯光控制器、DSP、老投影机、卡拉 OK 前级 —— 它们常常压根没有网口，只有串口。一台便宜的串口转 IP 网关就能把这个口挂到局域网上，Remote97 再把它变成按钮、方向键和场景步骤。</p>
+    <div class="meta">约 10 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>原生 IP 控制很舒服，直到你遇上机柜里的那堆设备。专业与半专业的影音设备常常只给 RS-232 或 RS-485，指令表密密麻麻塞在 PDF 手册里。没有 App，没有 API，没有云 —— 只有线缆上的字节。</p>
+        <p>桥接它们的是<strong>串口转 IP 网关</strong>（也叫串口设备服务器、串口转网络转换器，跑在电脑上的软件则常叫「IPserver」）。它把串口信号变成一条普通 TCP socket。有了这条 socket，你的手机就能用控制功放和电视的那个 App，通过局域网和设备对话。</p>
+
+        <div class="callout"><strong>分工要说清：</strong>串口侧的参数 —— 波特率、数据位、校验、停止位、流控 —— 全部归网关管。Remote97 从不碰这些。它只负责把你的指令字节通过 TCP 送出去。如果字节是对的但设备没反应，先去查网关的串口设置。</div>
+
+        <h2>你需要准备</h2>
+        <ul>
+          <li>一台按目标设备串口参数配置好的串口转 IP 网关，已知它的 IP 与 TCP 端口。</li>
+          <li>设备手册里的指令串 —— ASCII 文本（例如 <code>PWR 1 ON</code>）或 HEX 字节（例如 <code>A5 01 00 FF</code>）。</li>
+          <li>与网关在同一局域网的控制端（手机或电脑）。</li>
+        </ul>
+
+        <h2>两种连接模式</h2>
+        <p>由哪一侧发起 TCP 连接，取决于硬件。Remote97 两种都支持，添加设备时选。</p>
+        <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>模式</th><th>谁发起连接</th><th>典型用途</th><th>状态显示</th></tr></thead>
+          <tbody>
+            <tr><td><strong>TCP 客户端</strong></td><td>Remote97 去连网关的 IP 与端口</td><td>硬件串口设备服务器，或电脑上跑的串口转网络软件</td><td>已连接 / 已断开</td></tr>
+            <tr><td><strong>TCP 服务端</strong></td><td>网关（或电脑控制端）来连 Remote97，后者在你指定的端口上监听</td><td>网关被配成 TCP 客户端，或者由电脑向 App 发指令的场景</td><td>监听中 / 未监听</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="tbl-note">服务端模式下，App 绑定所有本地网卡并接受多个客户端同时连入；指令会发给每一个已连接客户端。界面上会列出已连接客户端的 IP，你可以给每个加一条本地备注，方便分辨谁是谁。这个设备家族没有「开机 / 待机」的概念 —— 状态反映的是连接，而不是设备电源。</p>
+
+        <h2>添加设备</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>选「IP 通讯」类别</h3><p>在添加设备页里选 IP 通讯类设备。它会跳过网络扫描直接进手动表单 —— 任意 TCP 端口没有可靠的自动发现方式。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>填主机与端口</h3><p>客户端模式填网关地址；服务端模式填本地监听端口（用 1024 以上的端口）。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>设编码与行结尾</h3><p>ASCII 或 HEX，再加上设备的默认结束符：无、CR、LF、CRLF 或自定义 HEX 后缀。对需要保活的网关，还有可选的保活字节与重连超时。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>测一下，然后命名并归到房间</h3><p>先用快速发送框发一条指令确认接线通了，再开始做按钮。</p></div></div>
+        </div>
+
+        <h2>指令库</h2>
+        <p>与其把裸字符串粘到每个按钮里，不如建一个小型命名指令库。每条记录包含指令内容、格式与时间参数：</p>
+        <ul>
+          <li><strong>名称、说明与文件夹</strong> —— 半年后「幕布下降」还看得懂。</li>
+          <li><strong>作用域</strong> —— 全局，或者只绑某台设备。</li>
+          <li><strong>指令内容</strong> —— ASCII 文本或 HEX 字节对。</li>
+          <li><strong>行结尾覆盖</strong> —— 继承设备默认，或按指令单独设无 / CR / LF / CRLF / 自定义 HEX。</li>
+          <li><strong>时间</strong> —— 前置延时、后置延时与重复次数，因为串口设备经常需要帧间停顿。</li>
+        </ul>
+
+        <h3>ASCII 与 HEX 永远同步</h3>
+        <p>指令编辑器同时显示两个输入框：一行 ASCII、一行 HEX，二者由同一份字节数组实时同步。上面打 <code>PWR ON</code>，下面的字节就出现；下面打 <code>A5 01 00 FF</code>，上面的文本表示就出现。你不需要先选模式，也不用自己换算。</p>
+        <p>HEX 框是按真实手册设计的，不只是给细心的人打字用：每两个字符自动插空格、失焦时转大写、并且能接受几乎任何形状的粘贴 —— <code>A1B2C3</code>、<code>A1 B2 C3</code>、<code>0xA1 0xB2</code>，或者逗号分隔。不可打印的字节（控制码、非法 UTF-8 的高位字节）显示成中点，这样字节位置保留下来，又不会冒出乱码。旁边有实时字节计数，能直接看出帧长。</p>
+        <p>结束符刻意和指令内容分开。你在框里只放指令主体，发送时 App 把选定的 CR / LF / CRLF 或自定义 HEX 后缀恰好追加一次。这样避开了那个经典的「双 0D」bug —— 结束符既打进了内容，又被追加了一遍。</p>
+
+        <h2>指令在哪里变成控件</h2>
+        <p>保存好的指令不绑死在某一屏。同一条指令库记录可以被多个地方引用，所以改一次指令，所有用到它的地方一起更新：</p>
+        <ul>
+          <li><strong>控制板上的自定义按钮</strong> —— 自己搭遥控布局，按钮绑定指令库条目。</li>
+          <li><strong>方向键</strong> —— 五个方向（上、下、左、右、中）可各自独立绑定，所以一副方向键可以驱动矩阵切换器或屏幕菜单，而不是只能做播放控制。</li>
+          <li><strong>场景</strong> —— 带明确延时的有序步骤，串口指令可以和其它设备的原生 IP 指令混排。</li>
+          <li><strong>设备页上的快速发送</strong> —— 直接输入 ASCII 或 HEX，测试时单发一次。</li>
+        </ul>
+
+        <h2>为什么「延时步骤」很关键：以电源时序器为例</h2>
+        <p>电源时序器按既定顺序开关机柜插座，避免浪涌电流把空开顶掉，也避免功放在音源上电的瞬间把「咚」一声放大出来。顺序是先音源、再处理、最后后级功放；关机反过来。</p>
+        <p>因为场景里可以插入一个显式的延时步骤，这个时序是可读、可改的文本，而不是黑盒宏：</p>
+        <pre><code>步骤 1   发送 "PWR 1 ON\r" 到 时序器（IP 通讯）
+    步骤 2   延时 1500 毫秒
+    步骤 3   发送 "PWR 2 ON\r" 到 时序器（IP 通讯）
+    步骤 4   延时 1500 毫秒
+    步骤 5   发送 "PWR 3 ON\r" 到 时序器（IP 通讯）
+    步骤 6   延时 3000 毫秒
+    步骤 7   功放开机（原生 IP）</code></pre>
+        <p>具体字节来自你时序器的手册。有的用 ASCII 加回车，有的用带校验的 HEX 帧。两种都支持 —— 你给字符串，Remote97 负责传输、编码与时序。</p>
+
+        <h2>不用笔记本也能调试</h2>
+        <p>串口设备天生是试错出来的，所以 App 留了一份<strong>通信日志</strong>：收发的字节写在一起，每条都带一段 HEX 预览。日志能跨 App 重启保留，可以在专门的记录页看全文、按设备筛选、调完清掉。保留天数可设，于是「上一次是哪条指令才通的」这个问题，在手机上就能回答，不必靠记忆。</p>
+
+        <div class="callout"><strong>关于「诚实」的说明：</strong>Remote97 不会给市面上每一款时序器、切换器、前级都配驱动。它给你的是 TCP 传输（客户端或服务端）、编码选择（ASCII 或 HEX）、可配置的结束符与延时、一套可复用的指令库，以及触发它们的按钮、面板和场景。只要你的设备接受串口指令，它就能被控制 —— 但指令串得你从文档里提供。另外它没有红外发射功能：既没有网口也没有串口的设备，这里够不着。</div>
+
+        <h2>技术摘要</h2>
+        <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>项目</th><th>Remote97 的做法</th></tr></thead>
+          <tbody>
+            <tr><td>传输</td><td>裸 TCP，客户端模式（主动连出）或服务端模式（被动监听）</td></tr>
+            <tr><td>编码</td><td>ASCII 文本（UTF-8 / Latin-1）或 HEX 字节对，在同一个控件里实时同步编辑</td></tr>
+            <tr><td>分帧</td><td>设备级默认结束符（无 / CR / LF / CRLF / 自定义 HEX），可按指令覆盖；可选保活字节</td></tr>
+            <tr><td>时序</td><td>每条指令可设前置延时、后置延时与重复次数；场景里有显式延时步骤</td></tr>
+            <tr><td>可靠性</td><td>自动重连，超时可配置</td></tr>
+            <tr><td>服务端模式</td><td>绑定所有本地网卡，接受多客户端，列出其 IP，广播指令</td></tr>
+            <tr><td>串口参数</td><td>不归 App 管 —— 波特率、校验与流控属于网关</td></tr>
+            <tr><td>发现</td><td>只能手动添加；任意 TCP 端口不做自动扫描</td></tr>
+            <tr><td>存储</td><td>指令、连接设置与通信日志都留在本机 —— 不上云、不要账号</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2>排障</h2>
+        <h3>连接被拒，或者一直显示断开</h3>
+        <p>确认网关的 IP 与 TCP 端口、手机在同一网段、没有防火墙挡着这个端口。服务端模式下要连手机真实的局域网 IP，并且用 1024 以上的端口。</p>
+        <h3>连上了，但设备没反应</h3>
+        <p>对照设备手册检查网关的波特率、校验与流控。然后检查结束符 —— 期待 <code>0D</code> 的设备会直接忽略没有它的帧，而期待「无结束符」的设备可能反过来拒绝多余的一个。最后检查 ASCII 与 HEX：同样的字符按文本发和按字节发，是两个不同的帧。</p>
+        <h3>快速发送能用，按钮或场景不行</h3>
+        <p>确认那个控件绑的是正确的指令库条目，并且指令的作用域与设备匹配。要记住绑定是在发送时解析指令库的，所以改名或修改一条指令，会同步到所有绑定的控件。</p>
+
+        <h2>本地优先</h2>
+        <p>指令从手机走你自己的网络到网关。没有厂商服务器，没有账号，所以整套东西在断网期间照常工作。代价也一样：要从家外控制这些设备，你得自己往局域网里搭一条 VPN。</p>
+
+        <h2>常见问题</h2>
+
+        <h3>我需要什么硬件？</h3>
+        <p>一台接在设备 RS-232 或 RS-485 口上的串口转 IP 网关（小型硬件串口服务器，或者电脑上的串口转网络软件），再加上设备手册里的指令表。</p>
+
+        <h3>Remote97 会设置波特率或校验位吗？</h3>
+        <p>不会。那些是串口侧参数，归网关。Remote97 只通过 TCP 发字节。分帧不对，就去把网关配成和设备手册一致。</p>
+
+        <h3>我必须在 ASCII 和 HEX 之间二选一吗？</h3>
+        <p>不用。指令编辑器同时显示两行，并由同一份字节数组保持同步。粘进几乎任何格式的 HEX，文本行会跟上；打 ASCII，字节行会跟上。不可打印字节显示成占位点。</p>
+
+        <h3>行结尾 / 结束符是干什么的？</h3>
+        <p>很多串口设备只对完整帧动作，而帧由 CR（<code>0D</code>）、LF（<code>0A</code>）、CRLF 或自定义字节序列标记。你可以按设备设默认值，也能按指令覆盖。结束符在发送时追加一次，所以不要打进指令内容里。</p>
+
+        <h3>这些指令能和别的设备一起放进场景吗？</h3>
+        <p>能。场景就是有序的步骤列表，串口指令可以和其他设备的原生 IP 指令混在一起，中间插入明确延时。电源时序器让音源先上电、后级最后上电，就是这么做的。</p>
+
+        <h3>App 能当 TCP 服务端吗？</h3>
+        <p>能。服务端模式下 Remote97 在你指定的端口监听，接受多个客户端，列出它们的 IP，并把指令发给所有已连接客户端。这适用于被配置成主动连入的网关或电脑控制端。</p>
+
+        <h3>它会自动找到我的网关吗？</h3>
+        <p>不会。任意 TCP 端口无法可靠发现，所以这个设备家族只能按主机和端口手动添加。功放、电视、摄像机这类原生 IP 设备仍然是自动发现的。</p>
+
+        <h3>没有互联网能用吗？</h3>
+        <p>能。控制流量留在局域网；互联网只在下载 App 和更新时需要。</p>
+
+        <h2>接下来看什么</h2>
+        <ul>
+          <li><a href="./onvif-camera.html">ONVIF 摄像机：实时画面、云台与纯本地控制</a> —— 另一种「没有原生驱动」的补充。</li>
+          <li><a href="./home-theater-smart-home-control.html">家庭影院与智能家居控制：完整指南</a> —— 串口网关在整间屋子里站什么位置。</li>
+          <li><a href="./movie-night-scenes.html">搭建一键电影之夜场景</a> —— 有序步骤与正确的上电时序。</li>
+          <li><a href="./local-ip-control.html">为什么本地 IP 控制优于云端中控</a> —— 架构层面的理由。</li>
+        </ul>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./onvif-camera.html"><h3>ONVIF 摄像机：实时画面与云台</h3><p>按 IP 或 WS-Discovery 添加，主 / 子码流切换与云台控制。</p></a>
+      <a class="rcard" href="./movie-night-scenes.html"><h3>搭建一键「电影之夜」场景</h3><p>一次点击跑完开机、切输入、设音量，还能加延时。</p></a>
+      <a class="rcard" href="./home-theater-smart-home-control.html"><h3>一个 App 管整间影音室：家庭影院、KTV 与串口</h3><p>原生 IP、串口转 IP 与场景，把整间影音室收进一只遥控。</p></a>
+      <a class="rcard" href="./local-ip-control.html"><h3>为什么本地 IP 控制优于云端中控</h3><p>命令不出家门：可离线、无订阅、完全私密。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

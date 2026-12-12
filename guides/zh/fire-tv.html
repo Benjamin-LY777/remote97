@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>用手机通过 ADB 控制 Amazon Fire TV | Remote97</title>
+<meta name="description" content="打开 ADB 调试，就能用手机控制 Fire TV Stick 或 Cube：导航、播放、音量、应用快捷方式与开关屏。免费、本地、不需要中控 —— 附分步操作。" />
+<meta name="keywords" content="Fire TV 遥控 App, 手机控制 Fire TV, Fire TV Stick ADB, 亚马逊电视棒遥控, Fire TV 调试模式" />
+<link rel="canonical" href="https://remote97.com/guides/zh/fire-tv.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/fire-tv.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/fire-tv.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/fire-tv.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/fire-tv.html" />
+<meta property="og:title" content="用手机通过 ADB 控制 Amazon Fire TV" />
+<meta property="og:description" content="打开 ADB 调试后，手机就是完整遥控：导航、播放、音量与应用快捷方式。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../fire-tv.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; Amazon Fire TV</div>
+  <div class="article-head">
+    <span class="kicker">流媒体盒子</span>
+    <h1>用手机通过 ADB 控制 Amazon Fire TV</h1>
+    <p class="sub">亚马逊没有开放本地遥控 API，但 Fire TV 底层是 Android —— 而 Android 会讲 ADB。调试开关打开一次，手机就成了完整键盘：导航、播放、音量、应用快捷方式。</p>
+    <div class="meta">约 5 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>Fire TV Stick 或 Cube 本质上是一台直插 HDMI 的小 Android 盒子。它没有云账号握手、也没有厂商 SDK：设备就在你自己的网络上监听 <code>TCP 5555</code> 的 Android Debug Bridge 连接。Home Assistant 官方 Android TV 集成走的是同一条通道。</p>
+
+        <h2>你能做什么</h2>
+        <ul>
+          <li><strong>导航</strong> —— 方向键、确认、返回、主页与菜单</li>
+          <li><strong>播放</strong> —— 播放、暂停、快退、快进、上一个 / 下一个</li>
+          <li><strong>音量</strong> —— 绝对音量与静音</li>
+          <li><strong>应用快捷方式</strong> —— Netflix、Prime Video、YouTube、Disney+、Plex、Spotify</li>
+          <li><strong>开关屏</strong> —— 息屏（睡眠）与唤醒回到主页</li>
+        </ul>
+
+        <h2>开始之前：打开 ADB 调试</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>解锁开发者选项</h3><p>在 Fire TV 上进 <em>设置 → My Fire TV → 关于</em>，对着 <em>Fire TV</em> 连点七下。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>打开 ADB 调试</h3><p><em>设置 → My Fire TV → 开发者选项 → ADB 调试</em> → 开启。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>记下 IP 地址</h3><p><em>设置 → My Fire TV → 关于 → 网络</em> 里能看到地址和它所在的 WiFi。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>在 Remote97 里添加它</h3><p>打开 Remote97 → 添加设备 → <em>播放器</em> → <em>Amazon Fire TV</em>，填入 IP（端口固定 5555）。</p></div></div>
+          <div class="step-row"><div class="n">5</div><div><h3>在电视上点允许</h3><p>第一次连接会弹「是否允许 USB 调试？」，选 <em>允许</em> 并勾上「一律允许」—— Remote97 会保存自己的密钥，这事只做一次。</p></div></div>
+        </div>
+
+        <div class="callout"><strong>同一时间只能有一个 ADB 客户端。</strong>如果有别的工具（IDE、调试 App、Home Assistant）占着连接，Remote97 会提示设备忙。关掉那个客户端再刷新即可。</div>
+
+        <h2>没有输入源切换 —— 这是故意的</h2>
+        <p>Fire TV 不是电视。它固定占着一个 HDMI 口，不会再跳到别处，所以「切到 HDMI 3」是电视或功放的活。Remote97 故意不给 Fire TV 显示输入源选择器：一个按不出结果的按钮比没有按钮更糟。把电视切到正确输入这件事放进<a href="./movie-night-scenes.html">场景</a>里，之后全交给 Fire TV。</p>
+
+        <h2>已知限制</h2>
+        <ul>
+          <li><strong>深度待机会断网。</strong>完全待机时 WiFi 射频关闭、5555 端口关闭；此时 App 会如实显示设备离线，而不是假装还连着。</li>
+          <li><strong>只有 WiFi。</strong>Fire TV Stick 没有网口（Cube 有），所以让两台设备连同一个 AP，并避免访客网络隔离。</li>
+          <li><strong>音量不仲裁。</strong>Remote97 调的是 Fire TV 自己的媒体音量。如果你的电视或回音壁在用 HDMI-CEC 控音量，两边可能打架 —— 选一个地方调音量。</li>
+        </ul>
+
+        <h2>还能怎么玩</h2>
+        <ul>
+          <li>把 Fire TV 和功放、灯光编进<a href="./movie-night-scenes.html">「电影之夜」场景</a>。</li>
+          <li>看看<a href="./local-ip-control.html">为什么本地控制不需要云</a>。</li>
+          <li>已经在用 Home Assistant？同一台设备也能被它的 Android TV 集成接管。</li>
+        </ul>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./roku.html"><h3>用手机控制 Roku —— 不用付费遥控 App</h3><p>开放的 ECP 协议，导航与输入都能用，没有订阅。</p></a>
+      <a class="rcard" href="./apple-tv.html"><h3>iPhone 上最好用的 Apple TV 遥控替代</h3><p>带屏幕键盘，输密码和搜索不用一格一格点。</p></a>
+      <a class="rcard" href="./local-ip-control.html"><h3>为什么本地 IP 控制优于云端中控</h3><p>命令不出家门：可离线、无订阅、完全私密。</p></a>
+      <a class="rcard" href="./wake-on-lan.html"><h3>网络唤醒：用手机叫醒电脑或 NAS</h3><p>标准魔术包（UDP 9/7），可编进场景与自定义控制板。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

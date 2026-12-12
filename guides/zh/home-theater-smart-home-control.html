@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>一个 App 管整间影音室：家庭影院、KTV 与串口控制 | Remote97</title>
+<meta name="description" content="一个 App 如何控制整间影音室：Denon、Marantz、Sony、三星、LG、Apple TV、Roku、Sonos 与 PJLink 走 IP，串口电源时序器走串口转 IP 网关；ONVIF 摄像机带实时画面、云台与主 / 子码流，场景化控制家庭影院与 KTV。纯局域网，不上云，无订阅。" />
+<meta name="keywords" content="智能影音控制 App, 家庭影院中控软件, KTV 包间控制, 电源时序器 RS-232 控制, 串口转 IP, Denon 遥控, Sony BRAVIA, 三星电视遥控, LG webOS, Apple TV 控制, Roku ECP, Sonos 多房间, PJLink 投影控制, ONVIF 摄像机, 云台控制" />
+<link rel="canonical" href="https://remote97.com/guides/zh/home-theater-smart-home-control.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/home-theater-smart-home-control.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/home-theater-smart-home-control.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/home-theater-smart-home-control.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/home-theater-smart-home-control.html" />
+<meta property="og:title" content="一个 App 管整间影音室" />
+<meta property="og:description" content="原生 IP + 串口转 IP + 场景：把整间影音室收进一只遥控。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../home-theater-smart-home-control.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; 整间影音室</div>
+  <div class="article-head">
+    <span class="kicker">整间控制</span>
+    <h1>一个 App 管整间影音室：家庭影院、KTV 与串口控制</h1>
+    <p class="sub">一间讲究的影音室很少只有一个品牌。有功放、有电视或投影机、有播放器、有卡拉 OK 前级，机柜里可能还有一台电源时序器。Remote97 是一层控制层：通过局域网和它们全部对话，剩下的走一台便宜的 RS-232 网关。</p>
+    <div class="meta">约 9 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>走进大多数家庭影院，抽屉里都躺着四五只遥控器：一只管功放、一只管电视、一只管播放器、一只管投影机，还有一只没人认得出是干什么的。每只都控制房间的一小部分。没有一只控制整个房间。</p>
+        <p>最直观的解法 —— 万能遥控器 —— 靠对着前方一切狂发红外。对付一台电视加一条回音壁还行。可一旦设备进了机柜、投影机装在房间后部、或者你想让五台设备<em>按正确顺序</em>一次动作，它就崩了。</p>
+        <p>这篇文章讲的是另一条路：通过网络控制整间屋子。这里每条命令都是一条有目的地、有确认的消息，而不是一束可能打中也可能没打中的隐形光。</p>
+
+        <h2>Remote97 到底是什么</h2>
+        <p>Remote97 是面向家庭影院与影音室的控制软件。它跑在 Android、Windows 与 iOS 上，发现你局域网里的设备，并用各厂商自己的 IP 协议驱动它们 —— 和厂商 App 用的是同一套接口，但不用装厂商 App。</p>
+        <p>三点定义它：</p>
+        <ul>
+          <li><strong>纯软件。</strong>没有中控主机、没有加密狗、没有红外发射器、不要云账号。你的手机，或者机柜里那台小 Windows 电脑，就是控制器。</li>
+          <li><strong>讲原生协议。</strong>Denon 与 Marantz 走 telnet 与 HTTP，Sony BRAVIA 走 REST，Roku 走 ECP，LG 走 webOS SSAP，Apple TV 走 MRP，Sonos 走 UPnP / SOAP，投影机走 PJLink —— 不是那种通用「智能红外」数据库。</li>
+          <li><strong>留了一个后门。</strong>对于没有原生驱动的设备 —— 电源时序器、灯光控制器、老 DSP、带串口的卡拉 OK 前级 —— 把它加成<em>IP 通讯设备</em>，通过串口转 IP 网关发原始命令（<a href="./serial-over-ip.html">完整配置指南</a>）。</li>
+        </ul>
+
+        <div class="callout"><strong>为什么这对真实房间很重要：</strong>原生协议能给你状态。你可以问功放现在在哪个输入、问电视醒没醒、问投影机灯泡用了多久。红外只能对着黑暗喊一嗓子，然后祈祷。</div>
+
+        <h2>三类控制，一个界面</h2>
+
+        <h3>1. 原生 IP 控制</h3>
+        <p>近十年生产的设备大多在网络上有控制端口。Remote97 通过 SSDP、mDNS 与定向探测自动发现它们，然后连上正确的端口、讲正确的方言。音量、切输入、开关机、音效模式、播放控制与启动 App，全都来自设备本身。</p>
+
+        <h3>2. 串口转 IP（RS-232 / RS-485）</h3>
+        <p>大量专业与半专业影音设备仍然只给 RS-232：电源时序器、矩阵切换器、电动幕、灯光控制器、DSP，以及不少投影机。一台串口转 IP 网关 —— 一个小盒子，或者电脑上的一段软件 —— 把这个串口以 TCP socket 的形式挂上你的网络。</p>
+        <p>Remote97 把这样的网关当成一台有两种角色的设备：<strong>客户端</strong>（App 去连网关的 IP 与端口）或<strong>服务端</strong>（网关或控制端来连 App，App 在你选的端口上监听）。然后你建一个小指令库 —— ASCII 或 HEX、可选 CR / LF / CRLF 结束符、可选保活字节、自动重连 —— 这些指令就变成按钮、面板组件与场景步骤。<a href="./serial-over-ip.html">串口转 IP 指南</a>详细讲了客户端 / 服务端模式、编码与延时。</p>
+
+        <h3>3. 场景 —— 你每天都用的那部分</h3>
+        <p>场景是一串有序步骤：把设备 A 切到输入 X、音量设为 −28 dB、等 800 毫秒、给时序器发一条命令、等 2 秒、功放开机。因为延时是一个可以插在任何位置的显式步骤，场景能解决红外遥控解决不了的时序问题 —— 也正是「全部同时触发」式自动化通常搞砸的地方。</p>
+
+        <h2>它能控制什么</h2>
+        <div class="tblwrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>设备家族</th><th>协议</th><th>常见端口</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Denon / Marantz 功放</td><td>Telnet ASCII + HTTP 状态</td><td><code>23</code>、<code>8080</code></td></tr>
+            <tr><td>Yamaha 功放</td><td>Yamaha Extended Control（HTTP / XML）</td><td><code>80</code></td></tr>
+            <tr><td>Sony 功放（STR 系列）</td><td>Audio Control API（HTTP JSON）</td><td><code>10000</code></td></tr>
+            <tr><td>Sony BRAVIA</td><td>REST / IRCC over HTTP、Simple IP Control</td><td><code>80</code>、<code>20060</code></td></tr>
+            <tr><td>三星电视（Tizen）</td><td>WebSocket 遥控</td><td><code>8001</code></td></tr>
+            <tr><td>LG webOS 电视</td><td>SSAP over WebSocket</td><td><code>3000</code></td></tr>
+            <tr><td>小米 / Redmi 电视</td><td>小米电视控制协议</td><td><code>6095</code></td></tr>
+            <tr><td>Apple TV</td><td>MRP / Companion over mDNS</td><td><code>49152–49155</code></td></tr>
+            <tr><td>Roku</td><td>External Control Protocol（ECP）</td><td><code>8060</code></td></tr>
+            <tr><td>Zidoo 影音播放器</td><td>Zidoo HTTP API</td><td><code>9529</code></td></tr>
+            <tr><td>投影机</td><td>PJLink（Class 1 / 2）</td><td><code>4352</code></td></tr>
+            <tr><td>Sonos</td><td>UPnP / SOAP</td><td><code>1400</code></td></tr>
+            <tr><td>Bluesound（BluOS）</td><td>BluOS HTTP API</td><td><code>11000</code></td></tr>
+            <tr><td>WiiM / Arylic</td><td>LinkPlay HTTP API</td><td><code>80</code>、<code>443</code></td></tr>
+            <tr><td><a href="./onvif-camera.html">ONVIF 摄像机</a></td><td>WS-Discovery + SOAP</td><td><code>3702</code>、<code>80</code></td></tr>
+            <tr><td>任何带 RS-232 的设备</td><td>串口转 IP 网关（TCP）</td><td>你的网关端口</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="tbl-note">端口都是厂商默认值。部分设备可以改端口 —— Remote97 会探测常见端口，也允许你按 IP 手动添加。</p>
+
+        <h2>电影之夜：五只遥控的问题，解决了</h2>
+        <p>最经典的场景，也是最能证明这套思路的场景。一个按钮应该完成你现在手动做的事：功放开机、切到正确输入、投影机或电视开机、设好画幅与音量、如果灯也在控制范围内就把灯调暗。</p>
+        <p>在 Remote97 里，这就是一个有序步骤的场景：</p>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>唤醒显示设备</h3><p>用 PJLink 开投影机，或者开电视，然后等它能接受命令。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>设置功放</h3><p>开机、切到播放器输入、套用这个音源对应的校准音量。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>唤醒音源</h3><p>把 Apple TV 或 Roku 从待机叫醒，并直接打开你常用的那个 App。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>微调整间屋子</h3><p>音效模式、低音炮电平，或者给吧台区开第二个区。</p></div></div>
+        </div>
+        <p>第二个场景把它反过来。「晚安」先把房间静音、功放关机、留投影机自己散热冷却 —— 就这个顺序，中间的延时足够长，不会让功放去重放投影机关机那一声「咚」。</p>
+
+        <h2>KTV 包间：别人不管的那种场景</h2>
+        <p>卡拉 OK —— 在亚洲多数地方就是 KTV 包间 —— 是比影院更难的控制问题，也正是通用「智能家居」App 通常止步的地方。KTV 包间不是一个音源加一块屏。它是一台带自己曲库和视频输出的点歌机、一台带混响与回响的麦克风前级或 DSP、一台功放、一台电视或投影机，还常常有一路该随歌曲切换情绪的灯光。</p>
+        <p>更麻烦的是，这些设备横跨三个控制世界。点歌机可能只有红外。前级是 RS-232。功放是 IP。灯光挂在继电器或 DMX 盒上。没有任何一只遥控能覆盖这些，也没有任何红外发射器能打到机柜里。</p>
+        <p>Remote97 的处理方式是把它当成一个房间的三个场景状态，而不是四台互不相干的设备：</p>
+        <ul>
+          <li><strong>KTV 开启</strong> —— 时序器按正确顺序上电，点歌机与电视唤醒，功放切到卡拉 OK 输入，麦克风通道与音乐通道套用保存好的电平，灯光切到「派对」。</li>
+          <li><strong>切歌间隙</strong> —— 音乐通道压低、麦克风推高、屏幕压暗、灯光换成更暖的预设。一次按下，不用在黑里摸前级的旋钮。</li>
+          <li><strong>KTV 关闭</strong> —— 先静音并关闭功放，再关音源，最后时序器按相反顺序切断机柜。</li>
+        </ul>
+
+        <div class="callout"><strong>为什么场景胜过遥控器上的宏：</strong>场景是可以逐条检查的可编辑文本 —— 设备、命令、数值、延时。万能遥控上的宏是黑盒，出问题时你只能重录一遍然后祈祷。</div>
+
+        <h2>电源时序器：顺序很重要</h2>
+        <p>电源时序器是机柜里按既定顺序开关多个插座的一台设备。它存在的理由有两个：浪涌电流，以及噪音。把一柜子功放同时通电可能顶掉空开；在音源还没稳定时先给功放上电，会给昂贵的音箱送去一声「咚」。</p>
+        <p>专业上的惯例很简单，在家里也值得做对：</p>
+        <ul>
+          <li><strong>开机：</strong>先音源（播放器、前级、DSP），再处理设备，后级功放<em>最后</em>开。</li>
+          <li><strong>关机：</strong>先功放，再处理设备，最后音源。</li>
+          <li><strong>绝不</strong>让功放成为第一个开的、或者最后一个关的。</li>
+        </ul>
+        <p>多数时序器用两种控制方式之一：干接点触发，或者串口命令。如果你的支持 RS-232，它就能作为一台 IP 通讯设备接在串口网关后面进 Remote97。然后每一个阶段写一条命令 —— 插座 1 开、插座 2 开 —— 放进指令库，再按顺序摆进场景并插入延时：</p>
+        <pre><code>步骤 1   发送 "PWR1 ON\r" 到 时序器（IP 通讯）
+    步骤 2   延时 1500 毫秒
+    步骤 3   发送 "PWR2 ON\r" 到 时序器（IP 通讯）
+    步骤 4   延时 1500 毫秒
+    步骤 5   发送 "PWR3 ON\r" 到 时序器（IP 通讯）
+    步骤 6   延时 3000 毫秒
+    步骤 7   功放开机（原生 IP）</code></pre>
+        <p>具体字节来自你时序器的手册 —— 有的用 ASCII，有的用带校验的 HEX。Remote97 的指令库两种都收，支持 CR / LF / CRLF 结束符，所以可以直接从手册里把字符串抄过来。</p>
+
+        <div class="callout"><strong>关于「诚实」的说明：</strong>Remote97 不会给市面上每一款时序器都配驱动。它给你的是传输（TCP 到 RS-232 网关）、编码选择（ASCII 或 HEX），以及一个能加延时的场景引擎。只要你的设备听得懂串口命令，它就能被控制 —— 指令串由你提供。</div>
+
+        <h2>摄像机和房间的其余部分</h2>
+        <p>很多影音室还会有一两台摄像机 —— 门口、儿童房、机柜。Remote97 通过 WS-Discovery 发现 ONVIF 摄像机（也可以按 IP 添加），在首页显示实时缩略图，全屏视图里提供云台、预置位与图像设置（前提是摄像机开放了这些），以及主 / 子码流切换。你还能把实时画面放进自定义遥控面板。码流直接从摄像机经 RTSP 拉取，不经过云端中转；预览在后台预热，所以点开几乎立刻有画面，而 App 会限制同时预热的数量，免得一整面摄像机把网络打满。<a href="./onvif-camera.html">ONVIF 摄像机指南</a>详细讲了发现、凭据、端口与排障。</p>
+
+        <h2>本地优先：不上云、不要账号、没有订阅</h2>
+        <p>上面描述的每一条命令，都从你的手机走到你自己网络里的一台设备。中间没有厂商服务器，这带来三个实际结果：</p>
+        <ul>
+          <li><strong>互联网断了它照样工作。</strong>暴雨、宽带故障、路由器桥接模式 —— 房间照样能开起来。</li>
+          <li><strong>延迟就是局域网延迟。</strong>音量滑块立刻响应，不用等一趟数据中心的往返。</li>
+          <li><strong>一切都在你手里。</strong>没有账号，没有云端控制面。App 只发送匿名、非个人的使用统计（见隐私政策）；你的设备命令留在局域网内。</li>
+        </ul>
+        <p>也正因此没有订阅。不存在解锁「高级」控制的付费档，因为 App 没有在替你付云基础设施的钱。</p>
+
+        <h2>平台与安装</h2>
+        <p>Remote97 跑在 Android、Windows 与 iOS 上。实际含义是：控制器可以是口袋里那部手机、墙上挂的平板，或者本来就在机柜里的那台小电脑。同一网段内设备自动发现；实在发现不了的，按 IP 与端口手动添加。</p>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>安装 App</h3><p>Google Play、App Store 或微软商店。不需要账号。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>把控制器放到同一网络</h3><p>和设备同一个 WiFi 或以太网。这个 App 按设计就是本地控制。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>扫描，或按 IP 添加</h3><p>发现覆盖功放、电视、播放器、音箱、投影机与摄像机；手动填地址覆盖剩下的。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>先做一个场景</h3><p>从电影之夜开始。这个按钮能用了，房间其余部分自然跟上。</p></div></div>
+        </div>
+
+        <h2>常见问题</h2>
+
+        <h3>能用 WiFi 控制功放，而不是红外吗？</h3>
+        <p>能，只要功放开放了 IP 控制接口。比如 Denon 与 Marantz 接受 telnet 命令并公布 HTTP 状态，所以输入、音量、电源与音效模式都能读到真实状态，而不是靠猜。</p>
+
+        <h3>没有互联网能用吗？</h3>
+        <p>能。控制流量留在局域网。互联网只在下载 App 与更新时需要。</p>
+
+        <h3>能控制 RS-232 电源时序器吗？</h3>
+        <p>能，通过串口转 IP 网关。把网关加成 IP 通讯设备，把时序器的命令存进指令库，然后把它们放进场景并插入延时，以此强制上下电顺序。</p>
+
+        <h3>只有红外的设备怎么办？</h3>
+        <p>Remote97 没有红外发射功能，所以既没有网络也没有串口的设备够不着。实际上现代房间里的多数「纯红外」设备 —— 播放器、电视、投影机 —— 同时也留了 IP 或串口控制口；红外遥控只是消费级的那一层接口。</p>
+
+        <h3>有订阅吗？</h3>
+        <p>没有。不要账号，控制功能没有内购，也没有云中转。</p>
+
+        <h3>一个 App 能同时管影院和 KTV 包间吗？</h3>
+        <p>能。房间在 App 里是独立空间，各自有设备和场景。一个控制器可以同时持有两者，场景也可以跨房间 —— 如果你想要一个「全屋关闭」按钮的话。</p>
+
+        <h2>接下来看什么</h2>
+        <p>如果你是一台设备一台设备地搭，各篇设备指南会讲得更深 —— 每种协议到底能控什么、能回报什么：</p>
+        <ul>
+          <li><a href="./denon-marantz.html">Denon 与 Marantz 功放</a> —— telnet 控制、多区、音效模式。</li>
+          <li><a href="./sony-bravia.html">Sony BRAVIA</a> 与 <a href="./samsung-tv.html">三星 Tizen</a> —— REST 与 WebSocket 控制。</li>
+          <li><a href="./apple-tv.html">Apple TV</a> 与 <a href="./roku.html">Roku</a> —— MRP 与 ECP。</li>
+          <li><a href="./movie-night-scenes.html">电影之夜场景</a> —— 把序列搭对。</li>
+          <li><a href="./local-ip-control.html">为什么本地 IP 控制优于云端中控</a> —— 架构层面的理由。</li>
+          <li><a href="./whole-home-audio.html">全屋音响</a> —— 把 Sonos、BluOS 与 WiiM 分组。</li>
+          <li><a href="./onvif-camera.html">ONVIF 摄像机</a> —— WS-Discovery、凭据、RTSP 实时画面、主 / 子码流与云台。</li>
+          <li><a href="./serial-over-ip.html">串口转 IP</a> —— TCP 客户端 / 服务端、ASCII / HEX 指令、结束符与场景延时。</li>
+        </ul>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./movie-night-scenes.html"><h3>搭建一键「电影之夜」场景</h3><p>一次点击跑完开机、切输入、设音量，还能加延时。</p></a>
+      <a class="rcard" href="./local-ip-control.html"><h3>为什么本地 IP 控制优于云端中控</h3><p>命令不出家门：可离线、无订阅、完全私密。</p></a>
+      <a class="rcard" href="./onvif-camera.html"><h3>ONVIF 摄像机：实时画面与云台</h3><p>按 IP 或 WS-Discovery 添加，主 / 子码流切换与云台控制。</p></a>
+      <a class="rcard" href="./serial-over-ip.html"><h3>串口转 IP：控制 RS-232 / RS-485 设备</h3><p>TCP 双模式、ASCII 与 HEX 指令库、可加延时的场景。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

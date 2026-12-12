@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zidoo 芝杜 / VidOn 影音播放器手机遥控 | Remote97</title>
+<meta name="description" content="用手机控制 Zidoo 芝杜、VidOn 威动、Egreat 亿格瑞影音播放器：Zidoo 走 HTTP 9529，VidOn 走 TCP 33080。导航、播放、启动应用与待机。不上云。" />
+<meta name="keywords" content="芝杜遥控 App, Zidoo 手机控制, Zidoo HTTP 9529, VidOn 遥控 33080, 亿格瑞遥控, 播放器 IP 控制" />
+<link rel="canonical" href="https://remote97.com/guides/zh/zidoo-vidon-player.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/zidoo-vidon-player.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/zidoo-vidon-player.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/zidoo-vidon-player.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/zidoo-vidon-player.html" />
+<meta property="og:title" content="用手机控制 Zidoo / VidOn 影音播放器" />
+<meta property="og:description" content="Zidoo HTTP 9529、VidOn TCP 33080，导航、播放与应用启动。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><a class="lang-switch" href="../zidoo-vidon-player.html" hreflang="en">EN</a></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; Zidoo 芝杜 / VidOn</div>
+  <div class="article-head">
+    <span class="kicker">影音播放器</span>
+    <h1>用手机控制 Zidoo 芝杜 / VidOn 影音播放器</h1>
+    <p class="sub">高端影音播放器是为大屏准备的，不该用一只六键遥控去翻片库。Remote97 用它们的局域网控制接口，把导航、播放和启动应用搬到手机上。</p>
+    <div class="meta">约 6 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>这几个牌子的播放器开放了各不相同的接口，但都完全本地：</p>
+        <ul>
+          <li><strong>Zidoo 芝杜</strong> —— <code>9529 端口</code>上的 HTTP API。接口包括 <code>ZidooControlCenter/getModel</code>、<code>ZidooControlCenter/RemoteControl/sendkey?key=</code>、<code>.../inputtext?key=</code>、<code>Apps/getAppList</code>、<code>Apps/openApp</code>、<code>Player/getPlayStatus</code> 与 <code>ZidooMusicControl/v2/setPowerOption</code>，返回 JSON。</li>
+          <li><strong>VidOn 威动 / Egreat 亿格瑞</strong> —— <code>33080 端口</code>上的 TCP 控制服务，帧格式为 <code>CMD,&lt;键码&gt;,END</code>，大小写敏感。另有一套 Web 控制台和应用图标在 HTTP 34080。</li>
+        </ul>
+        <p>这两族都不一定广播 SSDP 或 mDNS，所以 Remote97 会主动扫描所选网段的 9529 / 33080，同时也支持手动填 IP。</p>
+
+        <h2>你能控制什么</h2>
+        <ul>
+          <li><strong>完整导航</strong> —— 方向键、确认、返回、主页、菜单与数字键</li>
+          <li><strong>播放</strong> —— 播放 / 暂停、停止、下一个 / 上一个、播放器开放的拖动定位，以及播放状态查询</li>
+          <li><strong>文字输入</strong> —— 直接把搜索词或文件名发给播放器，不用拿光标一个个点</li>
+          <li><strong>应用</strong> —— Zidoo 上可列出已安装应用并按包名启动</li>
+          <li><strong>电源</strong> —— Zidoo 的电源接口支持待机 / 关机 / 重启</li>
+        </ul>
+
+        <h2>配置步骤</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>在播放器上打开网络控制</h3><p>Zidoo 是设置里的「Control Center / 中控」；VidOn 要确认网络控制服务已开。不开的话端口是关着的。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>给播放器预留 IP</h3><p>播放器通常接在有线交换机后面，做个 DHCP 保留能省掉以后重新添加的麻烦。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>安装 Remote97 并接入同一局域网</h3><p>到<a href="https://remote97.com/?lang=zh#download">下载页</a>获取。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>自动发现，或手动填 IP</h3><p>让定向扫描找到它；如果网络过滤了探测包，就手动输入 IP。</p></div></div>
+        </div>
+
+        <h2>需要如实说明的限制</h2>
+        <div class="callout"><strong>彻底断电就唤不醒。</strong>如果播放器把网络接口的供电也切了，任何局域网命令都叫不回来。冷启动还是用原配遥控器或前面板按键。</div>
+        <p>这些是厂商私有接口，不是通用标准：Zidoo 和 VidOn 的键名不一样，某些「尽力而为」的键在没实现的固件上就是被忽略。App 会照发不误，但不会假装这个功能存在。</p>
+
+        <h2>排障</h2>
+        <ul>
+          <li><strong>端口是关的：</strong>回头检查播放器的网络控制开关，然后重启播放器。</li>
+          <li><strong>按键被忽略：</strong>固件可能没实现那个具体键码；导航与播放键才是可靠子集。</li>
+          <li><strong>应用列表是空的：</strong>Zidoo 的 Control Center 服务必须在跑 —— 在播放器上打开一次它。</li>
+          <li><strong>被识别成未知设备：</strong>改用手动添加，并选对家族，命令才会按正确的协议编码。</li>
+        </ul>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./roku.html"><h3>用手机控制 Roku —— 不用付费遥控 App</h3><p>开放的 ECP 协议，导航与输入都能用，没有订阅。</p></a>
+      <a class="rcard" href="./apple-tv.html"><h3>iPhone 上最好用的 Apple TV 遥控替代</h3><p>带屏幕键盘，输密码和搜索不用一格一格点。</p></a>
+      <a class="rcard" href="./home-theater-smart-home-control.html"><h3>一个 App 管整间影音室：家庭影院、KTV 与串口</h3><p>原生 IP、串口转 IP 与场景，把整间影音室收进一只遥控。</p></a>
+      <a class="rcard" href="./onvif-camera.html"><h3>ONVIF 摄像机：实时画面与云台</h3><p>按 IP 或 WS-Discovery 添加，主 / 子码流切换与云台控制。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>
