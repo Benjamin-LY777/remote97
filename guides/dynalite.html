@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Control Philips Dynalite lighting from your phone | Remote97</title>
+<meta name="description" content="Control a Philips Dynalite DyNet lighting bus from your phone through a transparent RS-485-to-IP gateway: lights, brightness and presets over plain TCP. No auto-discovery, no account, no cloud." />
+<meta name="keywords" content="Philips Dynalite remote app, DyNet gateway control, Dynalite lighting app, DyNet over IP, RS-485 to IP lighting control, Dynalite area channel preset, Philips lighting bus remote" />
+<link rel="canonical" href="https://remote97.com/guides/dynalite.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/dynalite.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/dynalite.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/dynalite.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/dynalite.html" />
+<meta property="og:title" content="Control Philips Dynalite lighting from your phone" />
+<meta property="og:description" content="A transparent TCP gateway puts a DyNet lighting bus on your LAN. Here is what Remote97 can and cannot do with it." />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="guide.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Control Philips Dynalite lighting from your phone",
+  "description": "Control a Philips Dynalite DyNet lighting bus through a transparent RS-485-to-IP gateway: lights, brightness and presets over plain TCP, with honest limits on discovery and state feedback.",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "inLanguage": "en",
+  "author": { "@type": "Organization", "name": "Remote97", "url": "https://remote97.com/" },
+  "publisher": { "@type": "Organization", "name": "Remote97", "url": "https://remote97.com/" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://remote97.com/guides/dynalite.html" },
+  "about": { "@type": "SoftwareApplication", "name": "Remote97", "applicationCategory": "UtilitiesApplication" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Set up Philips Dynalite control in Remote97",
+  "description": "Add a transparent DyNet-over-IP gateway by address, create logical lights and presets from area and channel numbers, then confirm state from bus reports.",
+  "totalTime": "PT15M",
+  "tool": [
+    { "@type": "HowToTool", "name": "Remote97 app" },
+    { "@type": "HowToTool", "name": "A transparent RS-485-to-IP DyNet gateway" }
+  ],
+  "step": [
+    { "@type": "HowToStep", "name": "Find out what is behind the gateway", "text": "Confirm the gateway passes raw 8-byte DyNet logical frames and note the IP address and TCP port. The common default is 12345; some third-party PDEG gateways use 50001." },
+    { "@type": "HowToStep", "name": "Add the gateway by address", "text": "In Remote97 use Add device, enter the gateway IP and port, then run Test connection. Automatic discovery is not available because a bare TCP socket does not identify itself." },
+    { "@type": "HowToStep", "name": "Create logical lights and presets", "text": "Add lights by area and channel, and presets by area and preset number. Give them names you recognise; Remote97 keeps these as local points, not as fake discovered devices." },
+    { "@type": "HowToStep", "name": "Confirm with real reports", "text": "Brightness and preset state show a value only after the bus reports it. A command that has been sent but not confirmed is shown as pending, never as a guaranteed state." }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Remote97 discover Dynalite gateways automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A DyNet-over-IP gateway answers no identity query and exposes no HTTP service, so Remote97 will not guess. Add it manually by IP address and port and confirm with Test connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it turn the gateway itself on and off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The protocol has no gateway power, volume, mute, source or IR-key commands. Scenes can switch all areas on or off using DyNet broadcast commands; that is all-area lighting, not a power switch on the gateway."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a light show as unconfirmed after I move the slider?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DyNet writes have no acknowledgement. Remote97 sends the command and waits for a channel-level report from the bus. Until that report arrives the value stays unconfirmed instead of pretending the light already changed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this the same as Philips Hue or Philips JointSpace TVs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Dynalite is Signify's professional wired lighting bus. Hue is a CLIP v2 bridge and JointSpace is a television interface. They use different protocols and their capabilities must not be mixed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Has this been verified on real Dynalite hardware?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The implementation was checked against byte-level tests, a 1:1 simulator and Home Assistant 2026.9.4 end-to-end runs, but no physical gateway or installation was available. Treat it as unverified on real hardware until the hardware checklist is completed."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://remote97.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://remote97.com/guides/" },
+    { "@type": "ListItem", "position": 3, "name": "Philips Dynalite", "item": "https://remote97.com/guides/dynalite.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/"><img src="remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/">Home</a><a href="./">Guides</a><a href="https://remote97.com/#download">Download</a><span class="lang-switch" role="group" aria-label="Language"><a href="dynalite.html" hreflang="en" class="active" title="English" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="3.5"/><rect x="25" width="10" height="40" fill="#fff"/><rect y="15" width="60" height="10" fill="#fff"/><rect x="27" width="6" height="40" fill="#C8102E"/><rect y="17" width="60" height="6" fill="#C8102E"/></svg></a><a href="zh/dynalite.html" hreflang="zh-CN" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#DE2910"/><polygon points="11,5 12.18,8.38 15.76,8.45 12.9,10.62 13.94,14.05 11,12 8.06,14.05 9.1,10.62 6.24,8.45 9.82,8.38" fill="#FFDE00"/><circle cx="20" cy="4.5" r="1.7" fill="#FFDE00"/><circle cx="23.5" cy="8.5" r="1.7" fill="#FFDE00"/><circle cx="23.5" cy="13.5" r="1.7" fill="#FFDE00"/><circle cx="20" cy="17.5" r="1.7" fill="#FFDE00"/></svg></a></span></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="ink">Ink</button>
+      <button type="button" data-theme-set="glass" class="active">Glass</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/">Home</a> &nbsp;/&nbsp; <a href="./">Guides</a> &nbsp;/&nbsp; Philips Dynalite</div>
+  <div class="article-head">
+    <span class="kicker">Lighting bus</span>
+    <h1>Control Philips Dynalite lighting from your phone</h1>
+    <p class="sub">Dynalite is a wired professional lighting bus. Put a transparent RS-485-to-IP gateway on it and Remote97 can speak DyNet directly over your LAN — no hub subscription, no vendor cloud.</p>
+    <div class="meta">7 min read · Android, Windows &amp; iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>Philips Dynalite (now Signify) is not Philips Hue and not a JointSpace television. It is a wired lighting bus with areas, channels and presets. If your installation already has a RS-485-to-IP gateway that passes raw DyNet frames, Remote97 can send commands to that gateway over plain TCP — the same bytes the wall panels put on the bus.</p>
+
+    <div class="callout"><strong>Read this first:</strong> this integration has been tested against byte-level tests, a simulator and Home Assistant 2026.9.4, but <strong>not against a physical Dynalite gateway or installation</strong>. Hardware behaviour still needs to be confirmed on site.</div>
+
+    <h2>What you can do</h2>
+    <ul>
+      <li><strong>Lights</strong> — switch a channel on or off and set its brightness, using the bus's own area/channel numbering.</li>
+      <li><strong>Presets</strong> — fire a named preset in an area (the common convention is preset 1 for on and preset 4 for off, but your installer may have chosen others).</li>
+      <li><strong>Scenes</strong> — switch all areas on or off as part of a one-tap sequence, with the same ordering and delays as any other Remote97 scene.</li>
+      <li><strong>State from the bus</strong> — brightness and preset status update when the gateway reports them, including changes made from a wall panel elsewhere.</li>
+    </ul>
+
+    <h2>What it cannot do</h2>
+    <p>Dynalite is a lighting bus, not a full building controller in this app. Remote97 does not offer gateway power, volume, mute, input selection or IR keys — the protocol has no such commands. Curtains, occupancy sensors, panic functions, area logic and engineer configuration import are outside this first version. And there is <strong>no automatic discovery</strong>: the gateway does not answer an identity query, so a TCP connection only proves that something is listening, not that it is Dynalite.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A gateway that <strong>passes raw DyNet logical frames</strong> (8-byte frames with sync byte <code>0x1C</code>) — not a vendor HTTP API.</li>
+      <li>The gateway's IP address and TCP port. The common default is <code>12345</code>; some third-party PDEG gateways use <code>50001</code>. Both are editable in Remote97.</li>
+      <li>The area and channel (or preset) numbers of the lights you want to control. Dynalite has no enumeration, so these come from your installer's configuration or from observing the bus.</li>
+    </ul>
+
+    <h2>Steps</h2>
+    <div class="steps-num">
+      <div class="step-row"><div class="n">1</div><div><h3>Confirm the gateway passes raw frames</h3><p>Check the gateway's documentation or capture a few bytes from the bus. If it only exposes a proprietary HTTP API, Remote97 cannot speak to it.</p></div></div>
+      <div class="step-row"><div class="n">2</div><div><h3>Add it by IP address</h3><p>Add device → Philips Dynalite → enter the IP and port → Test connection. The app will not scan for it, by design: guessing a device identity would be a false promise.</p></div></div>
+      <div class="step-row"><div class="n">3</div><div><h3>Create your lights and presets</h3><p>Add logical points by area and channel, or area and preset, and name them the way your household talks about them. The app always shows the numeric address alongside the name so the mapping stays visible.</p></div></div>
+      <div class="step-row"><div class="n">4</div><div><h3>Check the readback</h3><p>Move a brightness slider, then watch whether a report comes back. If no report arrives, the app shows the value as unconfirmed rather than claiming success.</p></div></div>
+    </div>
+
+    <h2>Why commands have a "pending" state</h2>
+    <p>DyNet writes are fire-and-forget: the gateway does not acknowledge them. Remote97 queues writes about 200 ms apart — a slider drag sends only its final value — and waits for a channel-level or preset report from the bus. Only that report updates the displayed state. If the bus is quiet the value stays unconfirmed, which is intentional: a light that looks bright in the app but is dark in the room would be worse than an honest dash.</p>
+    <p>One more detail worth knowing: Dynalite brightness uses a <strong>reversed scale</strong>. Remote97 converts it to a normal percentage for the slider and converts back when sending, so a "100%" slider really means full brightness on the bus.</p>
+
+    <h2>Build it into a scene</h2>
+    <p>A scene can switch all areas on or off, then adjust lights and presets in sequence. That is the DyNet broadcast command, not a power button on the gateway — the distinction matters when you are troubleshooting. See <a href="movie-night-scenes.html">one-tap scenes</a> for how the ordering works.</p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="serial-over-ip.html">Serial over IP</a> — the same idea on a different kind of transparent gateway.</li>
+      <li><a href="local-ip-control.html">How local IP control works</a> — why no cloud account is involved.</li>
+      <li><a href="home-theater-smart-home-control.html">Home theater and smart home together</a> — lighting beside the rest of the rack.</li>
+      <li><a href="philips-vizio-tv.html">Philips / Vizio TVs</a> — same brand name, completely different product line.</li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h2>Related guides</h2>
+    <div class="related-grid">
+      <a class="rcard" href="serial-over-ip.html"><h3>Serial over IP</h3><p>RS-232 / RS-485 devices through a transparent network gateway.</p></a>
+      <a class="rcard" href="local-ip-control.html"><h3>How local IP control works</h3><p>Commands stay on your LAN; no hub, no cloud, no subscription.</p></a>
+      <a class="rcard" href="home-theater-smart-home-control.html"><h3>Home theater and smart home</h3><p>Lights, cameras and the AV rack in one place.</p></a>
+      <a class="rcard" href="movie-night-scenes.html"><h3>One-tap scenes</h3><p>Run an ordered sequence across devices from one button.</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>One app, the whole rack</h2>
+    <p>Remote97 is free, works on Android, Windows and iOS, and needs no account.</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/#download">Download Remote97</a><a class="btn" href="./">All guides</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/">Home</a><a href="./">Guides</a><a href="https://remote97.com/support.html">Support</a><a href="https://remote97.com/privacy.html">Privacy</a></div>
+    <div class="f-note">Remote97 — pure-software home theater control. No cloud, no hub, no subscription. Philips and Dynalite are trademarks of Signify; Remote97 is not affiliated with Signify.</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'remote97_wordmark_light.png':'remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>

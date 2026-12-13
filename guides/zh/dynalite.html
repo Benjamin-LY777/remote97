@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>用手机控制 Philips Dynalite 照明总线 | Remote97</title>
+<meta name="description" content="通过透明的 RS-485 转 IP 网关，用手机控制 Philips Dynalite DyNet 总线的灯、亮度与预设 —— 走纯 TCP，无自动发现、无账号、不上云。原理与边界写清楚。" />
+<meta name="keywords" content="Philips Dynalite 遥控, DyNet 网关控制, Dynalite 照明 App, DyNet over IP, RS-485 转 IP 灯光控制, Dynalite area channel preset" />
+<link rel="canonical" href="https://remote97.com/guides/zh/dynalite.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://remote97.com/guides/zh/dynalite.html" />
+<link rel="alternate" hreflang="en" href="https://remote97.com/guides/dynalite.html" />
+<link rel="alternate" hreflang="x-default" href="https://remote97.com/guides/dynalite.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://remote97.com/guides/zh/dynalite.html" />
+<meta property="og:title" content="用手机控制 Philips Dynalite 照明" />
+<meta property="og:description" content="透明 TCP 网关把 DyNet 总线接进局域网；能做什么、做不到什么，都写清楚。" />
+<meta property="og:image" content="https://remote97.com/og-image.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" sizes="any" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../guide.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://remote97.com/?lang=zh"><img src="../remote97_wordmark_light.png" alt="Remote97" /></a>
+    <nav><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/?lang=zh#download">下载</a><span class="lang-switch" role="group" aria-label="Language"><a href="../dynalite.html" hreflang="en" title="English" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="3.5"/><rect x="25" width="10" height="40" fill="#fff"/><rect y="15" width="60" height="10" fill="#fff"/><rect x="27" width="6" height="40" fill="#C8102E"/><rect y="17" width="60" height="6" fill="#C8102E"/></svg></a><a href="dynalite.html" hreflang="zh-CN" class="active" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#DE2910"/><polygon points="11,5 12.18,8.38 15.76,8.45 12.9,10.62 13.94,14.05 11,12 8.06,14.05 9.1,10.62 6.24,8.45 9.82,8.38" fill="#FFDE00"/><circle cx="20" cy="4.5" r="1.7" fill="#FFDE00"/><circle cx="23.5" cy="8.5" r="1.7" fill="#FFDE00"/><circle cx="23.5" cy="13.5" r="1.7" fill="#FFDE00"/><circle cx="20" cy="17.5" r="1.7" fill="#FFDE00"/></svg></a></span></nav>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="主题">
+      <button type="button" data-theme-set="ink">浅色</button>
+      <button type="button" data-theme-set="glass" class="active">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <div class="breadcrumb"><a href="https://remote97.com/?lang=zh">首页</a> &nbsp;/&nbsp; <a href="./">指南</a> &nbsp;/&nbsp; Philips Dynalite</div>
+  <div class="article-head">
+    <span class="kicker">照明总线</span>
+    <h1>用手机控制 Philips Dynalite 照明</h1>
+    <p class="sub">Dynalite 是有线的专业照明总线。给它接上一台透传的 RS-485 转 IP 网关，Remote97 就能在局域网里直接说 DyNet —— 不需要中控主机订阅，也不需要厂商云。</p>
+    <div class="meta">约 7 分钟读完 · 支持 Android、Windows 与 iOS</div>
+  </div>
+
+  <div class="article-body">
+    <p>Philips Dynalite（现属 Signify）既不是 Philips Hue，也不是 Philips JointSpace 电视。它是有线的照明总线，用 area、channel 和 preset 组织灯位。如果你的工程里已经有一台<strong>透传裸 DyNet 帧</strong>的 RS-485 转 IP 网关，Remote97 就能通过普通 TCP 向它发命令 —— 字节和墙上面板往总线上发的是同一种。</p>
+
+        <div class="callout"><strong>先说清楚：</strong>这套实现通过了逐字节测试、1:1 模拟器和 Home Assistant 2026.9.4 的端到端联调，但<strong>没有在真实的 Dynalite 网关或工程现场验证过</strong>。真机行为还需要到现场逐项确认。</div>
+
+        <h2>你能控制什么</h2>
+        <ul>
+          <li><strong>灯位</strong> —— 按总线自己的 area / channel 编号开、关和调亮度。</li>
+          <li><strong>预设</strong> —— 触发某个 area 下的预设（常见约定是预设 1 为开、预设 4 为关，但施工方可能改过）。</li>
+          <li><strong>场景</strong> —— 在一次点击里全开 / 全关所有 area，顺序和延时与其它 Remote97 场景一样。</li>
+          <li><strong>来自总线的状态</strong> —— 网关上报时更新亮度和预设；墙上其它面板的操作也会同步过来。</li>
+        </ul>
+
+        <h2>它做不到什么</h2>
+        <p>Dynalite 在这版里是照明总线，不是整栋楼的控制器。Remote97 不提供网关电源、音量、静音、输入源或红外按键 —— 协议里根本没有这些命令。窗帘、占用感应、panic、区域联动与工程配置文件导入都不在第一版范围内。而且<strong>没有自动发现</strong>：网关不回答身份查询，TCP 能连上只说明有服务在监听，不能证明那就是 Dynalite。</p>
+
+        <h2>你需要准备</h2>
+        <ul>
+          <li>一台<strong>透传裸 DyNet 逻辑帧</strong>的网关（8 字节帧，同步字节 <code>0x1C</code>），而不是某个厂商私有 HTTP API。</li>
+          <li>网关的 IP 与 TCP 端口。常见默认值是 <code>12345</code>，部分第三方 PDEG 网关用 <code>50001</code>，两者在 Remote97 里都可改。</li>
+          <li>你要控制的灯位 / 预设的 area、channel（或 preset）编号。Dynalite 不提供枚举，这些只能来自施工配置或总线观察。</li>
+        </ul>
+
+        <h2>操作步骤</h2>
+        <div class="steps-num">
+          <div class="step-row"><div class="n">1</div><div><h3>确认网关透传裸帧</h3><p>查网关文档或从总线抓几字节看看。如果它只提供私有 HTTP API，Remote97 就说不上话。</p></div></div>
+          <div class="step-row"><div class="n">2</div><div><h3>按 IP 地址添加</h3><p>添加设备 → Philips Dynalite → 填 IP 与端口 → 测试连接。App 刻意不扫描它：猜一个设备身份只会给出假承诺。</p></div></div>
+          <div class="step-row"><div class="n">3</div><div><h3>建你自己的灯位与预设</h3><p>按 area / channel 或 area / preset 添加逻辑点，用家里习惯的叫法命名。界面始终同时显示编号，映射关系不会丢。</p></div></div>
+          <div class="step-row"><div class="n">4</div><div><h3>看回读是否真的到了</h3><p>拖动一次亮度滑块，看有没有 report 回来。没收到就显示「待确认」，绝不假装已经生效。</p></div></div>
+        </div>
+
+        <h2>为什么命令会有「待确认」</h2>
+        <p>DyNet 的写命令发出去就没有回执：网关不确认。Remote97 把写包按约 200 ms 串行队列发出 —— 拖动滑块只发最终值 —— 然后等总线上的通道亮度或预设上报。只有那条 report 才会更新显示的状态。总线不出声，值就一直停在未确认，这是故意的：App 里显示亮、房间里实际是暗的，比一个诚实「--」糟得多。</p>
+        <p>还有一个细节：Dynalite 的亮度是<strong>反向域</strong>。Remote97 会在滑块上换算成正常百分比，发出时再换回去，所以滑块拉到「100%」在总线上确实是最亮。</p>
+
+        <h2>编进场景</h2>
+        <p>场景可以全开 / 全关所有 area，再按顺序调灯与预设。这走的是 DyNet 广播命令，<strong>不是网关上的电源键</strong> —— 排障时这个区别很重要。顺序怎么写见<a href="./movie-night-scenes.html">一键场景</a>。</p>
+
+        <h2>相关</h2>
+        <ul>
+          <li><a href="./serial-over-ip.html">网转串口</a> —— 另一类透明网关上的同一套思路。</li>
+          <li><a href="./local-ip-control.html">本地 IP 控制的原理</a> —— 为什么不需要账号也不上云。</li>
+          <li><a href="./home-theater-smart-home-control.html">家庭影院与智能家居</a> —— 灯光和影音设备放在一处。</li>
+          <li><a href="./philips-vizio-tv.html">Philips / Vizio 电视</a> —— 同名品牌，完全不同的产品线。</li>
+        </ul>
+  </div>
+
+  <div class="related">
+    <h2>相关指南</h2>
+    <div class="related-grid">
+      <a class="rcard" href="./serial-over-ip.html"><h3>串口转 IP：控制 RS-232 / RS-485 设备</h3><p>TCP 双模式、ASCII 与 HEX 指令库、可加延时的场景。</p></a>
+      <a class="rcard" href="./local-ip-control.html"><h3>为什么本地 IP 控制优于云端中控</h3><p>命令不出家门：可离线、无订阅、完全私密。</p></a>
+      <a class="rcard" href="./home-theater-smart-home-control.html"><h3>一个 App 管整间影音室：家庭影院、KTV 与串口</h3><p>原生 IP、串口转 IP 与场景，把整间影音室收进一只遥控。</p></a>
+      <a class="rcard" href="./movie-night-scenes.html"><h3>搭建一键「电影之夜」场景</h3><p>一次点击跑完开机、切输入、设音量，还能加延时。</p></a>
+    </div>
+  </div>
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>是时候让遥控器抽屉退休了</h2>
+    <p>Remote97 免费，支持 Android、Windows 与 iOS，无需账号。</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://remote97.com/?lang=zh#download">下载 Remote97</a><a class="btn" href="./">全部指南</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links"><a href="https://remote97.com/?lang=zh">首页</a><a href="./">指南</a><a href="https://remote97.com/support.html">支持</a><a href="https://remote97.com/privacy.html">隐私</a></div>
+    <div class="f-note">Remote97 —— 纯软件的家庭影院控制。不上云、无中控主机、无订阅。</div>
+  </div>
+</footer>
+<script>
+(function(){var t=document.getElementById('themeToggle');if(!t)return;var s=localStorage.getItem('r97theme');if(s){document.documentElement.setAttribute('data-theme',s);t.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.themeSet===s)});}t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.themeSet;document.documentElement.setAttribute('data-theme',v);localStorage.setItem('r97theme',v);t.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});});})();
+</script>
+<script>
+(function(){var t=document.getElementById('themeToggle');function b(){var i=document.querySelector('.brand img');if(i)i.src=(document.documentElement.getAttribute('data-theme')==='glass')?'../remote97_wordmark_light.png':'../remote97_wordmark.png';}b();if(t)t.addEventListener('click',b);})();
+</script>
+</body>
+</html>
