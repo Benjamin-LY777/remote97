@@ -38,8 +38,11 @@ header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-fil
 nav{display:flex;gap:24px;margin-left:auto}
 nav a{color:var(--mid);font-size:14px;font-weight:500;transition:color .18s;white-space:nowrap}
 nav a:hover,nav a.active{color:var(--accent-ink)}
-.lang-switch{color:var(--mid);font-size:12.5px;font-weight:700;letter-spacing:.02em;border:1px solid var(--line);border-radius:999px;padding:6px 13px;transition:.18s;white-space:nowrap}
-.lang-switch:hover{color:var(--accent-ink);border-color:var(--line-strong)}
+.lang-switch{display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang-switch a{display:block;line-height:0;padding:4px 5px;border-radius:999px;filter:grayscale(1);opacity:.5;transition:.18s}
+.lang-switch a:hover{filter:none;opacity:1}
+.lang-switch a.active{filter:none;opacity:1;background:var(--line)}
+.lang-switch svg{width:20px;height:14px;display:block;border-radius:2px;box-shadow:0 0 0 .5px rgba(128,128,128,.45)}
 .theme-toggle{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .theme-toggle button{appearance:none;border:0;background:transparent;cursor:pointer;font:inherit;font-size:12.5px;font-weight:600;color:var(--mid);padding:5px 11px;border-radius:999px;transition:.18s}
 .theme-toggle button.active{background:var(--accent);color:#fff;box-shadow:0 3px 10px -3px var(--accent)}
@@ -109,4 +112,4 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;background:var(--foo
 .f-links a{color:var(--mid);transition:color .18s}
 .f-links a:hover{color:var(--accent-ink)}
 .f-note{color:var(--low);font-size:12.5px;line-height:1.7}
-@media(max-width:620px){.guide-grid,.related-grid{grid-template-columns:1fr}.bar{gap:12px}.brand img{height:32px}nav{gap:14px}}
+@media(max-width:620px){.guide-grid,.related-grid{grid-template-columns:1fr}.bar{height:auto;min-height:64px;flex-wrap:wrap;gap:8px 12px;padding-block:10px}.brand img{height:32px}nav{order:2;flex:1 1 100%;margin-left:0;gap:12px;flex-wrap:wrap}.theme-toggle{order:1;margin-left:0;padding:2px}.lang-switch a{padding:3px 4px}.lang-switch svg{width:17px;height:12px}.theme-toggle button{padding:3px 6px;font-size:11px}}
