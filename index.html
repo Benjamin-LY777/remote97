@@ -311,6 +311,23 @@
     background:var(--accent-soft);border-radius:999px;padding:9px 17px;transition:.18s}
   .devlinks a:hover{transform:translateY(-2px);border-color:var(--accent)}
 
+  /* devices wall */
+  .dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+  .dstat{background:var(--card-bg);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;
+    backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));}
+  .dstat b{display:block;font-size:34px;font-weight:800;line-height:1;color:var(--ink);letter-spacing:-.02em}
+  .dstat span{display:block;margin-top:9px;font-size:13.5px;color:var(--mid);line-height:1.45}
+  .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .bcard{background:var(--card-bg);border:1px solid var(--line);border-radius:var(--r);padding:22px;
+    backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));}
+  .bcard h3{font-size:15px;font-weight:700;margin-bottom:14px;color:var(--ink)}
+  .bcard h3 a{color:inherit;text-decoration:none}
+  .bcard h3 a::after{content:" \2192";color:var(--accent);font-weight:700;opacity:.7}
+  .bcard h3 a:hover{color:var(--accent-ink)}
+  .bcard h3 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:2px}
+  .bcard:last-child{grid-column:1/-1}
+  .bcard .chips{gap:7px}
+  .devnote{margin-top:20px;font-size:14px;color:var(--mid);line-height:1.65}
   /* footer */
   footer{border-top:1px solid var(--line);padding:44px 0 52px;background:var(--footer-bg)}
   .f-links{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;margin-bottom:20px}
@@ -388,6 +405,7 @@
     .phone-stage{order:2}
     .hero{padding:64px 0 56px}
     .fgrid,.vgrid,.glinks{grid-template-columns:repeat(2,1fr)}
+    .bgrid{grid-template-columns:repeat(2,1fr)}
     .fcard.big{grid-column:span 2}
     .dgrid{grid-template-columns:repeat(2,1fr)}
     .dgrid .dtile{grid-column:auto}
@@ -402,6 +420,11 @@
   @media(max-width:620px){
     nav a:not(.keep){display:none}
     .fgrid,.dgrid,.vgrid,.glinks{grid-template-columns:1fr}
+    .bgrid{grid-template-columns:1fr}
+    .dstats{gap:9px}
+    .dstat{padding:15px 14px}
+    .dstat b{font-size:26px}
+    .dstat span{font-size:12px;margin-top:7px}
     .fcard.big{grid-column:span 1}
     h1{font-size:2.15rem}
     .phone{width:250px}
@@ -719,7 +742,7 @@
   <div class="strip">
     <div class="wrap">
       <span class="lab" data-i18n="strip.lab">Works with</span>
-      <span class="names">Denon · Marantz · Yamaha · Onkyo / Integra · Sony · Samsung · LG · Xiaomi / Redmi · Google TV · Philips · Vizio · Apple TV · Roku · Fire TV · NVIDIA Shield · Sonos · HEOS · Bluesound · WiiM · Arylic · XGIMI · Philips Hue · ONVIF · Wake-on-LAN …</span>
+      <span class="names">Denon · Marantz · Yamaha · Onkyo / Integra · Pioneer · Anthem · Sony · Samsung · LG · Xiaomi / Redmi · Philips · Vizio · Apple TV · Roku · Fire TV · Google TV · NVIDIA Shield · Zidoo · VidOn · Xiaoyi · Magnetar · Sonos · HEOS · Bluesound · WiiM · Arylic · Yodaar · XGIMI · Epson · Philips Hue · Yeelight Pro · BWEE · KNX · Akuvox · ONVIF …</span>
     </div>
   </div>
 
@@ -921,20 +944,35 @@
   <section id="devices" class="wrap">
     <div class="sec-head">
       <h2 data-i18n="dev.title">Supported devices</h2>
-      <p class="sec-sub" data-i18n="dev.sub">Seven device categories in one app. Compatibility varies by model and firmware.</p>
+      <p class="sec-sub" data-i18n="dev.sub">36 brands across 7 categories, all over your own LAN — commands never touch our servers.</p>
     </div>
-    <div class="vgrid">
-      <a class="vcard" href="av-receiver-remote.html"><h3><span class="dot"></span><span data-i18n="dev.g1.t">AV receivers</span></h3><p>Denon · Marantz · Yamaha · Onkyo / Integra · Sony</p></a>
-      <a class="vcard" href="tv-remote.html"><h3><span class="dot"></span><span data-i18n="dev.g2.t">TVs</span></h3><p>Sony BRAVIA · Samsung · LG webOS · Xiaomi / Redmi · Google TV · Philips · Vizio</p></a>
-      <div class="vcard"><h3><span class="dot"></span><span data-i18n="dev.g3.t">Streaming players</span></h3><p>Apple TV · Roku · Amazon Fire TV · Google TV · NVIDIA Shield</p></div>
-      <div class="vcard"><h3><span class="dot"></span><span data-i18n="dev.g4.t">Speakers & multi-room</span></h3><p>Sonos · HEOS · Bluesound (BluOS) · WiiM · Arylic (LinkPlay)</p></div>
-      <a class="vcard" href="projector-remote.html"><h3><span class="dot"></span><span data-i18n="dev.g5.t">Projectors</span></h3><p>PJLink · XGIMI</p></a>
-      <a class="vcard" href="custom-remote.html"><h3><span class="dot"></span><span data-i18n="dev.g6.t">Cameras, lights & more</span></h3><p>ONVIF · Philips Hue · Wake-on-LAN · HTTP / Serial</p></a>
+    <div class="dstats">
+      <div class="dstat"><b>36</b><span data-i18n="dev.stat.brands">brands</span></div>
+      <div class="dstat"><b>7</b><span data-i18n="dev.stat.cats">categories</span></div>
+      <div class="dstat"><b>29</b><span data-i18n="dev.stat.guides">step-by-step guides</span></div>
     </div>
-      <div class="devlinks">
-        <a href="guides/onvif-camera.html" data-i18n="dev.onvif.link">ONVIF cameras: live view, PTZ & local-only control →</a>
-        <a href="guides/serial-over-ip.html" data-i18n="dev.serial.link">Serial over IP: control RS-232 / RS-485 devices →</a>
-      </div>
+    <div class="bgrid">
+      <div class="bcard"><h3><span class="dot"></span><a href="av-receiver-remote.html" data-i18n="dev.g1.t">AV receivers</a></h3>
+        <div class="chips"><span class="chip">DENON</span><span class="chip">MARANTZ</span><span class="chip">YAMAHA</span><span class="chip">ONKYO</span><span class="chip">PIONEER</span><span class="chip">INTEGRA</span><span class="chip">SONY</span><span class="chip">ANTHEM</span></div></div>
+      <div class="bcard"><h3><span class="dot"></span><a href="tv-remote.html" data-i18n="dev.g2.t">TVs</a></h3>
+        <div class="chips"><span class="chip">SONY</span><span class="chip">SAMSUNG</span><span class="chip">LG</span><span class="chip">XIAOMI</span><span class="chip">REDMI</span><span class="chip">PHILIPS</span><span class="chip">VIZIO</span></div></div>
+      <div class="bcard"><h3><span class="dot"></span><span data-i18n="dev.g3.t">Streamers & media players</span></h3>
+        <div class="chips"><span class="chip">APPLE TV</span><span class="chip">ROKU</span><span class="chip">FIRE TV</span><span class="chip">GOOGLE TV</span><span class="chip">NVIDIA SHIELD</span><span class="chip">ZIDOO</span><span class="chip">VIDON</span><span class="chip">XIAOYI</span><span class="chip">MAGNETAR</span></div></div>
+      <div class="bcard"><h3><span class="dot"></span><span data-i18n="dev.g4.t">Speakers & multi-room</span></h3>
+        <div class="chips"><span class="chip">SONOS</span><span class="chip">HEOS</span><span class="chip">BLUESOUND</span><span class="chip">NAD</span><span class="chip">WIIM</span><span class="chip">ARYLIC</span><span class="chip">YODAAR</span></div></div>
+      <div class="bcard"><h3><span class="dot"></span><a href="projector-remote.html" data-i18n="dev.g5.t">Projectors</a></h3>
+        <div class="chips"><span class="chip">EPSON</span><span class="chip">XGIMI</span><span class="chip">PJLINK</span></div></div>
+      <div class="bcard"><h3><span class="dot"></span><a href="custom-remote.html" data-i18n="dev.g6.t">Lighting & smart home</a></h3>
+        <div class="chips"><span class="chip">PHILIPS HUE</span><span class="chip">YEELIGHT PRO</span><span class="chip">BWEE</span><span class="chip">KNX</span></div></div>
+      <div class="bcard"><h3><span class="dot"></span><span data-i18n="dev.g7.t">Cameras, intercoms & integration</span></h3>
+        <div class="chips"><span class="chip">ONVIF</span><span class="chip">AKUVOX</span><span class="chip">IP SERIAL</span><span class="chip">HTTP</span><span class="chip">WOL</span><span class="chip">DYNALITE</span></div></div>
+    </div>
+    <p class="devnote" data-i18n="dev.note">Same device library on iPhone / iPad, Android and Windows. Compatibility varies by model and firmware — each brand's setup is spelled out in the guides.</p>
+    <div class="devlinks">
+      <a href="guides/onvif-camera.html" data-i18n="dev.onvif.link">ONVIF cameras: live view, PTZ & local-only control →</a>
+      <a href="guides/serial-over-ip.html" data-i18n="dev.serial.link">Serial over IP: control RS-232 / RS-485 devices →</a>
+      <a href="guides/index.html" data-i18n="dev.allguides.link">Browse all 29 guides →</a>
+    </div>
   </section>
 
   <!-- ============ GUIDES / ARTICLE INDEX ============ -->
@@ -1043,7 +1081,7 @@
   var I18N = {
     zh:{
       "title":"遥控97 — 电视 / 功放 / 智能家居万能遥控 App",
-      "nav.features":"功能","nav.download":"下载","nav.devices":"支持设备","nav.privacy":"隐私政策","nav.guides":"指南","hero.btn.guides":"按设备查找 →","hero.btn.deep":"整套影音室方案 →","dev.onvif.link":"ONVIF 摄像头：实时画面、云台与纯本地控制 →","dev.serial.link":"网转串口：控制 RS-232 / RS-485 设备 →","cta.btn.deep":"整套影音室方案：家庭影院与智能家居控制 →","guides.sec.title":"按设备查找使用指南","guides.sec.sub":"29 篇英文分步指南，覆盖功放、电视、投影机、多房间音响、MAGNETAR / 小蚁 8K 播放机、网络唤醒电脑、ONVIF 摄像头与串口中控。按品牌直接点进去。","guides.sec.all":"查看全部 29 篇指南 →","guides.t.avr":"功放遥控","guides.t.tv":"电视遥控","guides.t.streamer":"播放器遥控","guides.t.audio":"多房间音响","guides.t.player":"媒体播放器遥控","guides.t.projector":"投影机控制","guides.t.camera":"摄像头实时画面与云台","guides.t.integration":"集成指南","guides.t.scenes":"一键场景","guides.t.local":"本地控制原理","guides.t.guide":"整体方案","guides.t.compare":"选购与对比",
+      "nav.features":"功能","nav.download":"下载","nav.devices":"支持设备","nav.privacy":"隐私政策","nav.guides":"指南","hero.btn.guides":"按设备查找 →","hero.btn.deep":"整套影音室方案 →","dev.onvif.link":"ONVIF 摄像头：实时画面、云台与纯本地控制 →","dev.serial.link":"网转串口：控制 RS-232 / RS-485 设备 →","cta.btn.deep":"整套影音室方案：家庭影院与智能家居控制 →","guides.sec.title":"按设备查找使用指南","guides.sec.sub":"29 篇中英双语分步指南，覆盖功放、电视、投影机、多房间音响、MAGNETAR / 小蚁 8K 播放机、网络唤醒电脑、ONVIF 摄像头与串口中控。按品牌直接点进去。","guides.sec.all":"查看全部 29 篇指南 →","guides.t.avr":"功放遥控","guides.t.tv":"电视遥控","guides.t.streamer":"播放器遥控","guides.t.audio":"多房间音响","guides.t.player":"媒体播放器遥控","guides.t.projector":"投影机控制","guides.t.camera":"摄像头实时画面与云台","guides.t.integration":"集成指南","guides.t.scenes":"一键场景","guides.t.local":"本地控制原理","guides.t.guide":"整体方案","guides.t.compare":"选购与对比",
       "theme.ink":"水墨","theme.glass":"液态玻璃",
       "hero.kicker":"纯软件中控 · 无需硬件",
       "hero.title_html":"一个 App，掌控<em>整个家庭影院</em>",
@@ -1067,8 +1105,8 @@
       "t.gp.d":"Android 官方商店","t.as.d":"iPhone / iPad","t.ms.d":"Windows 官方商店","t.tf.d":"iOS 测试版",
       "btn.direct":"直接下载","btn.store":"前往商店","btn.tf":"加入 Beta",
       "badge.gp1":"在 Google Play 获取","badge.as1":"在 App Store 下载","badge.tf1":"加入 Beta 测试","badge.ms1":"从 Microsoft 获取",
-      "dev.title":"支持的设备","dev.sub":"一台 App 覆盖七类设备；兼容性随机型与固件而异。",
-      "dev.g1.t":"功放 AVR","dev.g2.t":"电视","dev.g3.t":"流媒体播放器","dev.g4.t":"音响与多房间","dev.g5.t":"投影机","dev.g6.t":"摄像头 · 灯光 · 集成",
+      "dev.title":"支持的设备","dev.sub":"36 个品牌、7 大类，全部走局域网直连 —— 命令不经我们的服务器。","dev.stat.brands":"个品牌","dev.stat.cats":"大类","dev.stat.guides":"篇分步指南","dev.note":"iPhone / iPad、Android、Windows 三端同一套设备。兼容性随机型与固件而异 —— 每个品牌怎么连、限什么，逐条写在分步指南里。","dev.allguides.link":"全部 29 篇指南 →",
+      "dev.g1.t":"功放 AVR","dev.g2.t":"电视","dev.g3.t":"流媒体与播放器","dev.g4.t":"音响与多房间","dev.g5.t":"投影机","dev.g6.t":"灯光与智能家居","dev.g7.t":"摄像头 · 对讲 · 集成",
       "foot.support":"技术支持","foot.rights":"© 2026 Remote97 · 保留所有权利",
       "foot.disc":"Remote97 与所列品牌无隶属关系，仅通过标准网络协议进行本地控制。",
       "nav.how":"工作原理","nav.faq":"常见问题",
@@ -1134,8 +1172,8 @@
       "t.gp.d":"Official Android store","t.as.d":"iPhone / iPad","t.ms.d":"Official Windows store","t.tf.d":"iOS beta · test build",
       "btn.direct":"Direct download","btn.store":"Open store","btn.tf":"Join beta",
       "badge.gp1":"GET IT ON","badge.as1":"Download on the","badge.tf1":"Join the beta","badge.ms1":"Get it from",
-      "dev.title":"Supported devices","dev.sub":"Seven device categories in one app. Compatibility varies by model and firmware.",
-      "dev.g1.t":"AV receivers","dev.g2.t":"TVs","dev.g3.t":"Streaming players","dev.g4.t":"Speakers & multi-room","dev.g5.t":"Projectors","dev.g6.t":"Cameras, lights & more",
+      "dev.title":"Supported devices","dev.sub":"36 brands across 7 categories, all over your own LAN — commands never touch our servers.","dev.stat.brands":"brands","dev.stat.cats":"categories","dev.stat.guides":"step-by-step guides","dev.note":"Same device library on iPhone / iPad, Android and Windows. Compatibility varies by model and firmware — each brand's setup is spelled out in the guides.","dev.allguides.link":"Browse all 29 guides →",
+      "dev.g1.t":"AV receivers","dev.g2.t":"TVs","dev.g3.t":"Streamers & media players","dev.g4.t":"Speakers & multi-room","dev.g5.t":"Projectors","dev.g6.t":"Lighting & smart home","dev.g7.t":"Cameras, intercoms & integration",
       "foot.support":"Support","foot.rights":"© 2026 Remote97. All rights reserved.",
       "foot.disc":"Remote97 is not affiliated with the brands listed; it controls devices locally over standard network protocols.",
       "nav.how":"How it works","nav.faq":"FAQ",
@@ -1201,8 +1239,8 @@
       "t.gp.d":"Android 公式ストア","t.as.d":"iPhone / iPad","t.ms.d":"Windows 公式ストア","t.tf.d":"iOS ベータ版・テストビルド",
       "btn.direct":"直接ダウンロード","btn.store":"ストアへ","btn.tf":"ベータに参加",
       "badge.gp1":"Google Play で入手","badge.as1":"App Store でダウンロード","badge.tf1":"ベータに参加","badge.ms1":"Microsoft で入手",
-      "dev.title":"対応デバイス","dev.sub":"7 つのカテゴリを 1 つのアプリで。対応状況は機種とファームウェアにより異なります。",
-      "dev.g1.t":"AV アンプ","dev.g2.t":"テレビ","dev.g3.t":"ストリーマー","dev.g4.t":"スピーカー & マルチルーム","dev.g5.t":"プロジェクター","dev.g6.t":"カメラ・照明・その他",
+      "dev.title":"対応デバイス","dev.sub":"36 ブランド・7 カテゴリ、すべて LAN 直結。コマンドは当社サーバーを経由しません。","dev.stat.brands":"ブランド","dev.stat.cats":"カテゴリ","dev.stat.guides":"本のステップガイド","dev.note":"iPhone / iPad・Android・Windows で同じデバイス構成を使えます。対応状況は機種とファームウェアにより異なります。各ブランドの接続方法と制限はガイドに記載しています。","dev.allguides.link":"29 本のガイドをすべて見る →",
+      "dev.g1.t":"AV アンプ","dev.g2.t":"テレビ","dev.g3.t":"ストリーマー・メディアプレーヤー","dev.g4.t":"スピーカー & マルチルーム","dev.g5.t":"プロジェクター","dev.g6.t":"照明 & スマートホーム","dev.g7.t":"カメラ・インターホン・連携",
       "foot.support":"サポート","foot.rights":"© 2026 Remote97. All rights reserved.",
       "foot.disc":"Remote97 は記載のブランドと提携関係にありません。標準ネットワークプロトコルによるローカル制御のみを行います。",
       "nav.how":"使い方","nav.faq":"よくある質問",
@@ -1268,8 +1306,8 @@
       "t.gp.d":"Offizieller Android-Store","t.as.d":"iPhone / iPad","t.ms.d":"Offizieller Windows-Store","t.tf.d":"iOS-Beta · Test-Build",
       "btn.direct":"Direktdownload","btn.store":"Zum Store","btn.tf":"Beta beitreten",
       "badge.gp1":"Auf Google Play","badge.as1":"Im App Store laden","badge.tf1":"Beta beitreten","badge.ms1":"Bei Microsoft",
-      "dev.title":"Unterstützte Geräte","dev.sub":"Sieben Gerätekategorien in einer App. Kompatibilität variiert je nach Modell und Firmware.",
-      "dev.g1.t":"AV-Receiver","dev.g2.t":"TVs","dev.g3.t":"Streaming-Player","dev.g4.t":"Lautsprecher & Multiroom","dev.g5.t":"Projektoren","dev.g6.t":"Kameras, Licht & mehr",
+      "dev.title":"Unterstützte Geräte","dev.sub":"36 Marken in 7 Kategorien, alle über dein eigenes LAN — Befehle laufen nie über unsere Server.","dev.stat.brands":"Marken","dev.stat.cats":"Kategorien","dev.stat.guides":"Anleitungen","dev.note":"Gleiche Gerätebasis auf iPhone / iPad, Android und Windows. Kompatibilität variiert je nach Modell und Firmware — die Einrichtung jeder Marke steht in den Anleitungen.","dev.allguides.link":"Alle 29 Anleitungen ansehen →",
+      "dev.g1.t":"AV-Receiver","dev.g2.t":"TVs","dev.g3.t":"Streaming- & Mediaplayer","dev.g4.t":"Lautsprecher & Multiroom","dev.g5.t":"Projektoren","dev.g6.t":"Licht & Smart Home","dev.g7.t":"Kameras, Intercom & Integration",
       "foot.support":"Support","foot.rights":"© 2026 Remote97. Alle Rechte vorbehalten.",
       "foot.disc":"Remote97 steht in keiner Verbindung zu den genannten Marken; die Steuerung erfolgt lokal über Standard-Netzwerkprotokolle.",
       "nav.how":"So funktioniert's","nav.faq":"FAQ",
@@ -1335,8 +1373,8 @@
       "t.gp.d":"Tienda oficial de Android","t.as.d":"iPhone / iPad","t.ms.d":"Tienda oficial de Windows","t.tf.d":"Beta de iOS · versión de prueba",
       "btn.direct":"Descarga directa","btn.store":"Abrir tienda","btn.tf":"Unirse a la beta",
       "badge.gp1":"Consíguelo en Google Play","badge.as1":"Descárgalo en App Store","badge.tf1":"Únete a la beta","badge.ms1":"Obténlo en Microsoft",
-      "dev.title":"Dispositivos compatibles","dev.sub":"Siete categorías de dispositivos en una app. La compatibilidad varía según el modelo y el firmware.",
-      "dev.g1.t":"Receptores AV","dev.g2.t":"TVs","dev.g3.t":"Reproductores","dev.g4.t":"Altavoces y multisala","dev.g5.t":"Proyectores","dev.g6.t":"Cámaras, luces y más",
+      "dev.title":"Dispositivos compatibles","dev.sub":"36 marcas en 7 categorías, todas por tu propia red local: las órdenes nunca pasan por nuestros servidores.","dev.stat.brands":"marcas","dev.stat.cats":"categorías","dev.stat.guides":"guías paso a paso","dev.note":"La misma base de dispositivos en iPhone / iPad, Android y Windows. La compatibilidad varía según el modelo y el firmware: la configuración de cada marca está en las guías.","dev.allguides.link":"Ver las 29 guías →",
+      "dev.g1.t":"Receptores AV","dev.g2.t":"TVs","dev.g3.t":"Reproductores y media players","dev.g4.t":"Altavoces y multisala","dev.g5.t":"Proyectores","dev.g6.t":"Iluminación y hogar inteligente","dev.g7.t":"Cámaras, portero e integración",
       "foot.support":"Soporte","foot.rights":"© 2026 Remote97. Todos los derechos reservados.",
       "foot.disc":"Remote97 no está afiliado a las marcas mencionadas; controla los dispositivos localmente mediante protocolos de red estándar.",
       "nav.how":"Cómo funciona","nav.faq":"Preguntas",
@@ -1402,8 +1440,8 @@
       "t.gp.d":"Loja oficial do Android","t.as.d":"iPhone / iPad","t.ms.d":"Loja oficial do Windows","t.tf.d":"Beta do iOS · versão de teste",
       "btn.direct":"Download direto","btn.store":"Abrir loja","btn.tf":"Participar do beta",
       "badge.gp1":"Obtenha no Google Play","badge.as1":"Baixe na App Store","badge.tf1":"Participe do beta","badge.ms1":"Obtenha na Microsoft",
-      "dev.title":"Dispositivos compatíveis","dev.sub":"Sete categorias de dispositivos em um app. A compatibilidade varia conforme o modelo e o firmware.",
-      "dev.g1.t":"Receivers AV","dev.g2.t":"TVs","dev.g3.t":"Players de streaming","dev.g4.t":"Caixas de som e multissala","dev.g5.t":"Projetores","dev.g6.t":"Câmeras, luzes e mais",
+      "dev.title":"Dispositivos compatíveis","dev.sub":"36 marcas em 7 categorias, todas pela sua própria rede local: os comandos nunca passam pelos nossos servidores.","dev.stat.brands":"marcas","dev.stat.cats":"categorias","dev.stat.guides":"guias passo a passo","dev.note":"A mesma base de dispositivos no iPhone / iPad, Android e Windows. A compatibilidade varia conforme o modelo e o firmware: a configuração de cada marca está nos guias.","dev.allguides.link":"Ver os 29 guias →",
+      "dev.g1.t":"Receivers AV","dev.g2.t":"TVs","dev.g3.t":"Players e media players","dev.g4.t":"Caixas de som e multissala","dev.g5.t":"Projetores","dev.g6.t":"Iluminação e casa inteligente","dev.g7.t":"Câmeras, interfone e integração",
       "foot.support":"Suporte","foot.rights":"© 2026 Remote97. Todos os direitos reservados.",
       "foot.disc":"O Remote97 não é afiliado às marcas citadas; o controle é feito localmente por protocolos de rede padrão.",
       "nav.how":"Como funciona","nav.faq":"Perguntas",
