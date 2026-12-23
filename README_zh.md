@@ -51,4 +51,4 @@ Remote97 把你手边的手机或电脑变成家庭影院的万能遥控器。�
 
 ## 支持
 
-有问题、想报 Bug 或提建议？先看看[官网 FAQ](https://remote97.com)，或发邮件到 **fzit@qq.com**，我们通常一天内回复。
+有问题、想报 Bug 或提建议？先看看[官网 FAQ](https://remote97.com)，或发邮件到 **support@remote97.com**，我们通常一天内回复。

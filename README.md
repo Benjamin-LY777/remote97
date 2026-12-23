@@ -51,4 +51,4 @@ All download options are also listed on [remote97.com](https://remote97.com).
 
 ## Support
 
-Questions, bug reports or feature requests? Check the [FAQ on our website](https://remote97.com) or write to **fzit@qq.com** — we usually reply within a day.
+Questions, bug reports or feature requests? Check the [FAQ on our website](https://remote97.com) or write to **support@remote97.com** — we usually reply within a day.
